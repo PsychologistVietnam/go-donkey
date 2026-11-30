@@ -25,17 +25,16 @@ const highlights = [
 ];
 
 const donation = {
-  raised: 378650000,
+  raised: 0,
   goal: 1000000000,
   currency: "VND",
 };
 
 const journey = {
-  walked: 842,
+  walked: 0,
   goal: 3450,
-  city: "Da Lat",
-  stepsTaken: 1450766,
-  journeyDay: 27,
+  stepsTaken: 0,
+  journeyDay: 0,
   journeyDays: 300,
 };
 
@@ -82,14 +81,14 @@ export default function Hero() {
             HOPE Suicide Prevention Hotline.
           </p>
 
-          <Countdown targetDate="2027-08-25" />
+          <Countdown targetDate="2027-09-04" />
 
           <HeroHighlights className="hero__highlights--desktop" />
         </div>
 
         <aside className="hero__sidebar" aria-label="Journey and donations">
-          <DonationProgress {...donation} />
           <JourneyProgress {...journey} />
+          <DonationProgress {...donation} />
         </aside>
         <HeroHighlights className="hero__highlights--mobile" />
       </div>

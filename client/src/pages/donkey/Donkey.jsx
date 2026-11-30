@@ -6,7 +6,25 @@ import ruralHouseImage from "../../assets/images/donkey/rural-house.jpg";
 import restingImage from "../../assets/images/donkey/resting.jpg";
 import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jpg";
 import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
+import goPortrait from "../../assets/images/team/go.jpg";
+import tramPortrait from "../../assets/images/team/tram.jpg";
+import merijnPortrait from "../../assets/images/team/merijn.jpg";
 import "./Donkey.css";
+
+const teamMembers = [
+  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: goPortrait },
+  { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", photo: "cat" },
+  { name: "Tram", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait },
+  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait },
+  { name: "Anh Oi", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", photo: "dog" },
+];
+
+const teamFacts = [
+  { key: "name", label: "Name", icon: "fa-user" },
+  { key: "age", label: "Age", icon: "fa-calendar-days" },
+  { key: "weight", label: "Weight", icon: "fa-weight-hanging" },
+  { key: "origin", label: "Origin", icon: "fa-location-dot" },
+];
 
 const welfareNeeds = [
   "Sufficient and appropriate food.",
@@ -33,18 +51,68 @@ const cartFeatures = [
 
 function Donkey() {
   return (
-    <article className="donkey-page" aria-labelledby="donkey-title">
+    <article className="donkey-page" aria-labelledby="who-are-we-title">
+      <section className="donkey-page__team" aria-labelledby="who-are-we-title">
+        <div className="donkey-page__team-inner">
+          <svg
+            className="donkey-page__team-mark"
+            viewBox="0 0 180 42"
+            aria-hidden="true"
+          >
+            <path d="M2 32h34m108 0h34" stroke="#6b984d" strokeWidth="3" strokeLinecap="round" />
+            <path d="m51 35 21-18 10 8L99 5l30 30m-47-10 7-7 8 9" fill="none" stroke="#284e32" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <h1 id="who-are-we-title">Meet the Go Donkey Team</h1>
+          <p className="donkey-page__team-lead">
+            Five companions for one unforgettable journey.
+          </p>
+
+          <ul className="donkey-page__team-grid">
+            {teamMembers.map((member) => (
+              <li className="donkey-page__team-card" key={member.name}>
+                {member.image ? (
+                  <img
+                    className="donkey-page__team-photo"
+                    src={member.image}
+                    alt={`Portrait of ${member.name}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div
+                    className={`donkey-page__team-photo donkey-page__team-photo--${member.photo}`}
+                    role="img"
+                    aria-label={`Portrait of ${member.name}`}
+                  />
+                )}
+                <dl className="donkey-page__team-facts">
+                  {teamFacts.map(({ key, label, icon }) => (
+                    <div className="donkey-page__team-fact" key={key}>
+                      <dt>
+                        <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                        <span>{label}:</span>
+                      </dt>
+                      <dd>{member[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <header className="donkey-page__hero">
         <div className="donkey-page__hero-copy">
           <div className="donkey-page__hero-inner">
-            <h1 id="donkey-title">Our Donkey</h1>
+            <h2 id="donkey-title">Our Donkey</h2>
             <p className="donkey-page__hero-lead">More than a travelling companion. A member of our team.</p>
             <p>At the heart of our adventure is a very special four-legged companion. Our donkey comes from the Puppy Farm in Đà Lạt, Vietnam. She is a dark-coloured female donkey who is accustomed to being around people and interacting with visitors.</p>
             <p>She will be joining us on our approximately 3,450-kilometre journey through Vietnam, from the southernmost part of the country to the far north.</p>
           </div>
         </div>
         <figure className="donkey-page__hero-photo">
-          <img src={donkeyImage} alt="Our dark-coloured donkey standing in the Vietnamese mountains" fetchPriority="high" />
+          <img src={donkeyImage} alt="Our dark-coloured donkey standing in the Vietnamese mountains" loading="lazy" decoding="async" />
         </figure>
       </header>
 

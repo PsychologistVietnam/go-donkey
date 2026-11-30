@@ -16,7 +16,7 @@ const translations = {
   en: {
     home: "Home",
     journey: "The Journey",
-    donkey: "The Donkey",
+    whoAreWe: "Who are we",
     walk: "Walk with us",
     stories: "Blog & Video",
     hope: "Support Hope",
@@ -27,7 +27,7 @@ const translations = {
   vi: {
     home: "Trang chủ",
     journey: "Hành trình",
-    donkey: "Chú lừa",
+    whoAreWe: "Chúng tôi là ai",
     walk: "Đi cùng chúng tôi",
     stories: "Blog & Video",
     hope: "Hỗ trợ Hope",
@@ -38,7 +38,7 @@ const translations = {
   nl: {
     home: "Home",
     journey: "De reis",
-    donkey: "De ezel",
+    whoAreWe: "Wie zijn wij",
     walk: "Loop met ons",
     stories: "Blog & Video",
     hope: "Steun Hope",

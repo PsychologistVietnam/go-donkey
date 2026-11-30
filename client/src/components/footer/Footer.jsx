@@ -13,7 +13,7 @@ const footerGroups = [
     links: [
       { page: "home", label: "Home", icon: "fa-house" },
       { page: "journey", label: "The Journey", icon: "fa-person-walking" },
-      { page: "donkey", label: "The Donkey", icon: "fa-horse" },
+      { page: "who-are-we", label: "Who are we", icon: "fa-users" },
       { page: "walk-with-us", label: "Walk with us", icon: "fa-person-walking" },
     ],
   },
@@ -112,7 +112,7 @@ function Footer() {
             <i className="fa-regular fa-calendar-days" aria-hidden="true" />
             <p>
               <span>Journey Starts</span>
-              <strong>August 25, 2027</strong>
+              <strong>September 4, 2027</strong>
             </p>
           </div>
 

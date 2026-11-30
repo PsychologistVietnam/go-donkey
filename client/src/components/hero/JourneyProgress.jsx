@@ -4,7 +4,7 @@ const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
 export default function JourneyProgress({
   walked = 0,
   goal = 3450,
-  city = "Unknown",
+  city,
   stepsTaken = 0,
   journeyDay = 0,
   journeyDays = 300,
@@ -28,11 +28,19 @@ export default function JourneyProgress({
 
       <div className="journey-progress__city">
         <i
-          className="fa-solid fa-location-dot journey-progress__city-icon"
+          className={`fa-solid ${
+            city ? "fa-location-dot" : "fa-flag"
+          } journey-progress__city-icon`}
           aria-hidden="true"
         />
         <span className="journey-progress__city-copy">
-          Currently in <strong>{city}</strong>
+          {city ? (
+            <>
+              Currently in <strong>{city}</strong>
+            </>
+          ) : (
+            "Journey has not started"
+          )}
         </span>
       </div>
 

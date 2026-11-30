@@ -45,6 +45,144 @@
   text-wrap: balance;
 }
 
+.donkey-page__team {
+  padding: clamp(5rem, 6vw, 8rem) var(--page-gutter) clamp(6rem, 7vw, 9rem);
+  border-bottom: 1px solid var(--donkey-rule);
+  background-color: var(--donkey-paper);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(247, 248, 244, 0.88) 0%,
+      rgba(247, 248, 244, 0.95) 38%,
+      #f7f8f4 100%
+    ),
+    url("../../assets/images/donkey/dalat-landscape.jpg");
+  background-position: center 34%;
+  background-size: cover;
+  text-align: center;
+}
+
+.donkey-page__team-inner {
+  max-width: 140rem;
+  margin-inline: auto;
+}
+
+.donkey-page__team-mark {
+  display: block;
+  width: 18rem;
+  height: 4.2rem;
+  margin: 0 auto 1rem;
+}
+
+.donkey-page__team h1 {
+  color: var(--donkey-forest);
+  font-size: clamp(4.8rem, 5.2vw, 7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.donkey-page .donkey-page__team-lead {
+  margin: 1.7rem 0 0;
+  color: var(--donkey-forest);
+  font-size: clamp(1.9rem, 1.5vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.donkey-page__team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin: clamp(3rem, 4vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.donkey-page__team-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--donkey-rule);
+  border-radius: 1.6rem;
+  background: #fff;
+}
+
+.donkey-page__team-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--donkey-paper);
+  object-fit: cover;
+  object-position: center 28%;
+  background-repeat: no-repeat;
+}
+
+.donkey-page__team-photo--cat,
+.donkey-page__team-photo--dog {
+  background-image: url("../../assets/images/team/cat-dog-portraits.jpg");
+  background-size: 200% 200%;
+}
+
+.donkey-page__team-photo--cat {
+  background-position: left top;
+}
+
+.donkey-page__team-photo--tram {
+  background-position: right top;
+}
+
+.donkey-page__team-photo--merijn {
+  background-position: left bottom;
+}
+
+.donkey-page__team-photo--dog {
+  background-position: right bottom;
+}
+
+.donkey-page__team-facts {
+  margin: 0;
+  padding: 1rem 1.5rem 1.3rem;
+}
+
+.donkey-page__team-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--donkey-rule);
+  font-size: clamp(1.25rem, 1vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.donkey-page__team-fact:first-child {
+  border-top: 0;
+}
+
+.donkey-page__team-fact dt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  color: var(--donkey-forest);
+  font-weight: 700;
+}
+
+.donkey-page__team-fact dt i {
+  width: 1.8rem;
+  color: var(--donkey-forest);
+  text-align: center;
+}
+
+.donkey-page__team-fact dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--donkey-ink);
+  overflow-wrap: anywhere;
+}
+
 .donkey-page__hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -63,7 +201,7 @@
   max-width: 58rem;
 }
 
-.donkey-page__hero h1 {
+.donkey-page__hero h2 {
   color: var(--donkey-forest);
   font-size: clamp(4.8rem, 5.2vw, 7rem);
   font-weight: 700;
@@ -434,6 +572,10 @@
 }
 
 @media (max-width: 900px) {
+  .donkey-page__team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .donkey-page__hero,
   .donkey-page__section,
   .donkey-page__band-inner,
@@ -478,12 +620,21 @@
 }
 
 @media (max-width: 600px) {
+  .donkey-page__team {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+
+  .donkey-page__team-grid {
+    gap: 1.2rem;
+  }
+
   .donkey-page p,
   .donkey-page li {
     font-size: 1.6rem;
   }
 
-  .donkey-page__hero h1 {
+  .donkey-page__hero h2 {
     font-size: clamp(4.8rem, 13vw, 6.5rem);
   }
 
@@ -504,5 +655,17 @@
     width: 100%;
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1450px) {
+  .donkey-page__team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .donkey-page__team-grid {
+    grid-template-columns: 1fr;
   }
 }

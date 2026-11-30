@@ -188,15 +188,6 @@
    DONATION PROGRESS
 ================================== */
 
-.donation-progress-slot {
-  position: relative;
-  min-width: 0;
-}
-
-.donation-progress--placeholder {
-  display: none;
-}
-
 .donation-progress {
   padding: 23px 24px 20px;
   border-radius: 13px;
@@ -279,164 +270,6 @@
   text-align: right;
 }
 
-.donation-progress__filters {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 4px;
-  margin-top: 12px;
-  padding: 12px 0;
-  border-top: 1px solid #dfe3df;
-  border-bottom: 1px solid #dfe3df;
-}
-
-.donation-progress__filter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 0;
-  min-height: 48px;
-  padding: 6px 4px;
-  border: 1px solid #d8ddda;
-  border-radius: 8px;
-  background: #f7f9f7;
-  color: #202820;
-  font: inherit;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.donation-progress__filter i {
-  flex: 0 0 auto;
-  color: #176637;
-  font-size: 1.5rem;
-}
-
-.donation-progress__filter span {
-  min-width: 0;
-}
-
-.donation-progress__filter:hover,
-.donation-progress__filter--active {
-  border-color: #176637;
-  background: #176637;
-  color: #ffffff;
-}
-
-.donation-progress__filter:hover i,
-.donation-progress__filter--active i {
-  color: #ffffff;
-}
-
-.donation-progress__recent {
-  margin-top: 2px;
-}
-
-.donation-progress__recent-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 38px;
-  padding: 5px 2px 8px;
-  border: 0;
-  border-bottom: 1px solid #dfe3df;
-  background: transparent;
-  color: #17291d;
-  font: inherit;
-  font-size: 1.5rem;
-  font-weight: 800;
-  text-align: left;
-  cursor: pointer;
-}
-
-.donation-progress__recent-toggle > .fa-clock {
-  font-size: 1.8rem;
-}
-
-.donation-progress__chevron {
-  margin-left: auto;
-  font-size: 1.3rem;
-}
-
-.donation-progress__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.donation-progress__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 8px 4px;
-  border-bottom: 1px solid #e1e4e1;
-}
-
-.donation-progress__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #e1f1e4;
-  color: #197342;
-  font-size: 1.6rem;
-}
-
-.donation-progress__avatar--company {
-  background: #dceef8;
-  color: #1975a6;
-}
-
-.donation-progress__details {
-  flex: 1;
-  min-width: 0;
-}
-
-.donation-progress__summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1px 6px;
-}
-
-.donation-progress__summary > strong:first-child {
-  color: #141a16;
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-
-.donation-progress__time {
-  color: #6b706c;
-  font-size: 1rem;
-}
-
-.donation-progress__donor-amount {
-  margin-left: auto;
-  color: #165c31;
-  font-size: 1.25rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.donation-progress__message {
-  margin: 1px 0 0;
-  color: #252a26;
-  font-size: 1.1rem;
-  font-style: italic;
-  line-height: 1.35;
-}
-
 .donation-progress__all-link {
   display: flex;
   align-items: center;
@@ -475,35 +308,6 @@
 
 .donation-progress__note span {
   display: block;
-}
-
-@media (min-width: 601px) {
-  .hero {
-    overflow: visible;
-  }
-
-  .donation-progress--placeholder {
-    display: block;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .donation-progress--expanded {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 5;
-    border: 1px solid #b9d1bf;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
-  }
-}
-
-@media (min-width: 601px) and (max-width: 850px) {
-  .donation-progress--expanded {
-    right: auto;
-    width: calc(200% + 14px);
-  }
 }
 
 /* ==================================
@@ -840,10 +644,6 @@
   .hero__sidebar {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-
-  .hero__sidebar .journey-progress {
-    order: -1;
   }
 
   .donation-progress,

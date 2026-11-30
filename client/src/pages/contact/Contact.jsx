@@ -1,8 +1,9 @@
+import { useRef, useState } from "react";
 import "./Contact.css";
 import walkingTogether from "../../assets/images/contact/walking-together.jpg";
 import vietnamCountryside from "../../assets/images/contact/vietnam-countryside.jpg";
 import writingMessage from "../../assets/images/contact/writing-message.jpg";
-import calmDalatLake from "../../assets/images/contact/calm-dalat-lake.jpg";
+import hopeLogo from "../../assets/images/home/hope-logo.png";
 
 const contactTopics = [
   ["Walk With Us", "Apply to join our adventure for 3, 5 or 10 days."],
@@ -27,31 +28,20 @@ const socialChannels = [
 ];
 
 function Contact() {
+  const formRef = useRef(null);
+  const topicRef = useRef(null);
+  const [selectedTopic, setSelectedTopic] = useState("General Enquiries");
+  const [formFeedback, setFormFeedback] = useState("");
+
+  function openForm(topic) {
+    setSelectedTopic(topic);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => topicRef.current?.focus({ preventScroll: true }), 350);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
-
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get("name") || "").trim();
-    const email = String(form.get("email") || "").trim();
-    const topic = String(form.get("topic") || "General Enquiries");
-    const message = String(form.get("message") || "").trim();
-
-    for (const [value, fieldName, prompt] of [
-      [name, "name", "Please enter your name."],
-      [email, "email", "Please enter your email."],
-      [message, "message", "Please write a message."],
-    ]) {
-      if (value) continue;
-      const field = event.currentTarget.elements.namedItem(fieldName);
-      field.setCustomValidity(prompt);
-      field.reportValidity();
-      field.addEventListener("input", () => field.setCustomValidity(""), { once: true });
-      return;
-    }
-
-    const subject = `GoDonkey enquiry: ${topic}`;
-    const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
-    window.location.href = `mailto:godonkey@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setFormFeedback("Online submission is not available yet. Your message has not been sent; please email us directly.");
   }
 
   return (
@@ -129,18 +119,18 @@ function Contact() {
           <h2 id="contact-media-title">Media and Press Enquiries</h2>
           <p>We welcome local and international journalists, newspapers, television stations, radio stations, documentary makers and other media organisations interested in our expedition and its mission.</p>
           <p>For interviews, press releases, photographs, video materials or additional information, please contact us by email.</p>
-          <a className="contact-page__button" href="mailto:godonkey@gmail.com?subject=Media%20and%20Press%20Enquiry">Contact Our Media Team</a>
+          <button className="contact-page__button" type="button" onClick={() => openForm("Media and Press")}>Contact Our Media Team</button>
         </section>
         <section aria-labelledby="contact-partners-title">
           <h2 id="contact-partners-title">Partnerships and Sponsorships</h2>
           <p>We believe that meaningful change happens when people and organisations work together.</p>
           <p>If your company or organisation shares our passion for mental health awareness, suicide prevention, education, animal welfare or community development, we would be delighted to explore potential collaborations.</p>
           <p>Together, we can create something that goes beyond the journey itself.</p>
-          <a className="contact-page__button" href="mailto:godonkey@gmail.com?subject=Partnership%20and%20Sponsorship%20Enquiry">Become a Partner</a>
+          <button className="contact-page__button" type="button" onClick={() => openForm("Corporate Sponsorship")}>Become a Partner</button>
         </section>
       </div>
 
-      <section className="contact-page__message" id="send-message" aria-labelledby="contact-message-title">
+      <section className="contact-page__message" id="send-message" ref={formRef} aria-labelledby="contact-message-title">
         <div className="contact-page__wrap contact-page__message-layout">
           <div>
             <h2 id="contact-message-title">Send Us a Message</h2>
@@ -150,19 +140,20 @@ function Contact() {
               <img src={writingMessage} alt="A person writing a message in a notebook" loading="lazy" decoding="async" />
             </figure>
           </div>
-          <form className="contact-page__form" onSubmit={handleSubmit}>
+          <form className="contact-page__form" onSubmit={handleSubmit} onChange={() => setFormFeedback("")}>
             <div className="contact-page__form-row">
               <label htmlFor="contact-name">Your name<input id="contact-name" name="name" type="text" autoComplete="name" required /></label>
               <label htmlFor="contact-email">Your email<input id="contact-email" name="email" type="email" autoComplete="email" required /></label>
             </div>
             <label htmlFor="contact-topic">What is your message about?
-              <select id="contact-topic" name="topic" defaultValue="General Enquiries">
+              <select id="contact-topic" name="topic" ref={topicRef} value={selectedTopic} onChange={(event) => setSelectedTopic(event.target.value)}>
                 {contactTopics.map(([title]) => <option key={title} value={title}>{title}</option>)}
               </select>
             </label>
             <label htmlFor="contact-body">Your message<textarea id="contact-body" name="message" rows="6" required /></label>
-            <button className="contact-page__button" type="submit">Open email app to send</button>
-            <p className="contact-page__form-note">This opens your email app with your message ready. Please send it from there. You can also email <a href="mailto:godonkey@gmail.com">godonkey@gmail.com</a> directly.</p>
+            <button className="contact-page__button" type="submit">Submit message</button>
+            {formFeedback && <p className="contact-page__form-feedback" role="status">{formFeedback}</p>}
+            <p className="contact-page__form-note">Online submission is not available yet. For now, please email <a href="mailto:godonkey@gmail.com">godonkey@gmail.com</a> directly.</p>
           </form>
         </div>
       </section>
@@ -171,15 +162,18 @@ function Contact() {
         <div className="contact-page__support-heading">
           <h2 id="contact-support-title">Looking for Mental Health Support?</h2>
           <figure className="contact-page__support-figure">
-            <img src={calmDalatLake} alt="Morning mist over a quiet lake and forest in Da Lat, Vietnam" loading="lazy" decoding="async" />
+            <img src={hopeLogo} alt="HOPE Suicide Prevention Hotline logo" loading="lazy" decoding="async" />
           </figure>
         </div>
         <div className="contact-page__support-copy">
           <p>Please remember that GoDonkey is an awareness and fundraising initiative, not a mental health service or emergency response organisation.</p>
           <p>If you are experiencing emotional distress or suicidal thoughts, please contact the HOPE Suicide Prevention Hotline through its official channels.</p>
           <a className="contact-page__button" href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">Visit HOPE Suicide Prevention Hotline</a>
-          <p>Our GoDonkey email and social media accounts are not continuously monitored and should not be used for urgent crisis support.</p>
-          <p>If you or someone else is in immediate danger, please contact emergency medical services or visit the nearest hospital.</p>
+          <div className="contact-page__support-note" role="note" aria-label="Important support information">
+            <p className="contact-page__support-note-label">Please note</p>
+            <p>Our GoDonkey email and social media accounts are not continuously monitored and should not be used for urgent crisis support.</p>
+            <p>If you or someone else is in immediate danger, please contact emergency medical services or visit the nearest hospital.</p>
+          </div>
         </div>
       </section>
 
@@ -187,7 +181,7 @@ function Contact() {
         <div className="contact-page__wrap">
           <h2 id="contact-closing-title">Let's Stay Connected</h2>
           <p>One donkey. Thousands of kilometres. Countless stories. One mission.</p>
-          <strong>Together, we walk. Together, we connect. Together, we give HOPE.</strong>
+          <strong className="contact-page__closing-words"><span>Together, we walk.</span><span>Together, we connect.</span><span>Together, we give HOPE.</span></strong>
           <div className="contact-page__closing-links">
             <a href="https://www.godonkey.org">www.godonkey.org</a>
             <a href="mailto:godonkey@gmail.com">godonkey@gmail.com</a>

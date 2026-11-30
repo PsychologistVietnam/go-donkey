@@ -344,7 +344,7 @@ export default function JourneyUpdates() {
             </div>
 
             <div className="updates__footer">
-              <Link to="/videos" className="updates__view">
+              <Link to="/blog" className="updates__view">
                 View All
                 <i
                   className="fa-solid fa-arrow-right"

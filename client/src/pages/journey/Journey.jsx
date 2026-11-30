@@ -408,7 +408,7 @@ function Journey() {
             </div>
           </div>
           <div className="journey-page__follow-links">
-            <Link to={getLocalizedPath("stories", language)}>Explore stories <span aria-hidden="true">↗</span></Link>
+            <Link to={getLocalizedPath("blog", language)}>Explore stories <span aria-hidden="true">↗</span></Link>
             <Link to={getLocalizedPath("walk-with-us", language)}>Walk with us <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
