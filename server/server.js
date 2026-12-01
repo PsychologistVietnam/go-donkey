@@ -72,7 +72,7 @@ app.get("/api/health", (req, res) => {
 
 
 // API 404
-app.use(["/auth", "/tracking", "/journey"], (req, res) => {
+app.use(["/auth", "/tracking", "/api"], (req, res) => {
   res.status(404).json({
     success: false,
     message: "API not found"
@@ -80,7 +80,7 @@ app.use(["/auth", "/tracking", "/journey"], (req, res) => {
 });
 
 
- if (!isProduction) {
+ if (isProduction) {
  // React static files
 app.use(express.static(clientDist));
 
