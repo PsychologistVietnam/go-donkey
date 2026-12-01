@@ -11,7 +11,12 @@ export function errorHandler (error , req ,res ,next) {
         message : "Invalid JSON body" 
     })
    }
-
+   if(error.type === "entity.too.large") {
+    return res.status(413).json({
+        success : false ,   
+        message : "Request body too large"
+    })
+   }
    //response cho cai loi chua nhan dien duoc 
    return res.status(500).json({
        success : false,

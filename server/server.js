@@ -7,18 +7,29 @@ import authRouter from "./routes/auth.routes.js";
 import { error } from "node:console";
 import e from "express";
 import { errorHandler } from "./middleware/errorMiddleware.js";
+import { log, warn, error as logError } from "./utils/logger.js";
 
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+
+
 
 const clientDist = path.resolve(
   __dirname,
   "../client/dist"
-);
+)
+
+
+
+
+
 
 
 app.use((req, res, next)=> {
@@ -28,11 +39,11 @@ app.use((req, res, next)=> {
       const message = `[HTTP] ${req.method} ${requestPath} → ${res.statusCode}`;
 
       if (res.statusCode >= 500) {
-        console.error(message);
+        logError(message);
       }else if (res.statusCode >= 400) {
-        console.warn(message);
+        warn(message);
       } else {
-        console.log(message);
+        log(message);
         
       }
     })
@@ -44,7 +55,7 @@ app.use((req, res, next)=> {
 
 
 
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 
 
@@ -60,7 +71,6 @@ app.get("/api/health", (req, res) => {
 
 
 
-
 // API 404
 app.use(["/auth", "/tracking", "/journey"], (req, res) => {
   res.status(404).json({
@@ -69,7 +79,9 @@ app.use(["/auth", "/tracking", "/journey"], (req, res) => {
   });
 });
 
-// React static files
+
+ if (!isProduction) {
+ // React static files
 app.use(express.static(clientDist));
 
 // React fallback
@@ -78,6 +90,7 @@ app.get("/{*path}", (req, res, next) => {
     if (err) next(err);
   });
 });
+}
 
 
 
@@ -85,14 +98,14 @@ app.use(errorHandler) ;
 
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Go Donkey running at http://localhost:${PORT}`);
+  log(`Go Donkey running at http://localhost:${PORT}`);
 });
 
 db.getConnection()
   .then((connection) => {
     connection.release();
-    console.log("MySQL connected successfully.");
+    log("MySQL connected successfully.");
   })
   .catch((error) => {
-    console.error("MySQL connection failed:", error);
+    logError("MySQL connection failed:", error);
   });

@@ -2,6 +2,7 @@ import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 import argon2 from "argon2";
 import db from "../config.js";
+import { log, error as logError } from "../utils/logger.js";
 
 async function main() {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
@@ -18,8 +19,8 @@ async function main() {
     throw new Error('Usage: node --env-file=.env server/scripts/createAdmin.js USERNAME "FULL NAME" EMAIL [admin|tracker]');
   }
 
-  console.log("Target database:", process.env.DB_NAME);
-  console.log("New account:", username, fullName, email, "Role:", role);
+  log("Target database:", process.env.DB_NAME);
+  log("New account:", username, fullName, email, "Role:", role);
 
   let hidden = false;
   const output = new Writable({
@@ -84,7 +85,7 @@ async function main() {
       [created[0].id, roles[0].id],
     );
     await connection.commit();
-    console.log("Account created successfully:", username, "Role:", role);
+    log("Account created successfully:", username, "Role:", role);
   } catch (error) {
     await connection.rollback();
     throw error;
@@ -97,7 +98,7 @@ try {
   await main();
 } catch (error) {
   // SQL errors may contain statement values; never print them or their SQL.
-  console.error("Account creation failed:", error.sql ? error.code : error.message);
+  logError("Account creation failed:", error.sql ? error.code : error.message);
   process.exitCode = 1;
 } finally {
   await db.end();

@@ -3,8 +3,9 @@ import {ping, login , me, adminCheck} from "../controllers/authController.js"
 import { requireAuth } from "../middleware/authMiddleware.js";
 import { requireAdmin } from "../middleware/roleMiddleware.js";
 import {rateLimit} from "express-rate-limit" ;
+import { log } from "../utils/logger.js";
 
-console.log("[auth] module loaded");
+log("[auth] module loaded");
 const authRouter = Router() ;
 
 const loginLimiter = rateLimit({

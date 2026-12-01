@@ -104,7 +104,7 @@ function Footer() {
             <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" />
             <p>
               <strong>Suicide Prevention Hotline</strong>
-              <a href="https://hopevietnam.org">hopevietnam.org</a>
+              <a href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">hyvongsong.com</a>
             </p>
           </div>
 

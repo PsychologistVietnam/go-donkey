@@ -59,7 +59,7 @@ export default function DonationProgress({
 
       <p className="donation-progress__note">
         Support the HOPE Suicide Prevention Hotline
-        <span>(hopevietnam.org.vn)</span>
+        <span>(hyvongsong.com)</span>
       </p>
     </article>
   );
