@@ -1,8 +1,9 @@
 export const SUPPORTED_LANGUAGES = ["en", "vi", "nl"];
 
 export const MENU_ITEMS = [
-  { id: "journey", label: "journey" },
   { id: "who-are-we", label: "whoAreWe" },
+  { id: "journey", label: "journey" },
+  { id: "visits", label: "visits" },
   { id: "walk-with-us", label: "walk" },
   { id: "blog", label: "stories" },
   { id: "hope", label: "hope" },

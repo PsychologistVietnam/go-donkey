@@ -1,0 +1,420 @@
+.visits-page__hero {
+  border-bottom: 1px solid var(--journey-rule);
+}
+
+.visits-page__breadcrumb {
+  display: inline-block;
+  margin-bottom: 2.2rem;
+  color: var(--journey-green);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4rem;
+}
+
+.visits-page .visits-page__eyebrow {
+  margin-bottom: 1.4rem;
+  color: var(--journey-green);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.visits-page__hero h1 {
+  font-size: clamp(5rem, 6vw, 7.2rem);
+}
+
+.visits-page__email {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 2.6rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--journey-rule);
+}
+
+.visits-page__email > span {
+  color: var(--journey-muted);
+  font-size: 1.4rem;
+}
+
+.visits-page__email a {
+  width: fit-content;
+  color: var(--journey-green);
+  font-size: clamp(1.7rem, 1.7vw, 2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4rem;
+}
+
+.visits-page__page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.4rem;
+}
+
+.visits-page__page-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--journey-green);
+  border-radius: 0.6rem;
+  color: var(--journey-green);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.visits-page__page-links a:hover {
+  background: var(--journey-green);
+  color: #fff;
+}
+
+.visits-page__hero-image img {
+  object-position: center 45%;
+}
+
+.visits-page .journey-page__schools-heading {
+  align-items: start;
+}
+
+.visits-page .visits-page__section-label {
+  margin: 0 0 1.2rem;
+  color: var(--journey-green);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.visits-page__schools-story p {
+  max-width: 62rem;
+  color: var(--journey-muted);
+  font-size: 1.7rem;
+  line-height: 1.65;
+}
+
+.visits-page__schools-story p + p {
+  margin-top: 1.5rem;
+}
+
+.visits-page__classroom-photo {
+  margin: clamp(3rem, 5vw, 5rem) 0 0;
+  overflow: hidden;
+}
+
+.visits-page__classroom-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(30rem, 38vw, 46rem);
+  object-fit: cover;
+  object-position: center 47%;
+}
+
+.visits-page .visits-page__status-intro {
+  max-width: 60rem;
+  margin-top: 1.5rem;
+  color: var(--journey-muted);
+  font-size: 1.7rem;
+  line-height: 1.6;
+}
+
+.visits-hub__hero {
+  border-bottom: 1px solid var(--journey-rule);
+}
+
+.visits-hub__hero h1 {
+  max-width: 58rem;
+  color: var(--journey-green);
+  font-size: clamp(5.2rem, 6vw, 7.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.visits-hub__question {
+  max-width: 55rem;
+  margin-top: 1.4rem;
+  color: var(--journey-green);
+  font-size: clamp(2.7rem, 3vw, 3.7rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.visits-hub .visits-hub__lead {
+  max-width: 60rem;
+  margin-top: 1.5rem;
+  color: var(--journey-deep);
+  font-size: clamp(1.8rem, 2vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.visits-hub__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.visits-hub__hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.6rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid var(--journey-green);
+  border-radius: 0.6rem;
+  color: var(--journey-green);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.visits-hub__hero-actions .visits-hub__hero-action-primary,
+.visits-hub__hero-actions a:hover {
+  background: var(--journey-green);
+  color: #fff;
+}
+
+.visits-hub__hero-aside {
+  max-width: 52rem;
+  margin-top: 2.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--journey-rule);
+}
+
+.visits-hub__hero-aside p {
+  color: var(--journey-muted);
+  font-size: 1.7rem;
+  line-height: 1.65;
+}
+
+.visits-hub__hero-aside a {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--journey-green);
+  font-size: 1.7rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4rem;
+}
+
+.visits-hub__hero-image img {
+  object-position: center 48%;
+}
+
+.visits-hub__choices {
+  padding-block: clamp(6rem, 8vw, 10rem);
+}
+
+.visits-hub__choices-heading h2 {
+  scroll-margin-top: 10rem;
+  color: var(--journey-green);
+  font-size: clamp(3.2rem, 3.7vw, 4.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.visits-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 3.6rem);
+  margin-top: 3.6rem;
+}
+
+.visits-hub__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--journey-rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.visits-hub__card-image {
+  height: clamp(20rem, 23vw, 27rem);
+  overflow: hidden;
+  background: var(--journey-paper);
+}
+
+.visits-hub__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.visits-hub__card:nth-child(4) img { object-position: center 62%; }
+
+.visits-hub__card:hover img { transform: scale(1.035); }
+
+.visits-hub__card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2.2rem, 3vw, 3.2rem);
+}
+
+.visits-hub__card-index {
+  color: var(--journey-muted);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.visits-hub__card h3 {
+  margin-top: 0.8rem;
+  color: var(--journey-green);
+  font-size: clamp(2.6rem, 2.8vw, 3.4rem);
+  line-height: 1.2;
+}
+
+.visits-hub__card p {
+  max-width: 48rem;
+  margin-top: 1rem;
+  color: var(--journey-muted);
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.visits-hub__card-action {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 2.2rem;
+  color: var(--journey-green);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4rem;
+}
+
+.visits-hub__card:hover .visits-hub__card-action {
+  color: var(--journey-deep);
+}
+
+.visit-detail-page__hero h1 {
+  font-size: clamp(4.2rem, 5.4vw, 6.8rem);
+}
+
+.visit-detail-page__hero-image img {
+  object-position: center;
+}
+
+.visit-detail-page__email {
+  display: inline-block;
+  margin-top: 2.4rem;
+  color: var(--journey-green);
+  font-size: 1.7rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4rem;
+}
+
+.visit-detail-page__information {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  padding-block: clamp(6rem, 8vw, 10rem);
+}
+
+.visit-detail-page__information h2,
+.visit-detail-page__contact h2 {
+  color: var(--journey-green);
+  font-size: clamp(3rem, 3.5vw, 4.4rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.visit-detail-page__information ul {
+  margin: 0;
+  padding-left: 2.2rem;
+  color: var(--journey-muted);
+  font-size: 1.7rem;
+  line-height: 1.7;
+}
+
+.visit-detail-page__information li + li { margin-top: 1.2rem; }
+
+.visit-detail-page .visit-detail-page__note {
+  margin-top: 2.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--journey-rule);
+  color: var(--journey-muted);
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.visit-detail-page__contact {
+  padding-block: clamp(5rem, 7vw, 8rem);
+  background: #eaf0e6;
+}
+
+.visit-detail-page__contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.visit-detail-page__contact p:last-child {
+  max-width: 62rem;
+  margin-top: 1.5rem;
+  color: var(--journey-muted);
+  font-size: 1.7rem;
+  line-height: 1.6;
+}
+
+.visit-detail-page__contact .journey-page__button {
+  flex: none;
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.visits-page #journey-schools-title,
+.visits-page #journey-visits-title,
+.visits-page #journey-invite-title {
+  scroll-margin-top: 10rem;
+}
+
+@media (max-width: 900px) {
+  .visit-detail-page__information { grid-template-columns: 1fr; }
+  .visit-detail-page__contact-inner { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .visits-hub__hero-actions { align-items: flex-start; flex-direction: column; }
+  .visits-hub__grid { grid-template-columns: 1fr; }
+  .visits-hub__card-image { height: 22rem; }
+
+  .visits-page__classroom-photo img {
+    height: 25rem;
+  }
+
+  .visits-page__schools-story p {
+    font-size: 1.6rem;
+  }
+
+  .visits-page__page-links {
+    flex-direction: column;
+  }
+
+  .visits-page__page-links a {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visits-hub__card-image img { transition: none; }
+}

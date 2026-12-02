@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
+import JourneyInquiryDialog from "./JourneyInquiryDialog";
+import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";
 
 const roadImage =
   "https://images.pexels.com/photos/36799992/pexels-photo-36799992.jpeg?auto=compress&cs=tinysrgb&w=1800";
 const communityImage =
   "https://images.pexels.com/photos/35315268/pexels-photo-35315268.jpeg?auto=compress&cs=tinysrgb&w=1600";
-const vietnamClassroomImage =
-  "https://images.pexels.com/photos/18395403/pexels-photo-18395403.jpeg?auto=compress&cs=tinysrgb&w=1400";
-const schoolInviteImage =
-  "https://images.pexels.com/photos/30105084/pexels-photo-30105084.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const previewRouteStart = { city: "Cà Mau", position: [9.176944, 105.15] };
 // Approximate QL1 / QL20 corridor for the UI, not a recorded walking route.
 const previewRoutePath = [
@@ -53,78 +51,13 @@ const journeyProgress = { steps: null, distanceKm: null, daysWalked: null };
 function Journey() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
-  const pageRef = useRef(null);
+  const pageRef = useJourneyReveal();
   const dialogRef = useRef(null);
-  const [formType, setFormType] = useState("host");
-
-  useEffect(() => {
-    const page = pageRef.current;
-    if (!page || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const sections = [...page.querySelectorAll(".journey-page__reveal")];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-
-    sections.forEach((section) => {
-      if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
-        section.classList.add("is-visible");
-      } else {
-        observer.observe(section);
-      }
-    });
-    page.classList.add("journey-page--motion-ready");
-
-    return () => observer.disconnect();
-  }, []);
-
-  function openInquiry(type) {
-    setFormType(type);
-    dialogRef.current?.showModal();
-  }
-
-  function handleInquirySubmit(event) {
-    event.preventDefault();
-
-    const fields = new FormData(event.currentTarget);
-    const labels = formType === "host"
-      ? [
-          ["Name", "name"],
-          ["Email", "email"],
-          ["Town / province", "area"],
-          ["Availability", "availability"],
-          ["Space for the donkey", "donkeySpace"],
-          ["Additional details", "message"],
-        ]
-      : [
-          ["Contact name", "name"],
-          ["Email", "email"],
-          ["School", "school"],
-          ["Town / province", "area"],
-          ["Student year groups", "yearGroups"],
-          ["Preferred dates", "availability"],
-          ["Additional details", "message"],
-        ];
-    const body = labels
-      .map(([label, name]) => [label, String(fields.get(name) ?? "").trim()])
-      .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`)
-      .join("\n\n");
-    const subject = formType === "host"
-      ? "Go Donkey hosting offer"
-      : "Go Donkey school visit invitation";
-
-    window.location.href = `mailto:godonkey@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
 
   return (
     <article ref={pageRef} className="journey-page" aria-labelledby="journey-title">
       <header className="journey-page__hero">
-        <div className="journey-page__hero-copy">
+        <div className="journey-page__hero-copy journey-page__reveal">
           <h1 id="journey-title">Our Journey</h1>
           <p className="journey-page__lead">
             3,450 kilometres. One donkey. Countless encounters. One meaningful mission.
@@ -133,9 +66,12 @@ function Journey() {
             From southernmost to northernmost Vietnam, we plan to walk for mental
             health awareness, suicide prevention and human connection.
           </p>
-          <a className="journey-page__link" href="#journey-route">
-            Explore the route <span aria-hidden="true">↗</span>
-          </a>
+          <nav className="journey-page__hero-links" aria-label="Explore The Journey">
+            <a href="#journey-route">The route</a>
+            <a href="#journey-map-title">Map &amp; progress</a>
+            <a href="#journey-road-life-title">Communities</a>
+            <a href="#journey-follow-title">Follow along</a>
+          </nav>
         </div>
         <div className="journey-page__hero-image">
           <img
@@ -152,7 +88,7 @@ function Journey() {
         aria-labelledby="journey-route-title"
       >
         <div className="journey-page__wrap journey-page__route-inner">
-          <div className="journey-page__route-copy">
+          <div className="journey-page__route-copy journey-page__reveal">
             <h2 id="journey-route-title">A direction, not a fixed route.</h2>
             <p>
               We plan to zigzag through countryside, mountains and remote
@@ -171,11 +107,11 @@ function Journey() {
 
       <section className="journey-page__map-section" aria-labelledby="journey-map-title">
         <div className="journey-page__wrap">
-          <div className="journey-page__map-heading">
+          <div className="journey-page__map-heading journey-page__reveal">
             <h2 id="journey-map-title">From south to north.</h2>
             <p>Route preview: Cà Mau to Đà Lạt. The full journey continues north.</p>
           </div>
-          <div className="journey-page__map-layout">
+          <div className="journey-page__map-layout journey-page__reveal">
             <div className="journey-page__map-frame" role="group" aria-label="Illustrative map from Cà Mau to Đà Lạt">
               <JourneyMap
                 location={previewLocation}
@@ -212,7 +148,7 @@ function Journey() {
 
       <section className="journey-page__road-life" aria-labelledby="journey-road-life-title">
         <div className="journey-page__wrap">
-          <div className="journey-page__community-intro">
+          <div className="journey-page__community-intro journey-page__reveal">
             <div>
               <h2 id="journey-road-life-title">Connecting With Vietnam&apos;s Communities</h2>
             </div>
@@ -230,7 +166,7 @@ function Journey() {
             />
           </figure>
           <div className="journey-page__community-bottom">
-            <div className="journey-page__community-story">
+            <div className="journey-page__community-story journey-page__reveal">
               <h3>Listen, learn, connect.</h3>
               <p>
                 We want to understand people&apos;s experiences and challenges. We
@@ -242,14 +178,14 @@ function Journey() {
                 Everyone deserves to be heard, wherever they live.
               </p>
             </div>
-            <div className="journey-page__road-life-note">
+            <div className="journey-page__road-life-note journey-page__reveal">
               <h3>Where will we sleep?</h3>
               <p>
                 We may stay in a guesthouse, camp or be welcomed by a family.
                 Safe rest and shelter for our donkey come first. Local
                 recommendations are welcome.
               </p>
-              <button className="journey-page__button" type="button" onClick={() => openInquiry("host")}>
+              <button className="journey-page__button" type="button" onClick={() => dialogRef.current?.showModal()}>
                 Offer a place to stay <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -257,136 +193,28 @@ function Journey() {
         </div>
       </section>
 
-      <section className="journey-page__schools journey-page__wrap" aria-labelledby="journey-schools-title">
-        <header className="journey-page__schools-heading">
-          <div className="journey-page__schools-intro">
-            <h2 id="journey-schools-title">Visiting Schools</h2>
-            <p>
-              One of the most important parts of our journey is visiting schools
-              throughout Vietnam. Mental health education should not be limited
-              to international schools, private institutions or major cities.
-              Students in rural and remote areas deserve access to meaningful
-              conversations about mental well-being too.
-            </p>
-            <p>
-              Throughout our expedition, we aim to visit as many schools as reasonably
-              possible, with a particular interest in schools located in rural and
-              underserved communities.
-            </p>
+      <section className="journey-page__visit-teaser" aria-labelledby="journey-visit-teaser-title">
+        <div className="journey-page__wrap journey-page__visit-teaser-inner journey-page__reveal">
+          <div>
+            <p className="journey-page__visit-teaser-label">School visits</p>
+            <h2 id="journey-visit-teaser-title">Making space for mental health conversations at school.</h2>
           </div>
-          <figure className="journey-page__school-photo journey-page__reveal">
-            <img src={vietnamClassroomImage} alt="A teacher leading an interactive lesson with students in Vietnam" loading="lazy" decoding="async" />
-          </figure>
-        </header>
-        <div className="journey-page__school-content">
-          <div className="journey-page__school-block">
-            <h3>What We Offer</h3>
-            <dl className="journey-page__presentation-facts">
-              <div><dt>Cost</dt><dd>Free</dd></div>
-              <div><dt>Length</dt><dd>About 1 hour</dd></div>
-              <div><dt>For</dt><dd>Year 10+</dd></div>
-            </dl>
+          <div>
             <p>
-              Each presentation is adapted to the age, language and needs of the students.
+              We hope to visit schools along our route, especially in rural and
+              underserved communities. Explore the presentation, planned visits
+              and how your school can invite us.
             </p>
-            <p>
-              Our presentations aim to be approachable, interactive and relevant
-              to the everyday lives of young people.
-            </p>
-          </div>
-          <div className="journey-page__school-block journey-page__support-block">
-            <h3>Individual Student Support</h3>
-            <p>
-              Where circumstances, time and professional requirements allow,
-              Dr. Merijn (Educational Psychologist) may offer individual supportive
-              conversations, coordinated with the school.
-            </p>
-            <div className="journey-page__support-guidance">
-              <h4>Consent and safeguarding</h4>
-              <p>
-                These conversations will be conducted with appropriate consent,
-                safeguarding and confidentiality procedures. They are not intended
-                to replace ongoing psychological treatment, formal assessments or
-                local professional mental health services. Where necessary, we will
-                encourage appropriate follow-up support.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="journey-page__topics">
-          <h3>Possible presentation topics</h3>
-          <ul>
-            <li>Understanding mental health and emotional well-being.</li>
-            <li>Recognising signs of emotional distress.</li>
-            <li>Managing stress and academic pressure.</li>
-            <li>Building resilience and self-confidence.</li>
-            <li>Dealing with loneliness and social isolation.</li>
-            <li>Understanding the importance of healthy relationships.</li>
-            <li>Supporting friends who are experiencing emotional difficulties.</li>
-            <li>Suicide prevention and recognising when professional support is needed.</li>
-            <li>Overcoming the stigma surrounding mental health.</li>
-            <li>Knowing where and how to ask for help.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="journey-page__school-visits" aria-labelledby="journey-visits-title">
-        <div className="journey-page__wrap">
-          <header className="journey-page__visits-heading">
-            <h2 id="journey-visits-title">School visits</h2>
-          </header>
-          <div className="journey-page__school-statuses journey-page__reveal">
-            <section aria-labelledby="upcoming-schools-title">
-              <h3 id="upcoming-schools-title">Planning to Visit</h3>
-              <p className="journey-page__empty-state">
-                No visits confirmed yet. Upcoming schools will appear here as plans take shape.
-              </p>
-            </section>
-            <section aria-labelledby="visited-schools-title">
-              <h3 id="visited-schools-title">Have Visited</h3>
-              <p className="journey-page__empty-state">
-                No visits published yet. Stories and communities will appear here after each visit.
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section className="journey-page__school-invite-section" aria-labelledby="journey-invite-title">
-        <div className="journey-page__wrap">
-          <div className="journey-page__school-invite journey-page__reveal">
-            <figure className="journey-page__school-invite-photo">
-              <img
-                src={schoolInviteImage}
-                alt="Sunlit classroom with wooden desks and chairs in Hồ Chí Minh City, Vietnam"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div className="journey-page__school-invite-copy">
-              <h2 id="journey-invite-title">Invite Us to Your School</h2>
-              <p>
-                Are you a school principal, teacher, school counsellor or educational
-                representative? Would you like us to visit your school and organise
-                a mental health awareness presentation for your students? We would
-                be delighted to hear from you.
-              </p>
-              <p className="journey-page__availability">
-                Presentations are free. As we travel on foot with a donkey, visits
-                and dates depend on our route, weather and our donkey&apos;s well-being.
-                We cannot guarantee every invitation.
-              </p>
-              <button className="journey-page__button" type="button" onClick={() => openInquiry("school")}>
-                Invite us to your school <span aria-hidden="true">→</span>
-              </button>
-            </div>
+            <Link className="journey-page__button" to={getLocalizedPath("visits/school", language)}>
+              Explore school visits <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="journey-page__follow" aria-labelledby="journey-follow-title">
         <div className="journey-page__wrap journey-page__follow-inner">
-          <div>
+          <div className="journey-page__reveal">
             <h2 id="journey-follow-title">Follow Our Footsteps</h2>
             <p>
               Throughout our journey, we will share our progress, stories,
@@ -407,7 +235,7 @@ function Journey() {
               </ul>
             </div>
           </div>
-          <div className="journey-page__follow-links">
+          <div className="journey-page__follow-links journey-page__reveal">
             <Link to={getLocalizedPath("blog", language)}>Explore stories <span aria-hidden="true">↗</span></Link>
             <Link to={getLocalizedPath("walk-with-us", language)}>Walk with us <span aria-hidden="true">↗</span></Link>
           </div>
@@ -419,84 +247,7 @@ function Journey() {
           </p>
         </div>
       </section>
-
-      <dialog
-        ref={dialogRef}
-        className="journey-page__dialog"
-        aria-labelledby="journey-dialog-title"
-      >
-        <div className="journey-page__dialog-header">
-          <div>
-            <h2 id="journey-dialog-title">
-              {formType === "host" ? "Offer to host us" : "Invite us to your school"}
-            </h2>
-          </div>
-          <button
-            className="journey-page__dialog-close"
-            type="button"
-            aria-label="Close form"
-            onClick={() => dialogRef.current?.close()}
-          >
-            ×
-          </button>
-        </div>
-
-        <p className="journey-page__dialog-intro">
-          {formType === "host"
-            ? "Tell us where you are and what space you could offer. A general area is enough for now."
-            : "Tell us about your school and the students you would like us to meet."}
-        </p>
-
-        <form key={formType} className="journey-page__form" onSubmit={handleInquirySubmit}>
-          <div className="journey-page__form-grid">
-            <label>
-              <span className="journey-page__field-label">Name*</span>
-              <input name="name" type="text" autoComplete="name" maxLength="100" required />
-            </label>
-            <label>
-              <span className="journey-page__field-label">Email address*</span>
-              <input name="email" type="email" autoComplete="email" maxLength="254" required />
-            </label>
-            {formType === "school" && (
-              <label>
-                <span className="journey-page__field-label">School name*</span>
-                <input name="school" type="text" maxLength="160" required />
-              </label>
-            )}
-            <label>
-              <span className="journey-page__field-label">Town / province*</span>
-              <input name="area" type="text" maxLength="120" required />
-            </label>
-            {formType === "school" && (
-              <label>
-                <span className="journey-page__field-label">Student year groups*</span>
-                <input name="yearGroups" type="text" placeholder="For example, Year 10–12" maxLength="100" required />
-              </label>
-            )}
-            <label>
-              <span className="journey-page__field-label">
-                {formType === "host" ? "When could you host us?" : "Preferred dates"}
-              </span>
-              <input name="availability" type="text" placeholder="Dates can be flexible" maxLength="120" />
-            </label>
-          </div>
-
-          {formType === "host" && (
-            <label>
-              <span className="journey-page__field-label">Space, water and shelter for our donkey*</span>
-              <textarea name="donkeySpace" rows="3" maxLength="600" required />
-            </label>
-          )}
-          <label>
-            <span className="journey-page__field-label">Anything else we should know?</span>
-            <textarea name="message" rows="3" maxLength="800" />
-          </label>
-
-          <button className="journey-page__button journey-page__button--submit" type="submit">
-            Submit <span aria-hidden="true">→</span>
-          </button>
-        </form>
-      </dialog>
+      <JourneyInquiryDialog dialogRef={dialogRef} formType="host" />
     </article>
   );
 }

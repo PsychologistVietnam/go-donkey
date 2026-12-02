@@ -1,7 +1,8 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
+import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import "./JourneyUpdates.css";
 
 // ====================================
@@ -9,9 +10,9 @@ import "./JourneyUpdates.css";
 // ====================================
 
 const initialLocation = {
-  city: "Da Lat",
+  city: "Đất Mũi",
   country: "Vietnam",
-  position: [11.9404, 108.4583],
+  position: [8.6084, 104.7187],
   status: "walking",
   updatedAt: null,
 };
@@ -31,86 +32,12 @@ const activities = {
 };
 
 // ====================================
-// DEMO BLOGS & VIDEOS
-// ====================================
-
-const blogs = [
-  {
-    id: 1,
-    title: "Week 6: Mountains, Rain and Kindness",
-    date: "Nov 11, 2026",
-    excerpt:
-      "A tough week in the highlands, but also full of kindness from local people.",
-    image: "/images/blog-1.jpg",
-  },
-  {
-    id: 2,
-    title: "School Visit: Talking About Mental Health",
-    date: "Nov 7, 2026",
-    excerpt:
-      "We visited a secondary school to talk openly about stress and emotions.",
-    image: "/images/blog-2.jpg",
-  },
-];
-
-const videos = [
-  {
-    id: 1,
-    title: "GoDonkey Journey – Week 5",
-    duration: "7:28",
-    image: "/images/video-1.jpg",
-  },
-  {
-    id: 2,
-    title: "Camp Life with the Donkey",
-    duration: "4:12",
-    image: "/images/video-2.jpg",
-  },
-  {
-    id: 3,
-    title: "Mental Health at Schools",
-    duration: "5:02",
-    image: "/images/video-3.jpg",
-  },
-  {
-    id: 4,
-    title: "The Road to Da Lat",
-    duration: "3:47",
-    image: "/images/video-4.jpg",
-  },
-];
-
-// ====================================
-// IMAGE WITH FALLBACK
-// ====================================
-
-function Thumbnail({ src, alt, icon }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div className="updates__thumbnail">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <i
-          className={`fa-solid ${icon}`}
-          aria-hidden="true"
-        />
-      )}
-    </div>
-  );
-}
-
-// ====================================
 // MAIN SECTION
 // ====================================
 
 export default function JourneyUpdates() {
+  const { pathname } = useLocation();
+  const language = getLanguageFromPath(pathname);
   const [location, setLocation] = useState(initialLocation);
   const [mapOpen, setMapOpen] = useState(false);
 
@@ -227,7 +154,10 @@ export default function JourneyUpdates() {
             </div>
 
             <div className="updates__footer">
-              <Link to="/journey" className="updates__view">
+              <Link
+                to={getLocalizedPath("journey", language)}
+                className="updates__view"
+              >
                 View Journey
                 <i
                   className="fa-solid fa-arrow-right"
@@ -258,34 +188,16 @@ export default function JourneyUpdates() {
               </p>
             </div>
 
-            <div className="updates__list">
-              {blogs.map((blog) => (
-                <div className="updates__item" key={blog.id}>
-                  <Thumbnail
-                    src={blog.image}
-                    alt={blog.title}
-                    icon="fa-image"
-                  />
-
-                  <div className="updates__item-content">
-                    <h3 className="updates__item-title">
-                      {blog.title}
-                    </h3>
-
-                    <span className="updates__meta">
-                      {blog.date}
-                    </span>
-
-                    <p className="updates__item-description">
-                      {blog.excerpt}
-                    </p>
-                  </div>
-                </div>
-              ))}
+            <div className="updates__empty">
+              <i className="fa-solid fa-feather" aria-hidden="true" />
+              <p>New stories are coming soon.</p>
             </div>
 
             <div className="updates__footer">
-              <Link to="/blog" className="updates__view">
+              <Link
+                to={getLocalizedPath("blog", language)}
+                className="updates__view"
+              >
                 View All
                 <i
                   className="fa-solid fa-arrow-right"
@@ -316,35 +228,16 @@ export default function JourneyUpdates() {
               </p>
             </div>
 
-            <div className="updates__video-list">
-              {videos.map((video, index) => (
-                <div
-                  key={video.id}
-                  className={`updates__video ${
-                    index === 0 ? "updates__video--featured" : ""
-                  }`}
-                >
-                  <div className="updates__video-image">
-                    <Thumbnail
-                      src={video.image}
-                      alt={video.title}
-                      icon="fa-video"
-                    />
-
-                    <span className="updates__duration">
-                      {video.duration}
-                    </span>
-                  </div>
-
-                  <h3 className="updates__video-title">
-                    {video.title}
-                  </h3>
-                </div>
-              ))}
+            <div className="updates__empty">
+              <i className="fa-solid fa-video" aria-hidden="true" />
+              <p>New videos are coming soon.</p>
             </div>
 
             <div className="updates__footer">
-              <Link to="/blog" className="updates__view">
+              <Link
+                to={getLocalizedPath("blog", language)}
+                className="updates__view"
+              >
                 View All
                 <i
                   className="fa-solid fa-arrow-right"

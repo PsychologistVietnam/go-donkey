@@ -16,6 +16,7 @@ const translations = {
   en: {
     home: "Home",
     journey: "The Journey",
+    visits: "Visits",
     whoAreWe: "Who are we",
     walk: "Walk with us",
     stories: "Blog & Video",
@@ -27,6 +28,7 @@ const translations = {
   vi: {
     home: "Trang chủ",
     journey: "Hành trình",
+    visits: "Các chuyến thăm",
     whoAreWe: "Chúng tôi là ai",
     walk: "Đi cùng chúng tôi",
     stories: "Blog & Video",
@@ -38,6 +40,7 @@ const translations = {
   nl: {
     home: "Home",
     journey: "De reis",
+    visits: "Bezoeken",
     whoAreWe: "Wie zijn wij",
     walk: "Loop met ons",
     stories: "Blog & Video",

@@ -9,20 +9,29 @@ import "./Footer.css";
 
 const footerGroups = [
   {
-    title: "Quick Links",
+    id: "discover",
+    title: "Discover",
     links: [
       { page: "home", label: "Home", icon: "fa-house" },
-      { page: "journey", label: "The Journey", icon: "fa-person-walking" },
-      { page: "who-are-we", label: "Who are we", icon: "fa-users" },
-      { page: "walk-with-us", label: "Walk with us", icon: "fa-person-walking" },
+      { page: "journey", label: "The Journey", icon: "fa-route" },
+      { page: "visits", label: "Visits", icon: "fa-school" },
     ],
   },
   {
-    title: "Explore",
+    id: "about",
+    title: "About & Join",
+    links: [
+      { page: "who-are-we", label: "Who are we", icon: "fa-users" },
+      { page: "walk-with-us", label: "Walk with us", icon: "fa-person-walking" },
+      { page: "contact-us", label: "Contact Us", icon: "fa-circle-info" },
+    ],
+  },
+  {
+    id: "stories",
+    title: "Stories & Support",
     links: [
       { page: "blog", label: "Blog & Video", icon: "fa-book-open" },
       { page: "hope", label: "Support Hope", icon: "fa-heart" },
-      { page: "contact-us", label: "Contact Us", icon: "fa-circle-info" },
       { page: "donate", label: "Donate Now", icon: "fa-hand-holding-heart" },
     ],
   },
@@ -66,13 +75,18 @@ function Footer() {
                 </span>
               ))}
             </div>
+            <p className="footer__copyright">
+              <span>© {new Date().getFullYear()} GoDonkey.org</span>
+              <span aria-hidden="true">|</span>
+              <strong>Walk for Hope</strong>
+            </p>
           </div>
 
           {footerGroups.map((group) => (
             <nav
-              className="footer__link-group"
+              className={`footer__link-group footer__link-group--${group.id}`}
               aria-label={group.title}
-              key={group.title}
+              key={group.id}
             >
               <h2 className="footer__heading">{group.title}</h2>
               <ul>
@@ -88,67 +102,59 @@ function Footer() {
             </nav>
           ))}
 
-          <img
-            className="footer__journey-art"
-            src={journeyArt}
-            alt=""
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-
-      <div className="footer__facts">
-        <div className="footer__facts-container">
-          <div className="footer__fact footer__fact--hope">
-            <span className="footer__support-label">In support of</span>
-            <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" />
-            <p>
-              <strong>Suicide Prevention Hotline</strong>
-              <a href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">hyvongsong.com</a>
-            </p>
-          </div>
-
-          <div className="footer__fact footer__fact--start">
-            <i className="fa-regular fa-calendar-days" aria-hidden="true" />
-            <p>
-              <span>Journey Starts</span>
-              <strong>September 4, 2027</strong>
-            </p>
-          </div>
-
-          <div className="footer__fact footer__fact--distance">
-            <span className="footer__fact-icon" aria-hidden="true">
-              <i className="fa-solid fa-person-walking" />
-            </span>
-            <p>
-              <span>Total Distance</span>
-              <strong>3,450 km</strong>
-            </p>
-          </div>
-
-          <div className="footer__fact footer__fact--goal">
-            <span className="footer__fact-icon" aria-hidden="true">
-              <i className="fa-solid fa-mountain-sun" />
-            </span>
-            <p>
-              <span>Goal</span>
-              <strong>Raise awareness for mental health and suicide prevention</strong>
+          <div className="footer__journey">
+            <img
+              className="footer__journey-art"
+              src={journeyArt}
+              alt=""
+              aria-hidden="true"
+            />
+            <p className="footer__route">
+              <img src={flagVi} alt="Vietnam flag" />
+              <span>From South to North Vietnam</span>
             </p>
           </div>
         </div>
-      </div>
 
-      <div className="footer__bottom">
-        <div className="footer__bottom-container">
-          <p className="footer__copyright">
-            <span>© {new Date().getFullYear()} GoDonkey.org</span>
-            <span aria-hidden="true">|</span>
-            <strong>Walk for Hope</strong>
-          </p>
-          <p className="footer__route">
-            <img src={flagVi} alt="Vietnam flag" />
-            <span>From South to North Vietnam</span>
-          </p>
+        <div className="footer__facts">
+          <div className="footer__facts-container">
+            <div className="footer__fact footer__fact--hope">
+              <span className="footer__support-label">In support of</span>
+              <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" />
+              <p>
+                <strong>Suicide Prevention Hotline</strong>
+                <a href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">hyvongsong.com</a>
+              </p>
+            </div>
+
+            <div className="footer__fact footer__fact--start">
+              <i className="fa-regular fa-calendar-days" aria-hidden="true" />
+              <p>
+                <span>Journey Starts</span>
+                <strong>September 4, 2027</strong>
+              </p>
+            </div>
+
+            <div className="footer__fact footer__fact--distance">
+              <span className="footer__fact-icon" aria-hidden="true">
+                <i className="fa-solid fa-person-walking" />
+              </span>
+              <p>
+                <span>Total Distance</span>
+                <strong>3,450 km</strong>
+              </p>
+            </div>
+
+            <div className="footer__fact footer__fact--goal">
+              <span className="footer__fact-icon" aria-hidden="true">
+                <i className="fa-solid fa-mountain-sun" />
+              </span>
+              <p>
+                <span>Goal</span>
+                <strong>Raise awareness for mental health and suicide prevention</strong>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

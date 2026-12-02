@@ -7,10 +7,18 @@ import { getLanguageFromPath, SUPPORTED_LANGUAGES } from "../routing/paths";
 const pageTitles = {
   en: {
     journey: "The Journey",
-    "who-are-we": "Who are we",
+    visits: "Visits",
+    "visits/school": "School Visits",
+    "visits/venue": "Offer a Venue",
+    "visits/project": "Projects",
+    "visits/others": "Other Invitations",
+    "who-are-we": "Our Donkey",
     donkey: "Who are we",
     "walk-with-us": "Walk with us",
     blog: "Blog & Video",
+    "stories/blog": "Our Stories",
+    "stories/blog/post": "Story",
+    "stories/videos": "Video Diaries",
     hope: "Support Hope",
     donate: "Donate Now",
     "contact-us": "Contact Us",
@@ -18,10 +26,18 @@ const pageTitles = {
   },
   vi: {
     journey: "Hành trình",
-    "who-are-we": "Chúng tôi là ai",
+    visits: "Các chuyến thăm",
+    "visits/school": "Thăm trường",
+    "visits/venue": "Địa điểm nghỉ",
+    "visits/project": "Dự án",
+    "visits/others": "Lời mời khác",
+    "who-are-we": "Chú lừa của chúng tôi",
     donkey: "Chúng tôi là ai",
     "walk-with-us": "Đi cùng chúng tôi",
     blog: "Blog & Video",
+    "stories/blog": "Our Stories",
+    "stories/blog/post": "Story",
+    "stories/videos": "Video Diaries",
     hope: "Hỗ trợ Hope",
     donate: "Quyên góp",
     "contact-us": "Liên hệ",
@@ -29,10 +45,18 @@ const pageTitles = {
   },
   nl: {
     journey: "De reis",
-    "who-are-we": "Wie zijn wij",
+    visits: "Bezoeken",
+    "visits/school": "Schoolbezoeken",
+    "visits/venue": "Overnachting aanbieden",
+    "visits/project": "Projecten",
+    "visits/others": "Andere uitnodigingen",
+    "who-are-we": "Onze ezel",
     donkey: "Wie zijn wij",
     "walk-with-us": "Loop met ons",
     blog: "Blog & Video",
+    "stories/blog": "Our Stories",
+    "stories/blog/post": "Story",
+    "stories/videos": "Video Diaries",
     hope: "Steun Hope",
     donate: "Doneer nu",
     "contact-us": "Neem contact op",
@@ -53,7 +77,9 @@ function MainLayout() {
     const pageSegments = SUPPORTED_LANGUAGES.includes(segments[0])
       ? segments.slice(1)
       : segments;
-    const page = pageSegments.length === 1 ? pageSegments[0] : null;
+    const page = pageSegments.length === 3 && pageSegments[0] === "stories" && pageSegments[1] === "blog"
+      ? "stories/blog/post"
+      : pageSegments.join("/");
     const title =
       pageSegments.length === 0
         ? "GoDonkey"
