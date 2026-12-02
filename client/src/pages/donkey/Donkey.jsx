@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import donkeyImage from "../../assets/images/donkey/donkey.jpg";
-import cartImage from "../../assets/images/donkey/cart.jpg";
+import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
+import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
 import grazingImage from "../../assets/images/donkey/grazing.jpg";
-import mountainRoadImage from "../../assets/images/donkey/mountain-road.jpg";
+import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import ruralHouseImage from "../../assets/images/donkey/rural-house.jpg";
 import restingImage from "../../assets/images/donkey/resting.jpg";
 import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jpg";

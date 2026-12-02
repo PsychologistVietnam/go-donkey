@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import footerBackground from "../../assets/images/home/footer-bg.jpg";
-import footerLogo from "../../assets/images/home/logo-footer-optimized.png";
+import footerLogo from "../../assets/images/home/logo-footer-small.png";
 import journeyArt from "../../assets/images/home/journey-optimized.png";
 import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 import flagVi from "flag-icons/flags/4x3/vn.svg";
@@ -79,7 +79,7 @@ function Footer() {
               to={getLocalizedPath("home", language)}
               aria-label="GoDonkey home"
             >
-              <img src={footerLogo} alt="GoDonkey.org" width="960" height="320" loading="lazy" decoding="async" />
+              <img src={footerLogo} alt="GoDonkey.org" width="640" height="213" loading="lazy" decoding="async" />
             </Link>
             <p className="footer__description">
               Walking across Vietnam to raise awareness for mental health and

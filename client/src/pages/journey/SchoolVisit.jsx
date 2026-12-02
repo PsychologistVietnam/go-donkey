@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import classroomDiscussionImage from "../../assets/images/visits/classroom-discussion.jpg";
 import classroomInteractionImage from "../../assets/images/visits/classroom-interaction.jpg";
-import classroomSpaceImage from "../../assets/images/visits/classroom-space.jpg";
+import classroomSpaceImage from "../../assets/images/visits/classroom-space-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import useJourneyReveal from "./useJourneyReveal";

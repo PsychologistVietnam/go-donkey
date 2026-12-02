@@ -1,4 +1,4 @@
-import mountainRoad from "../../assets/images/donkey/mountain-road.jpg";
+import mountainRoad from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import villagePath from "../../assets/images/hope/village-path.jpg";
 import walkingTogether from "../../assets/images/hope/walking-together.jpg";
 import ruralHouse from "../../assets/images/donkey/rural-house.jpg";

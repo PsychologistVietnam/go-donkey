@@ -55,10 +55,12 @@ function Hope() {
     <article className="hope-page" aria-labelledby="hope-title">
       <header className="hope-page__hero">
         <div className="hope-page__hero-copy">
-          <h1 id="hope-title">Support HOPE</h1>
+          <h1 id="hope-title">
+            Support Hope
+            <span className="hope-page__hero-subtitle">A Free Crisis Hotline for Locals.</span>
+          </h1>
           <p className="hope-page__hero-lead">Because everyone deserves to be heard. Every life matters.</p>
           <p>GoDonkey is more than a walking expedition through Vietnam. Behind every kilometre we walk is a meaningful mission: supporting HOPE, a suicide prevention hotline dedicated to making mental health support more accessible throughout Vietnam.</p>
-          <p>Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.</p>
           <strong className="hope-page__hero-close">Together, we want to change that.</strong>
           <div className="hope-page__actions">
             <ExternalLink className="hope-page__button" href={hopeDonations}>Donate to HOPE</ExternalLink>
@@ -66,7 +68,7 @@ function Hope() {
           </div>
         </div>
         <figure className="hope-page__hero-photo">
-          <img src={handsTogetherPhoto} alt="Several people placing their hands together in support" fetchPriority="high" />
+          <img src={handsTogetherPhoto} alt="Two people holding hands beside the HOPE logo" fetchPriority="high" />
         </figure>
       </header>
 
@@ -79,6 +81,7 @@ function Hope() {
           </div>
         </div>
         <div className="hope-page__section-body">
+          <p>Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.</p>
           <p>HOPE is a suicide prevention initiative in Vietnam, offering a listening ear to people experiencing emotional distress, loneliness, overwhelming difficulties or suicidal thoughts.</p>
           <p>Through its hotline and dedicated volunteers, HOPE aims to provide a safe, compassionate and non-judgmental space where people can talk about what they are going through.</p>
           <h3>Five core objectives</h3>

@@ -3,7 +3,7 @@ import classroomImage from "../../assets/images/visits/classroom-interaction.jpg
 import venueImage from "../../assets/images/visits/venue-house.jpg";
 import projectImage from "../../assets/images/visits/community-project.jpg";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
-import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
+import heroImage from "../../assets/images/visits/classroom-discussion.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";
@@ -74,7 +74,7 @@ function Visits() {
         <div className="journey-page__hero-image visits-hub__hero-image">
           <img
             src={heroImage}
-            alt="A person walking along a tree-lined road in Đà Lạt, Vietnam"
+            alt="Students attending a classroom presentation in Vietnam"
             fetchPriority="high"
           />
         </div>

@@ -19,7 +19,7 @@ const pageTitles = {
     "stories/blog": "Our Stories",
     "stories/blog/post": "Story",
     "stories/videos": "Video Diaries",
-    hope: "Support Hope",
+    hope: "Support Hope – A Free Crisis Hotline for Locals.",
     donate: "Donate Now",
     "contact-us": "Contact Us",
     notFound: "Page not found",
