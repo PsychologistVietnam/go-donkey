@@ -3,7 +3,7 @@ import "./Contact.css";
 import walkingTogether from "../../assets/images/contact/walking-together.jpg";
 import vietnamCountryside from "../../assets/images/contact/vietnam-countryside.jpg";
 import writingMessage from "../../assets/images/contact/writing-message.jpg";
-import hopeLogo from "../../assets/images/home/hope-logo.png";
+import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 
 const contactTopics = [
   ["Walk With Us", "Apply to join our adventure for 3, 5 or 10 days."],

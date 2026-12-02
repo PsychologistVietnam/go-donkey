@@ -1,5 +1,5 @@
 import dalatLandscape from "../../assets/images/donkey/dalat-landscape.jpg";
-import schoolConversation from "../../assets/images/hope/education.png";
+import schoolConversation from "../../assets/images/hope/education.jpg";
 import donkeyResting from "../../assets/images/donkey/resting.jpg";
 import community from "../../assets/images/hope/walking-conversation.jpg";
 

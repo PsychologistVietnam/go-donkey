@@ -1,9 +1,10 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
-import footerBackground from "../../assets/images/home/footer-bg.png";
-import footerLogo from "../../assets/images/home/logo-footer.png";
-import journeyArt from "../../assets/images/home/journey.png";
-import hopeLogo from "../../assets/images/home/hope-logo.png";
+import footerBackground from "../../assets/images/home/footer-bg.jpg";
+import footerLogo from "../../assets/images/home/logo-footer-optimized.png";
+import journeyArt from "../../assets/images/home/journey-optimized.png";
+import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 import flagVi from "flag-icons/flags/4x3/vn.svg";
 import "./Footer.css";
 
@@ -48,12 +49,28 @@ const socialIcons = [
 function Footer() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
+  const footerRef = useRef(null);
+  const [backgroundReady, setBackgroundReady] = useState(() => !window.IntersectionObserver);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setBackgroundReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "600px 0px" });
+
+    observer.observe(footerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="footer">
+    <footer className="footer" ref={footerRef}>
       <div
         className="footer__main"
-        style={{ "--footer-background": `url("${footerBackground}")` }}
+        style={{ "--footer-background": backgroundReady ? `url("${footerBackground}")` : "none" }}
       >
         <div className="footer__container">
           <div className="footer__brand">
@@ -62,7 +79,7 @@ function Footer() {
               to={getLocalizedPath("home", language)}
               aria-label="GoDonkey home"
             >
-              <img src={footerLogo} alt="GoDonkey.org" />
+              <img src={footerLogo} alt="GoDonkey.org" width="960" height="320" loading="lazy" decoding="async" />
             </Link>
             <p className="footer__description">
               Walking across Vietnam to raise awareness for mental health and
@@ -108,9 +125,13 @@ function Footer() {
               src={journeyArt}
               alt=""
               aria-hidden="true"
+              width="700"
+              height="525"
+              loading="lazy"
+              decoding="async"
             />
             <p className="footer__route">
-              <img src={flagVi} alt="Vietnam flag" />
+              <img src={flagVi} alt="Vietnam flag" loading="lazy" decoding="async" />
               <span>From South to North Vietnam</span>
             </p>
           </div>
@@ -120,7 +141,7 @@ function Footer() {
           <div className="footer__facts-container">
             <div className="footer__fact footer__fact--hope">
               <span className="footer__support-label">In support of</span>
-              <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" />
+              <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" width="600" height="300" loading="lazy" decoding="async" />
               <p>
                 <strong>Suicide Prevention Hotline</strong>
                 <a href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">hyvongsong.com</a>

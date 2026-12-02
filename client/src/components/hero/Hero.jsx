@@ -1,6 +1,6 @@
 
-import heroImage from "../../assets/images/home/hero.png";
-import heroPhoneImage from "../../assets/images/home/hero-phone.png";
+import heroImage from "../../assets/images/home/hero.jpg";
+import heroPhoneImage from "../../assets/images/home/hero-phone.jpg";
 import "./Hero.css";
 import Countdown from "../countdown/Countdown";
 import DonationProgress from "./DonationProgress";

@@ -3,12 +3,12 @@ import { getLocalizedPath } from "../../routing/paths";
 import { blogPosts } from "./blogPosts";
 import { videoPosts } from "./videoPosts";
 
-function StoryCard({ item, featured = false, to }) {
+function StoryCard({ item, featured = false, priority = false, to }) {
   const content = (
     <>
       {item.image && (
         <div className="stories-page__image-wrap">
-          <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+          <img src={item.image} alt={item.imageAlt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
         </div>
       )}
       <div className="stories-page__card-copy">
@@ -30,7 +30,7 @@ function StoryCard({ item, featured = false, to }) {
   );
 }
 
-function StoryCollection({ id, title, description, items, viewAllLabel, viewAllPath, getItemPath }) {
+function StoryCollection({ id, title, description, items, viewAllLabel, viewAllPath, getItemPath, priority = false }) {
   return (
     <section className="stories-page__collection" aria-labelledby={`${id}-heading`}>
       <div className="stories-page__collection-heading">
@@ -49,7 +49,7 @@ function StoryCollection({ id, title, description, items, viewAllLabel, viewAllP
         )}
       </div>
       <div className="stories-page__collection-grid" id={`${id}-items`}>
-        <StoryCard item={items[0]} featured to={getItemPath?.(items[0])} />
+        <StoryCard item={items[0]} featured priority={priority} to={getItemPath?.(items[0])} />
         <div className="stories-page__small-list">
           {items.slice(1).map((item) => (
             <StoryCard item={item} key={item.id} to={getItemPath?.(item)} />
@@ -77,6 +77,7 @@ function Blog() {
 
         <StoryCollection
           id="latest-posts"
+          priority
           title="Latest Blog Posts"
           description="Notes on the road ahead and the connections that make it meaningful."
           items={blogPosts.slice(0, 4)}

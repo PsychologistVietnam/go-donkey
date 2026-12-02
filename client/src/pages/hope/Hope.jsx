@@ -1,9 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
-import hopeLogo from "../../assets/images/home/hope-logo.png";
+import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 import handsTogetherPhoto from "../../assets/images/hope/hands-together.webp";
-import educationPhoto from "../../assets/images/hope/education.png";
-import communityPhoto from "../../assets/images/hope/team.png";
+import educationPhoto from "../../assets/images/hope/education.jpg";
+import communityPhoto from "../../assets/images/hope/team.jpg";
 import villageDonkeyPhoto from "../../assets/images/hope/village-donkey.jpg";
 import "./Hope.css";
 

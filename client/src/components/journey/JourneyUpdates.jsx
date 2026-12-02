@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
@@ -40,8 +40,18 @@ export default function JourneyUpdates() {
   const language = getLanguageFromPath(pathname);
   const [location, setLocation] = useState(initialLocation);
   const [mapOpen, setMapOpen] = useState(false);
+  const [mapRequested, setMapRequested] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 600px)").matches);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 600px)");
+    const updateMobile = () => setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener("change", updateMobile);
+    return () => mediaQuery.removeEventListener("change", updateMobile);
+  }, []);
 
   const activity = activities[location.status];
+  const renderMap = !isMobile || mapRequested;
 
   function toggleActivity() {
     setLocation((previous) => ({
@@ -91,7 +101,10 @@ export default function JourneyUpdates() {
               className="updates__map-toggle"
               aria-controls="journey-preview-map"
               aria-expanded={mapOpen}
-              onClick={() => setMapOpen((open) => !open)}
+              onClick={() => {
+                setMapRequested(true);
+                setMapOpen((open) => !open);
+              }}
             >
               <span>{mapOpen ? "Hide map" : "Show map"}</span>
               <i
@@ -104,12 +117,14 @@ export default function JourneyUpdates() {
               id="journey-preview-map"
               className={`updates__map${mapOpen ? "" : " updates__map--collapsed"}`}
             >
-              <JourneyMap
-                location={location}
-                activity={activity}
-                height="100%"
-                isVisible={mapOpen}
-              />
+              {renderMap && (
+                <JourneyMap
+                  location={location}
+                  activity={activity}
+                  height="100%"
+                  isVisible={!isMobile || mapOpen}
+                />
+              )}
 
               <span className="updates__demo">
                 DEMO

@@ -3,7 +3,7 @@ import classroomImage from "../../assets/images/visits/classroom-interaction.jpg
 import venueImage from "../../assets/images/visits/venue-house.jpg";
 import projectImage from "../../assets/images/visits/community-project.jpg";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
-import heroImage from "../../assets/images/visits/visits-hero.jpg";
+import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";

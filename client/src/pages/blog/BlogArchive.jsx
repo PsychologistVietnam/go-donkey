@@ -67,7 +67,7 @@ function BlogArchive() {
                 <Link className="blog-archive__feature-link" to={getLocalizedPath(`stories/blog/${featuredPost.slug}`, locale)}>
                   {featuredPost.image && (
                     <div className="blog-archive__feature-image">
-                      <img src={featuredPost.image} alt={featuredPost.imageAlt} loading="lazy" decoding="async" />
+                      <img src={featuredPost.image} alt={featuredPost.imageAlt} loading="eager" fetchPriority="high" decoding="async" />
                     </div>
                   )}
                   <div className="blog-archive__feature-copy">

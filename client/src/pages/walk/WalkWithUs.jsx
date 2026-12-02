@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import expeditionImage from "../../assets/images/home/hero.png";
+import expeditionImage from "../../assets/images/home/hero.jpg";
 import "./WalkWithUs.css";
 
 const roadImage =

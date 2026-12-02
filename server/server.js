@@ -81,6 +81,12 @@ app.use(["/auth", "/tracking", "/api"], (req, res) => {
 
 
  if (isProduction) {
+// Vite fingerprints build assets, so each new version gets a new URL.
+app.use("/assets", express.static(path.join(clientDist, "assets"), {
+  maxAge: "1y",
+  immutable: true,
+}));
+
  // React static files
 app.use(express.static(clientDist));
 
