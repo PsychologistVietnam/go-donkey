@@ -363,6 +363,29 @@
   object-fit: cover;
 }
 
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .donkey-page__story.is-visible .donkey-page__story-copy,
+  .donkey-page__story.is-visible .donkey-page__story-media {
+    animation: donkey-story-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .donkey-page__story.is-visible .donkey-page__story-media {
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes donkey-story-enter {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 #story-go .donkey-page__story-media img {
   object-position: 42% center;
 }

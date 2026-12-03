@@ -92,11 +92,6 @@ function Footer() {
                 </span>
               ))}
             </div>
-            <p className="footer__copyright">
-              <span>© {new Date().getFullYear()} GoDonkey.org</span>
-              <span aria-hidden="true">|</span>
-              <strong>Walk for Hope</strong>
-            </p>
           </div>
 
           {footerGroups.map((group) => (
@@ -120,6 +115,10 @@ function Footer() {
           ))}
 
           <div className="footer__journey">
+            <p className="footer__route">
+              <img src={flagVi} alt="Vietnam flag" loading="lazy" decoding="async" />
+              <span>From South to North Vietnam</span>
+            </p>
             <img
               className="footer__journey-art"
               src={journeyArt}
@@ -130,9 +129,10 @@ function Footer() {
               loading="lazy"
               decoding="async"
             />
-            <p className="footer__route">
-              <img src={flagVi} alt="Vietnam flag" loading="lazy" decoding="async" />
-              <span>From South to North Vietnam</span>
+            <p className="footer__copyright">
+              <span>© {new Date().getFullYear()} GoDonkey.org</span>
+              <span aria-hidden="true">|</span>
+              <strong>Walk for Hope</strong>
             </p>
           </div>
         </div>

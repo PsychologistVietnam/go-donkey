@@ -1,5 +1,11 @@
 :root {
   --page-gutter: 3rem;
+  --editorial-content-width: 120rem;
+  --editorial-grid-columns: repeat(2, minmax(0, 1fr));
+  --editorial-grid-gap: clamp(3rem, 5vw, 6rem);
+  --editorial-hero-surface: #e7eee3;
+  --editorial-hero-rule: #c6d6c3;
+  --editorial-hero-accent: #b38b3c;
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;

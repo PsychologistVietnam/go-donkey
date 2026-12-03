@@ -9,14 +9,14 @@ import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jp
 import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import tramPortrait from "../../assets/images/team/tram.jpg";
 import merijnPortrait from "../../assets/images/team/merijn.jpg";
-import dogPortrait from "../../assets/images/team/jean-piere.jpg";
+import dogPortrait from "../../assets/images/team/jean-louis.jpg";
 import catPortrait from "../../assets/images/team/em-oi.jpg";
 import "./Donkey.css";
 
 const teamMembers = [
-  { name: "Jean Piere", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogPortrait, imageAlt: "Illustrative photo of a brown dog", mobileOrder: 4 },
+  { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogPortrait, imageAlt: "Illustrative photo of a brown dog", mobileOrder: 4 },
   { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, mobileOrder: 2 },
-  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: donkeyImage, mobileOrder: 1 },
+  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: grazingImage, imageAlt: "A dark donkey walking through a pasture", mobileOrder: 1 },
   { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait, mobileOrder: 3 },
   { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catPortrait, imageAlt: "Illustrative photo of an orange cat", mobileOrder: 5 },
 ];
@@ -49,13 +49,13 @@ const animalStories = [
     ],
   },
   {
-    id: "story-jean-piere",
-    name: "Jean Piere",
+    id: "story-jean-louis",
+    name: "Jean Louis",
     label: "The curious companion",
     image: dogPortrait,
     imageAlt: "Illustrative photo of a brown dog",
     paragraphs: [
-      "Jean Piere brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
+      "Jean Louis brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
       "As the journey takes shape, he is part of the everyday moments that make it more than a route on a map: a pause in the shade, a new place to explore and another day spent together.",
     ],
   },
@@ -80,14 +80,14 @@ const teamFacts = [
 ];
 
 const welfareNeeds = [
-  "Sufficient and appropriate food.",
-  "Fresh and clean drinking water.",
-  "Regular breaks throughout the day.",
-  "A safe and comfortable place to spend the night.",
-  "Shade and protection from extreme weather.",
-  "Regular hoof care and health checks.",
-  "Sufficient time to rest and recover.",
-  "Opportunities to graze, relax and behave naturally.",
+  "Food suited to each animal and fresh, clean water.",
+  "Regular breaks, shade and protection from extreme weather.",
+  "Safe, comfortable places to rest and spend the night.",
+  "Health checks and veterinary care whenever needed.",
+  "Hoof and harness care for Go, with time to graze freely.",
+  "Paw checks and a comfortable walking pace for Jean Louis.",
+  "A quiet, secure space and familiar routine for Em Oi.",
+  "Time for each animal to rest and behave naturally.",
 ];
 
 const cartFeatures = [
@@ -188,7 +188,7 @@ function AnimalStories() {
             {animalStories.map(({ id, name, label, image, imageAlt, lead, paragraphs }, index) => (
               <article className="donkey-page__story" id={id} key={id} aria-labelledby={`${id}-title`}>
                 <span className="donkey-page__story-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <div className="donkey-page__story-copy" data-scroll-reveal>
+                <div className="donkey-page__story-copy">
                   <p className="donkey-page__story-label">{label}</p>
                   <h3 id={`${id}-title`}>{name}</h3>
                   {lead && (
@@ -198,7 +198,7 @@ function AnimalStories() {
                   )}
                   {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
-                <div className="donkey-page__story-media" data-scroll-reveal style={{ "--reveal-delay": "140ms" }}>
+                <div className="donkey-page__story-media">
                   <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
                 </div>
               </article>
@@ -282,8 +282,8 @@ function Donkey() {
           </nav>
 
           <ul className="donkey-page__team-grid" id="team-members">
-            {(isPhone ? mobileTeamMembers : teamMembers).map((member, index) => (
-              <li className="donkey-page__team-card" key={member.name} data-scroll-reveal style={{ "--reveal-delay": `${index * 90}ms` }}>
+            {(isPhone ? mobileTeamMembers : teamMembers).map((member) => (
+              <li className="donkey-page__team-card" key={member.name}>
                 <img
                   className="donkey-page__team-photo"
                   src={member.image}
@@ -312,23 +312,23 @@ function Donkey() {
 
       <div className="donkey-page__principle" data-scroll-reveal>
         <p>However, there is one principle that stands above everything else:</p>
-        <strong>Her well-being is more important than completing our journey.</strong>
+        <strong>Their well-being is more important than completing our journey.</strong>
       </div>
 
       <section className="donkey-page__section donkey-page__wrap" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
           <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
-          <p>Our donkey is not simply a means of transportation. She is our travelling companion, and her physical and emotional well-being will always be our first priority.</p>
+          <p>Go, Jean Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.</p>
           <figure className="donkey-page__welfare-photo">
-            <img src={grazingImage} alt="A donkey moving freely through a green pasture" loading="lazy" decoding="async" />
+            <img src={restingImage} alt="A donkey resting in a safe enclosure" loading="lazy" decoding="async" />
           </figure>
         </div>
         <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-          <p>Every day, we will make sure that she has access to:</p>
+          <p>We will adapt their daily care to what each animal needs:</p>
           <ul className="donkey-page__needs">{welfareNeeds.map((need) => <li key={need}>{need}</li>)}</ul>
-          <p>We will closely monitor her behaviour, appetite, energy levels and physical condition throughout the expedition.</p>
-          <p>If she does not want to walk, we will investigate why. If she needs to rest, we rest. If she shows signs of discomfort, exhaustion or illness, we will stop and seek appropriate veterinary care when needed.</p>
-          <p className="donkey-page__emphasis">No appointment, school visit, sponsorship agreement or daily distance target will ever take priority over her welfare.</p>
+          <p>We will pay attention to Go's, Jean Louis's and Em Oi's behaviour, appetite, energy and physical condition. A donkey, a dog and a cat respond differently to travel, noise and unfamiliar places.</p>
+          <p>If Go or Jean Louis needs to stop, we will stop. Em Oi will have a secure place to rest and will never be expected to keep pace on foot. If any of them shows signs of discomfort, exhaustion or illness, we will adjust our plans and seek veterinary care when needed.</p>
+          <p className="donkey-page__emphasis">No appointment, school visit, sponsorship agreement or daily distance target will ever take priority over the welfare of our animals.</p>
         </div>
       </section>
 
@@ -427,12 +427,12 @@ function Donkey() {
           <div className="donkey-page__promise-columns">
             <div data-scroll-reveal>
               <p>We have an ambitious goal of walking approximately 3,450 kilometres through Vietnam. However, completing that distance is not our ultimate measure of success.</p>
-              <p>A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that our donkey remains healthy, comfortable and well cared for.</p>
+              <p>A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that Go, Jean Louis and Em Oi remain healthy, comfortable and well cared for.</p>
             </div>
             <div className="donkey-page__promise-decisions" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
               <p>If our journey needs to change, we will change it.</p>
               <p>If our journey needs to stop, we will stop it.</p>
-              <p>We can change our plans. We can change our route. But we will never compromise the well-being of our donkey.</p>
+              <p>We can change our plans. We can change our route. But we will never compromise the well-being of our animals.</p>
             </div>
           </div>
           <p className="donkey-page__promise-quote" data-scroll-reveal>She is not carrying our mission. She is sharing it with us.</p>

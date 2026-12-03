@@ -3,7 +3,7 @@ import classroomImage from "../../assets/images/visits/classroom-interaction.jpg
 import venueImage from "../../assets/images/visits/venue-house.jpg";
 import projectImage from "../../assets/images/visits/community-project.jpg";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
-import heroImage from "../../assets/images/visits/classroom-discussion.jpg";
+import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";
@@ -47,64 +47,56 @@ function Visits() {
 
   return (
     <article ref={pageRef} className="journey-page visits-page visits-hub" aria-labelledby="visits-title">
-      <header className="journey-page__hero visits-hub__hero">
-        <div className="journey-page__hero-copy visits-hub__hero-copy">
-          <p className="visits-page__eyebrow">Visits &amp; invitations</p>
-          <h1 id="visits-title">Visits</h1>
-          <h2 className="visits-hub__question">Would you like to invite us?</h2>
-          <p className="visits-hub__lead">We are always happy to meet new people.</p>
-          <nav className="visits-hub__hero-actions" aria-label="Explore visits">
-            <a className="visits-hub__hero-action-primary" href="#visits-choices-title">
-              Explore invitations <span aria-hidden="true">↓</span>
-            </a>
-            <a href="mailto:godonkey@gmail.com?subject=Go%20Donkey%20invitation">
-              Email us <span aria-hidden="true">↗</span>
-            </a>
-          </nav>
-          <div className="visits-hub__hero-aside">
-            <p>
-              A school, a place to rest, a community project or a new idea: tell us
-              how our paths could cross during the journey.
-            </p>
-            <a href="mailto:godonkey@gmail.com?subject=Go%20Donkey%20invitation">
-              godonkey@gmail.com <span aria-hidden="true">↗</span>
-            </a>
+      <header className="visits-hub__header" aria-labelledby="visits-title">
+        <div className="visits-hub__header-inner journey-page__wrap">
+          <div className="visits-hub__header-heading">
+            <h1 id="visits-title">Visits</h1>
+            <p>Choose how we can meet along the journey.</p>
           </div>
-        </div>
-        <div className="journey-page__hero-image visits-hub__hero-image">
-          <img
-            src={heroImage}
-            alt="Students attending a classroom presentation in Vietnam"
-            fetchPriority="high"
-          />
+          <nav className="visits-hub__grid" aria-label="Choose an invitation">
+            {invitations.map((invitation, index) => (
+              <Link
+                className="visits-hub__card"
+                key={invitation.path}
+                to={getLocalizedPath(invitation.path, language)}
+              >
+                <div className="visits-hub__card-image">
+                  <img src={invitation.image} alt="" loading="eager" fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
+                </div>
+                <div className="visits-hub__card-body">
+                  <h2>{invitation.title}</h2>
+                  <p>{invitation.description}</p>
+                  <span className="visits-hub__card-action">
+                    {invitation.action} <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </nav>
         </div>
       </header>
 
-      <section className="visits-hub__choices journey-page__wrap" aria-labelledby="visits-choices-title">
-        <div className="visits-hub__choices-heading journey-page__reveal">
-          <p className="visits-page__section-label">How can we meet?</p>
-          <h2 id="visits-choices-title">Choose your invitation</h2>
-        </div>
-        <div className="visits-hub__grid">
-          {invitations.map((invitation, index) => (
-            <Link
-              className="visits-hub__card journey-page__reveal"
-              key={invitation.path}
-              to={getLocalizedPath(invitation.path, language)}
-            >
-              <div className="visits-hub__card-image">
-                <img src={invitation.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
-              </div>
-              <div className="visits-hub__card-body">
-                <span className="visits-hub__card-index" aria-hidden="true">0{index + 1}</span>
-                <h3>{invitation.title}</h3>
-                <p>{invitation.description}</p>
-                <span className="visits-hub__card-action">
-                  {invitation.action} <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-            </Link>
-          ))}
+      <section className="visits-hub__introduction" aria-labelledby="visits-introduction-title">
+        <div className="visits-hub__introduction-inner journey-page__wrap">
+          <div className="visits-hub__introduction-copy journey-page__reveal">
+            <h2 id="visits-introduction-title">Would you like to invite us?</h2>
+            <p className="visits-hub__lead">We are always happy to meet new people.</p>
+            <p className="visits-hub__introduction-text">
+              A school, a place to rest, a community project or a new idea: tell us
+              how our paths could cross during the journey.
+            </p>
+            <a className="visits-hub__email-link" href="mailto:godonkey@gmail.com?subject=Go%20Donkey%20invitation">
+              Email us <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <figure className="visits-hub__introduction-image">
+            <img
+              src={heroImage}
+              alt="A winding road through the mountains of Vietnam"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
     </article>
