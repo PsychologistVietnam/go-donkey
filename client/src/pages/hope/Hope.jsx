@@ -1,7 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
-import handsTogetherPhoto from "../../assets/images/hope/hands-together.webp";
+import heroPhoto from "../../assets/images/hope/hero.png";
+import heroLogo from "../../assets/images/hope/logo1.png";
 import educationPhoto from "../../assets/images/hope/education.jpg";
 import communityPhoto from "../../assets/images/hope/team.jpg";
 import villageDonkeyPhoto from "../../assets/images/hope/village-donkey.jpg";
@@ -68,7 +69,10 @@ function Hope() {
           </div>
         </div>
         <figure className="hope-page__hero-photo">
-          <img src={handsTogetherPhoto} alt="Two people holding hands beside the HOPE logo" fetchPriority="high" />
+          <img src={heroPhoto} alt="One person comforting another as they hold hands" fetchPriority="high" />
+          <span className="hope-page__hero-logo" aria-hidden="true">
+            <img src={heroLogo} alt="" decoding="async" />
+          </span>
         </figure>
       </header>
 

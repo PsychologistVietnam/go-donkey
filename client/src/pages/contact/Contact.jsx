@@ -13,6 +13,8 @@ const contactTopics = [
   "Other",
 ];
 
+const socialIcons = ["fa-youtube", "fa-facebook-f", "fa-instagram", "fa-tiktok", "fa-linkedin-in"];
+
 function Contact() {
   const formRef = useRef(null);
   const messageRef = useRef(null);
@@ -50,6 +52,14 @@ function Contact() {
             <a className="contact-page__explore" href="#contact-invitations" onClick={scrollToInvitations}>
               Explore more ways to connect <span aria-hidden="true">↓</span>
             </a>
+            <div className="contact-page__contact-links">
+              <a className="contact-page__hero-email" href="mailto:godonkey@gmail.com">godonkey@gmail.com</a>
+              <div className="contact-page__socials" aria-hidden="true">
+                {socialIcons.map((icon) => (
+                  <span className="contact-page__social" key={icon}><i className={`fa-brands ${icon}`} /></span>
+                ))}
+              </div>
+            </div>
           </div>
           <section className="contact-page__message" id="send-message" ref={formRef} aria-labelledby="contact-message-title">
             <h2 id="contact-message-title">Send Us a Message</h2>
@@ -70,18 +80,6 @@ function Contact() {
             </form>
           </section>
         </div>
-        <aside className="contact-page__direct" aria-labelledby="contact-direct-title">
-          <div className="contact-page__wrap contact-page__direct-inner">
-            <div className="contact-page__direct-details">
-              <h2 id="contact-direct-title">Get in Touch</h2>
-              <dl>
-                <div><dt>Email</dt><dd><a href="mailto:godonkey@gmail.com">godonkey@gmail.com</a></dd></div>
-                <div><dt>Website</dt><dd><a href="https://www.godonkey.org">www.godonkey.org</a></dd></div>
-              </dl>
-            </div>
-            <p>We will do our best to respond to your message as soon as possible. However, please understand that during our expedition, we may have limited internet access, particularly when travelling through remote areas of Vietnam.</p>
-          </div>
-        </aside>
       </header>
 
       <div className="contact-page__wrap contact-page__invitations" id="contact-invitations" ref={invitationsRef}>
@@ -89,6 +87,7 @@ function Contact() {
           <h2 id="contact-media-title">Media and Press Enquiries</h2>
           <p>We welcome local and international journalists, newspapers, television stations, radio stations, documentary makers and other media organisations interested in our expedition and its mission.</p>
           <p>For interviews, press releases, photographs, video materials or additional information, please contact us by email.</p>
+          <p>We will do our best to respond to your message as soon as possible. However, please understand that during our expedition, we may have limited internet access, particularly when travelling through remote areas of Vietnam.</p>
           <button className="contact-page__button" type="button" onClick={() => openForm("Media and Press")}>Send a media enquiry</button>
         </section>
         <section aria-labelledby="contact-partners-title">
@@ -100,13 +99,6 @@ function Contact() {
         </section>
       </div>
 
-      <section className="contact-page__closing" aria-labelledby="contact-closing-title">
-        <div className="contact-page__wrap">
-          <h2 id="contact-closing-title">Let's Stay Connected</h2>
-          <p>One donkey. Thousands of kilometres. Countless stories. One mission.</p>
-          <strong className="contact-page__closing-words"><span>Together, we walk.</span><span>Together, we connect.</span><span>Together, we give HOPE.</span></strong>
-        </div>
-      </section>
     </article>
   );
 }

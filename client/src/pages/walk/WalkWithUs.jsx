@@ -83,19 +83,14 @@ function CountUpDays({ days }) {
   const [count, setCount] = useState(() => {
     const canAnimate = typeof window !== "undefined"
       && "IntersectionObserver" in window
-      && window.matchMedia(
-        "(min-width: 601px) and (prefers-reduced-motion: no-preference)",
-      ).matches;
+      && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
     return canAnimate ? 1 : days;
   });
   const numberRef = useRef(null);
 
   useEffect(() => {
     const number = numberRef.current;
-    const motionAllowed = window.matchMedia(
-      "(min-width: 601px) and (prefers-reduced-motion: no-preference)",
-    ).matches;
-
+    const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
     if (!number || !motionAllowed || !window.IntersectionObserver) return;
 
     let frameId;
@@ -114,7 +109,7 @@ function CountUpDays({ days }) {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       frameId = window.requestAnimationFrame(animate);
-    }, { threshold: 0.6 });
+    }, { threshold: 0.4 });
 
     observer.observe(number);
     return () => {
@@ -173,6 +168,11 @@ function WalkWithUs() {
             with others. We welcome a maximum of two guests at any one time,
             joining us for:
           </p>
+          <p className="walk-page__intro-note">
+            You don't need to be a professional adventurer. You do, however, need
+            an open mind, a positive attitude and a willingness to step outside
+            your comfort zone.
+          </p>
         </div>
         <ul className="walk-page__durations" aria-label="Walking durations">
           {walkLengths.map(({ days, description }) => (
@@ -182,11 +182,6 @@ function WalkWithUs() {
             </li>
           ))}
         </ul>
-        <p className="walk-page__intro-note journey-page__reveal">
-          You don't need to be a professional adventurer. You do, however, need
-          an open mind, a positive attitude and a willingness to step outside
-          your comfort zone.
-        </p>
       </section>
 
       <section className="walk-page__section walk-page__wrap walk-page__field-notes" aria-labelledby="walk-unexpected-title">

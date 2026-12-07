@@ -1,7 +1,4 @@
 import { Link, useLocation } from "react-router-dom";
-import classroomImage from "../../assets/images/visits/classroom-interaction.jpg";
-import venueImage from "../../assets/images/visits/venue-house.jpg";
-import projectImage from "../../assets/images/visits/community-project.jpg";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
 import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
@@ -13,21 +10,21 @@ const invitations = [
   {
     title: "School",
     path: "visits/school",
-    image: classroomImage,
+    image: "https://images.pexels.com/photos/32476662/pexels-photo-32476662/free-photo-of-modern-exterior-of-international-school-campus.jpeg?auto=compress&dpr=1&h=750&w=1260",
     description: "Invite us to give a mental health presentation at your school.",
     action: "Explore school visits",
   },
   {
     title: "Venue",
     path: "visits/venue",
-    image: venueImage,
+    image: "https://images.pexels.com/photos/32602811/pexels-photo-32602811/free-photo-of-tranquil-camping-in-da-l-t-misty-forest.jpeg?auto=compress&dpr=1&h=750&w=1260",
     description: "Offer a safe place where the team and Go can rest overnight.",
     action: "Offer a place to stay",
   },
   {
     title: "Project",
     path: "visits/project",
-    image: projectImage,
+    image: "https://images.pexels.com/photos/33488298/pexels-photo-33488298/free-photo-of-discussion-informelle-en-classe-a-hanoi-au-vietnam.jpeg?auto=compress&dpr=1&h=750&w=1260",
     description: "Share a charity project or invite us to speak about mental health care.",
     action: "Tell us about your project",
   },

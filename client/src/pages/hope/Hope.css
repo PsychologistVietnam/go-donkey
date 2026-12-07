@@ -130,7 +130,36 @@
 
 .hope-page__hero-photo img {
   min-height: 46rem;
-  object-position: 85% center;
+  object-position: center;
+}
+
+.hope-page__hero-photo > img:first-child {
+  position: relative;
+}
+
+.hope-page__hero-photo .hope-page__hero-logo {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    z-index: 1;
+    display: block;
+    width: min(42%, 15rem);
+    aspect-ratio: 3.35 / 1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: rgba(1, 1, 1, 0.5);
+}
+
+.hope-page__hero-photo .hope-page__hero-logo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-9%, -37%);
 }
 
 .hope-page__hero-photo {
@@ -558,6 +587,10 @@
     object-position: center 55%;
   }
 
+  .hope-page__hero-photo .hope-page__hero-logo img {
+    height: auto;
+  }
+
   .hope-page__portrait img {
     max-height: 50rem;
     aspect-ratio: 16 / 10;
@@ -581,6 +614,16 @@
 
   .hope-page__hero-photo,
   .hope-page__hero-photo img { height: 30rem; }
+
+  .hope-page__hero-photo .hope-page__hero-logo {
+    right: 20px;
+    bottom: 20px;
+    width: min(48%, 18rem);
+  }
+
+  .hope-page__hero-photo .hope-page__hero-logo img {
+    height: auto;
+  }
 
   .hope-page__ways-list {
     grid-template-columns: 1fr;
