@@ -200,12 +200,6 @@
   background: var(--donate-gold);
 }
 
-.donate-page .donate-page__total-note {
-  margin-top: 2rem;
-  color: #dbe8d9;
-  font-size: 1.4rem;
-}
-
 .donate-page__summary {
   border-bottom: 1px solid var(--donate-rule);
 }

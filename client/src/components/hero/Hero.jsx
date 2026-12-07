@@ -1,6 +1,7 @@
 
 import heroImage from "../../assets/images/home/hero.jpg";
 import heroPhoneImage from "../../assets/images/home/hero-phone.jpg";
+import { fundraising } from "../../data/fundraising";
 import "./Hero.css";
 import Countdown from "../countdown/Countdown";
 import DonationProgress from "./DonationProgress";
@@ -23,12 +24,6 @@ const highlights = [
     description: "Support • Listen • Connect",
   },
 ];
-
-const donation = {
-  raised: 0,
-  goal: 1000000000,
-  currency: "VND",
-};
 
 const journey = {
   walked: 0,
@@ -88,7 +83,7 @@ export default function Hero() {
 
         <aside className="hero__sidebar" aria-label="Journey and donations">
           <JourneyProgress {...journey} />
-          <DonationProgress {...donation} />
+          <DonationProgress raised={fundraising.raised} goal={fundraising.goal} currency={fundraising.currency} />
         </aside>
         <HeroHighlights className="hero__highlights--mobile" />
       </div>

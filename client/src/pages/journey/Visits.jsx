@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
+import projectCardImage from "../../assets/images/visits/project-card-optimized.jpg";
 import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
@@ -24,7 +25,7 @@ const invitations = [
   {
     title: "Project",
     path: "visits/project",
-    image: "https://images.pexels.com/photos/33488298/pexels-photo-33488298/free-photo-of-discussion-informelle-en-classe-a-hanoi-au-vietnam.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    image: projectCardImage,
     description: "Share a charity project or invite us to speak about mental health care.",
     action: "Tell us about your project",
   },

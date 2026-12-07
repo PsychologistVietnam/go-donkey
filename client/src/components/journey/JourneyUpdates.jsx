@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
+import { usePosts } from "../../pages/blog/usePosts";
 import "./JourneyUpdates.css";
 
 // ====================================
@@ -31,6 +32,22 @@ const activities = {
   },
 };
 
+function PublishedDate({ value, language }) {
+  const date = new Date(value);
+  if (!value || Number.isNaN(date.getTime())) return null;
+  const locale = language === "vi" ? "vi-VN" : language === "nl" ? "nl-NL" : "en-GB";
+  return (
+    <time dateTime={value}>
+      {new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Ho_Chi_Minh",
+      }).format(date)}
+    </time>
+  );
+}
+
 // ====================================
 // MAIN SECTION
 // ====================================
@@ -38,6 +55,8 @@ const activities = {
 export default function JourneyUpdates() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
+  // Cùng nguồn dữ liệu với trang Blog; chỉ đọc các bài đã xuất bản, mới nhất trước.
+  const { posts, loading: postsLoading, error: postsError } = usePosts(1, 3);
   const [location, setLocation] = useState(initialLocation);
   const [mapOpen, setMapOpen] = useState(false);
   const [mapRequested, setMapRequested] = useState(false);
@@ -203,14 +222,52 @@ export default function JourneyUpdates() {
               </p>
             </div>
 
-            <div className="updates__empty">
-              <i className="fa-solid fa-feather" aria-hidden="true" />
-              <p>New stories are coming soon.</p>
-            </div>
+            {postsLoading ? (
+              <div className="updates__empty" role="status">
+                <p>Loading stories…</p>
+              </div>
+            ) : postsError ? (
+              <div className="updates__empty" role="alert">
+                <p>Stories could not be loaded. Please try again later.</p>
+              </div>
+            ) : posts.length > 0 ? (
+              <div className="updates__posts">
+                {posts.map((post) => (
+                  <article
+                    className="updates__post"
+                    key={post.id}
+                  >
+                    <Link
+                      className={`updates__post-link${post.image ? "" : " updates__post-link--text"}`}
+                      to={getLocalizedPath(`stories/blog/${post.slug}`, language)}
+                    >
+                      {post.image && (
+                        <img
+                          className="updates__post-image"
+                          src={post.image}
+                          alt={post.imageAlt ?? post.title}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <div className="updates__post-copy">
+                        <PublishedDate value={post.publishedAt} language={language} />
+                        <h3>{post.title}</h3>
+                      </div>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="updates__empty">
+                <i className="fa-solid fa-feather" aria-hidden="true" />
+                <p>New stories are coming soon.</p>
+              </div>
+            )}
 
             <div className="updates__footer">
               <Link
-                to={getLocalizedPath("blog", language)}
+                to={getLocalizedPath("stories/blog", language)}
                 className="updates__view"
               >
                 View All

@@ -1,14 +1,19 @@
 import { Link, useParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
-import { blogPosts } from "./blogPosts";
+import { usePost } from "./usePost";
+import { usePosts } from "./usePosts";
 
 function PostDate({ date, locale }) {
   const formatLocale = locale === "vi" ? "vi-VN" : locale === "nl" ? "nl-NL" : "en-GB";
+  const dateValue = date?.length === 10 ? `${date}T00:00:00` : date;
+  const parsed = new Date(dateValue);
+  if (Number.isNaN(parsed.getTime())) return null;
   const label = new Intl.DateTimeFormat(formatLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date(`${date}T00:00:00`));
+    timeZone: "Asia/Ho_Chi_Minh",
+  }).format(parsed);
 
   return <time dateTime={date}>{label}</time>;
 }
@@ -36,8 +41,17 @@ function ArticleBlock({ block, locale }) {
 function SinglePost() {
   const { locale, slug } = useParams();
   const archivePath = getLocalizedPath("stories/blog", locale);
-  const postIndex = blogPosts.findIndex((item) => item.slug === slug);
-  const post = blogPosts[postIndex];
+  const { post, loading, error } = usePost(slug);
+  const { posts } = usePosts(1, 4);
+
+
+  if (loading) {
+    return <p role="status">Loading...</p>
+  }
+
+  if (error) {
+    return <p role="alert">Error: {error}</p>
+  }
 
   if (!post) {
     return (
@@ -51,12 +65,10 @@ function SinglePost() {
     );
   }
 
-  const previousPost = blogPosts[postIndex - 1];
-  const nextPost = blogPosts[postIndex + 1];
-  const moreStories = [
-    ...blogPosts.slice(postIndex + 1),
-    ...blogPosts.slice(0, postIndex),
-  ].slice(0, 3);
+  const postIndex = posts.findIndex((item) => String(item.id) === String(post.id));
+  const previousPost = postIndex > 0 ? posts[postIndex - 1] : null;
+  const nextPost = postIndex >= 0 ? posts[postIndex + 1] : null;
+  const moreStories = posts.filter((item) => String(item.id) !== String(post.id)).slice(0, 3);
 
   return (
     <section className="page stories-page single-post" aria-labelledby="post-title">
@@ -71,18 +83,29 @@ function SinglePost() {
 
         <div className="single-post__layout">
           <article className="single-post__article">
+            {post.image && (
+              <figure className="single-post__cover">
+                <img
+                  src={post.image}
+                  alt={post.imageAlt ?? post.title}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </figure>
+            )}
             <header className="single-post__header">
               <span className="single-post__category">{post.category}</span>
               <h1 id="post-title">{post.title}</h1>
               <div className="single-post__meta">
-                <PostDate date={post.date} locale={locale} />
+               <PostDate date={post.publishedAt} locale={locale} />
                 {post.location && <span>{post.location}</span>}
               </div>
             </header>
 
             <div className="single-post__body">
-              {post.body?.length
-                ? post.body.map((block, index) => <ArticleBlock key={index} block={block} locale={locale} />)
+              {post.content.blocks?.length
+                ? post.content.blocks.map((block, index) => <ArticleBlock key={index} block={block} locale={locale} />)
                 : <p>{post.excerpt}</p>}
             </div>
 
@@ -119,7 +142,7 @@ function SinglePost() {
                     {item.image && <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />}
                     <div>
                       <h3>{item.title}</h3>
-                      <PostDate date={item.date} locale={locale} />
+                      <PostDate date={item.publishedAt} locale={locale} />
                     </div>
                   </Link>
                 </article>

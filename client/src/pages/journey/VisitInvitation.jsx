@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import venueImage from "../../assets/images/visits/venue-house.jpg";
-import projectImage from "../../assets/images/visits/community-project.jpg";
+import projectImage from "../../assets/images/visits/project-hero-optimized.jpg";
 import conversationImage from "../../assets/images/visits/community-conversation.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
@@ -37,7 +37,7 @@ const invitationPages = {
     introduction:
       "If you run a charity or community project, or would like us to speak about mental health care, tell us what you are doing and where we might meet.",
     image: projectImage,
-    imageAlt: "A speaker addressing students gathered in a school courtyard",
+    imageAlt: "People discussing ideas together in a small meeting",
     heading: "Tell us about your idea",
     details: [
       "What your project does and who it serves.",

@@ -515,6 +515,18 @@ a.stories-page__card-link:hover h3 {
   min-width: 0;
 }
 
+.single-post__cover {
+  margin: 0 0 2.8rem;
+}
+
+.single-post__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .single-post__header {
   padding-bottom: 3rem;
   border-bottom: 1px solid #cad4c8;

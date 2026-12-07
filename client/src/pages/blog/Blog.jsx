@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
-import { blogPosts } from "./blogPosts";
+import { usePosts } from "./usePosts";
 import { videoPosts } from "./videoPosts";
 
 function StoryCard({ item, featured = false, priority = false, to }) {
@@ -48,20 +48,21 @@ function StoryCollection({ id, title, description, items, viewAllLabel, viewAllP
           </a>
         )}
       </div>
-      <div className="stories-page__collection-grid" id={`${id}-items`}>
+      {items.length > 0 ? <div className="stories-page__collection-grid" id={`${id}-items`}>
         <StoryCard item={items[0]} featured priority={priority} to={getItemPath?.(items[0])} />
         <div className="stories-page__small-list">
           {items.slice(1).map((item) => (
             <StoryCard item={item} key={item.id} to={getItemPath?.(item)} />
           ))}
         </div>
-      </div>
+      </div> : <p>No stories have been published yet.</p>}
     </section>
   );
 }
 
 function Blog() {
   const { locale } = useParams();
+  const { posts, loading, error } = usePosts(1, 4);
 
   return (
     <section className="page stories-page" aria-labelledby="page-title">
@@ -75,16 +76,18 @@ function Blog() {
           our route across Vietnam to life.
         </p>
 
-        <StoryCollection
+        {loading ? <p role="status">Loading stories…</p> : error ? (
+          <p role="alert">{error}</p>
+        ) : <StoryCollection
           id="latest-posts"
           priority
           title="Latest Blog Posts"
           description="Notes on the road ahead and the connections that make it meaningful."
-          items={blogPosts.slice(0, 4)}
+          items={posts}
           viewAllLabel="View All Posts"
           viewAllPath={getLocalizedPath("stories/blog", locale)}
           getItemPath={(item) => getLocalizedPath(`stories/blog/${item.slug}`, locale)}
-        />
+        />}
 
         <StoryCollection
           id="video-diaries"

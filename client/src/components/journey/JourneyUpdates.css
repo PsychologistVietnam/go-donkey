@@ -187,6 +187,67 @@
   outline-offset: 3px;
 }
 
+/* Latest Blog dùng cover/thumbnail từ cùng API với trang danh sách Blog. */
+.updates__posts {
+  margin: 0 2rem;
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid #edf0eb;
+}
+
+.updates__post + .updates__post {
+  padding-top: 1.4rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid #edf0eb;
+}
+
+.updates__post-link {
+  display: grid;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.2rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.updates__post-link--text {
+  display: block;
+}
+
+.updates__post-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.updates__post-copy time {
+  color: #647166;
+  font-size: 1.2rem;
+}
+
+.updates__post-copy h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0.5rem 0 0;
+  color: #294c33;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.updates__post-link:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.updates__post-link:focus-visible {
+  outline: 2px solid #347a45;
+  outline-offset: 4px;
+}
+
 /* ====================================
    EMPTY BLOG / VIDEO STATES
 ==================================== */

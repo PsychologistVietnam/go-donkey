@@ -49,6 +49,11 @@ export default function DonationProgress({
         </span>
       </div>
 
+      <Link className="donation-progress__donate-link" to={getLocalizedPath("donate", language)}>
+        <span>Donate now</span>
+        <i className="fa-solid fa-heart" aria-hidden="true" />
+      </Link>
+
       <Link
         className="donation-progress__all-link"
         to={getLocalizedPath("donate", language)}
