@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Footer from "../components/footer/Footer";
 import Header from "../components/header/Header";
@@ -66,9 +66,9 @@ const pageTitles = {
 
 function MainLayout() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    // Scroll to the top of the page when the pathname changes
-    window.scrollTo(0, 0);
+  useLayoutEffect(() => {
+    // Đặt vị trí trước khi vẽ trang mới, tránh chớp nội dung ở vị trí cuộn của trang cũ.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   useEffect(() => {

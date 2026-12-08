@@ -30,7 +30,33 @@ function StoryCard({ item, featured = false, priority = false, to }) {
   );
 }
 
-function StoryCollection({ id, title, description, items, viewAllLabel, viewAllPath, getItemPath, priority = false }) {
+function StoryCollectionLoading() {
+  const placeholderCard = (featured = false) => (
+    <div className={`stories-page__card${featured ? " stories-page__card--featured" : ""}`}>
+      <div className="stories-page__card-link">
+        <div className="stories-page__image-wrap stories-page__placeholder" />
+        <div className="stories-page__card-copy">
+          <div className="stories-page__placeholder stories-page__placeholder--heading" />
+          <div className="stories-page__placeholder stories-page__placeholder--text" />
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div role="status" aria-label="Loading stories">
+      <p className="stories-page__loading-label">Loading stories…</p>
+      <div className="stories-page__collection-grid" aria-hidden="true">
+        {placeholderCard(true)}
+        <div className="stories-page__small-list">
+          {[0, 1, 2].map((index) => <div key={index}>{placeholderCard()}</div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StoryCollection({ id, title, description, items, viewAllLabel, viewAllPath, getItemPath, priority = false, loading = false, error = null }) {
   return (
     <section className="stories-page__collection" aria-labelledby={`${id}-heading`}>
       <div className="stories-page__collection-heading">
@@ -48,7 +74,7 @@ function StoryCollection({ id, title, description, items, viewAllLabel, viewAllP
           </a>
         )}
       </div>
-      {items.length > 0 ? <div className="stories-page__collection-grid" id={`${id}-items`}>
+      {loading ? <StoryCollectionLoading /> : error ? <p role="alert">{error}</p> : items.length > 0 ? <div className="stories-page__collection-grid" id={`${id}-items`}>
         <StoryCard item={items[0]} featured priority={priority} to={getItemPath?.(items[0])} />
         <div className="stories-page__small-list">
           {items.slice(1).map((item) => (
@@ -76,18 +102,18 @@ function Blog() {
           our route across Vietnam to life.
         </p>
 
-        {loading ? <p role="status">Loading stories…</p> : error ? (
-          <p role="alert">{error}</p>
-        ) : <StoryCollection
+        <StoryCollection
           id="latest-posts"
           priority
           title="Latest Blog Posts"
           description="Notes on the road ahead and the connections that make it meaningful."
           items={posts}
+          loading={loading}
+          error={error}
           viewAllLabel="View All Posts"
           viewAllPath={getLocalizedPath("stories/blog", locale)}
           getItemPath={(item) => getLocalizedPath(`stories/blog/${item.slug}`, locale)}
-        />}
+        />
 
         <StoryCollection
           id="video-diaries"

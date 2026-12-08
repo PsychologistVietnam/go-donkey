@@ -153,6 +153,26 @@
   min-width: 0;
 }
 
+.stories-page__loading-label {
+  margin-bottom: 1.6rem;
+  color: #647166;
+}
+
+.stories-page__placeholder {
+  background: #dfe7dc;
+}
+
+.stories-page__placeholder--heading {
+  width: 85%;
+  height: 5rem;
+  margin-bottom: 1.2rem;
+}
+
+.stories-page__placeholder--text {
+  width: 100%;
+  height: 7rem;
+}
+
 .stories-page__card-link {
   display: block;
   color: inherit;
@@ -517,6 +537,7 @@ a.stories-page__card-link:hover h3 {
 
 .single-post__cover {
   margin: 0 0 2.8rem;
+  background: #e7ece3;
 }
 
 .single-post__cover img {
@@ -525,6 +546,32 @@ a.stories-page__card-link:hover h3 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+/* Giữ bố cục và nền sáng khi chờ API, tránh lộ nền dark mode của :root. */
+.single-post__placeholder {
+  background: #dfe7dc;
+}
+
+.single-post__placeholder--cover {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2.8rem;
+}
+
+.single-post__placeholder--title {
+  width: 90%;
+  height: clamp(7rem, 10vw, 12rem);
+  margin-bottom: 1.8rem;
+}
+
+.single-post__placeholder--meta {
+  width: 40%;
+  height: 1.8rem;
+  margin-bottom: 1.8rem;
+}
+
+.single-post__placeholder--paragraph {
+  height: 8rem;
 }
 
 .single-post__header {
@@ -597,6 +644,30 @@ a.stories-page__card-link:hover h3 {
   color: #647166;
   font-size: 1.3rem;
   line-height: 1.5;
+}
+
+.single-post__images {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.single-post__images figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.single-post__images--normal {
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.single-post__images--gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.single-post__images--gallery img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .single-post__adjacent {

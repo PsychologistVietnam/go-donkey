@@ -34,7 +34,7 @@ function LegacyDonkeyRedirect() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <Routes>
         <Route element={<MainLayout />}>
           <Route path=":locale?" element={<LocalizedRoutes />}>

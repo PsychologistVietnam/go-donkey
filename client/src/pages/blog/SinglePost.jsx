@@ -27,6 +27,18 @@ function ArticleBlock({ block, locale }) {
   if (block.type === "link") {
     return <p><Link to={getLocalizedPath(block.page, locale)}>{block.label}</Link></p>;
   }
+  if (block.type === "images") {
+    return (
+      <div className={`single-post__images single-post__images--${block.layout}`}>
+        {block.images.map((image) => (
+          <figure key={image.mediaId}>
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+            {image.caption && <figcaption>{image.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    );
+  }
   if (block.type === "image" && block.src) {
     return (
       <figure>
@@ -38,6 +50,33 @@ function ArticleBlock({ block, locale }) {
   return null;
 }
 
+function PostLoading() {
+  return (
+    <section className="page stories-page single-post" aria-label="Loading story" aria-busy="true">
+      <div className="page__container single-post__container">
+        <p className="single-post__breadcrumb" role="status">Loading story…</p>
+        <div className="single-post__layout" aria-hidden="true">
+          <div className="single-post__article">
+            <div className="single-post__placeholder single-post__placeholder--cover" />
+            <div className="single-post__header">
+              <div className="single-post__placeholder single-post__placeholder--title" />
+              <div className="single-post__placeholder single-post__placeholder--meta" />
+            </div>
+            <div className="single-post__body">
+              <div className="single-post__placeholder single-post__placeholder--paragraph" />
+              <div className="single-post__placeholder single-post__placeholder--paragraph" />
+            </div>
+          </div>
+          <div className="single-post__sidebar">
+            <div className="single-post__placeholder single-post__placeholder--meta" />
+            <div className="single-post__placeholder single-post__placeholder--paragraph" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function SinglePost() {
   const { locale, slug } = useParams();
   const archivePath = getLocalizedPath("stories/blog", locale);
@@ -46,11 +85,19 @@ function SinglePost() {
 
 
   if (loading) {
-    return <p role="status">Loading...</p>
+    return <PostLoading />;
   }
 
   if (error) {
-    return <p role="alert">Error: {error}</p>
+    return (
+      <section className="page stories-page single-post" aria-labelledby="post-error-title">
+        <div className="page__container single-post__not-found">
+          <h1 id="post-error-title">Could not load this story</h1>
+          <p role="alert">{error}</p>
+          <Link className="page__button" to={archivePath}>Explore More Stories</Link>
+        </div>
+      </section>
+    );
   }
 
   if (!post) {

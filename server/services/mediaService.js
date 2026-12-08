@@ -3,7 +3,6 @@ import { basename, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
 import cloudinary from "../utils/cloudinary.js";
-import { createImage } from "../models/mediaModel.js";
 import { warn } from "../utils/logger.js";
 
 function uploadError(status, message) {
@@ -33,7 +32,8 @@ async function validateImage(file) {
 
 /** Xóa file tạm sau thành công hoặc lỗi; không xóa đường dẫn ngoài vùng upload. */
 export async function removeTemporaryImages(files = []) {
-    await Promise.all(files.map(async (file) => {
+    const selected = Array.isArray(files) ? files : Object.values(files).flat();
+    await Promise.all(selected.map(async (file) => {
         if (typeof file.path !== "string" ||
             resolve(dirname(file.path)) !== resolve(tmpdir()) ||
             !basename(file.path).startsWith("go-donkey-image-")) return;
@@ -45,38 +45,37 @@ export async function removeTemporaryImages(files = []) {
     }));
 }
 
-/** Upload từ đường dẫn file bằng SDK; SDK tự xác thực bằng credentials backend. */
-async function uploadOneImage(file, uploadedBy, index) {
-    let asset;
-    try {
-        asset = await cloudinary.uploader.upload(file.path, {
-            resource_type: "image",
-            allowed_formats: ["jpg", "png", "webp"],
-            public_id: `go-donkey/posts/${randomUUID()}`,
-            overwrite: false,
-            timeout: 60000,
-        });
-        const media = await createImage({
-            uploadedBy,
-            publicId: asset.public_id,
-            src: asset.secure_url,
-        });
-        return { index, success: true, ...media };
-    } catch {
-        // Nếu lưu metadata thất bại, dọn đúng asset mới tạo bởi lần upload này.
-        if (asset) {
+/** Xóa theo publicId; trả kết quả để DELETE không báo thành công khi còn ảnh lỗi. */
+export async function removeCloudinaryImages(assets) {
+    const results = new Array(assets.length);
+    let nextIndex = 0;
+    async function worker() {
+      while (nextIndex < assets.length) {
+        const index = nextIndex++;
+        const { publicId } = assets[index];
+        for (let attempt = 0; attempt < 2; attempt++) {
             try {
-                await cloudinary.uploader.destroy(asset.public_id, { resource_type: "image" });
+                const result = await cloudinary.uploader.destroy(publicId, {
+                    resource_type: "image", invalidate: true, timeout: 10000,
+                });
+                if (!["ok", "not found"].includes(result.result)) throw new Error("Cleanup failed");
+                results[index] = { publicId, success: true };
+                break;
             } catch {
-                warn("[media] Could not roll back a newly uploaded image");
+                if (attempt === 1) {
+                    results[index] = { publicId, success: false };
+                    warn(`[media] Cleanup pending for ${publicId}`);
+                }
             }
         }
-        return { index, success: false, message: "Could not upload or save this image" };
+      }
     }
+    await Promise.all(Array.from({ length: Math.min(2, assets.length) }, () => worker()));
+    return results;
 }
 
-/** Kiểm tra cả lô trước; tối đa 2 upload đồng thời, giữ kết quả theo thứ tự chọn. */
-export async function uploadPostImages(files, uploadedBy) {
+/** Upload cả lô hoặc thất bại cả lô; chưa ghi metadata vào database. */
+export async function uploadPostImages(files) {
     if (!Array.isArray(files) || files.length < 1 || files.length > 5) {
         throw uploadError(400, "Send 1 to 5 images");
     }
@@ -87,13 +86,29 @@ export async function uploadPostImages(files, uploadedBy) {
     for (const file of files) await validateImage(file);
 
     const results = new Array(files.length);
+    const attempted = [];
     let nextIndex = 0;
+    let failed = false;
     async function worker() {
-        while (nextIndex < files.length) {
+        while (!failed && nextIndex < files.length) {
             const index = nextIndex++;
-            results[index] = await uploadOneImage(files[index], uploadedBy, index);
+            // Biết ID trước khi upload: có thể dọn cả khi SDK timeout sau khi cloud đã nhận file.
+            const publicId = `go-donkey/posts/${randomUUID()}`;
+            attempted.push({ publicId });
+            try {
+                const asset = await cloudinary.uploader.upload(files[index].path, {
+                    resource_type: "image", allowed_formats: ["jpg", "png", "webp"],
+                    public_id: publicId, overwrite: false, timeout: 60000,
+                });
+                results[index] = { publicId, src: asset.secure_url };
+            } catch { failed = true; }
         }
     }
+    // Đợi mọi worker kết thúc trước khi dọn, tránh worker còn lại tạo ảnh sau cleanup.
     await Promise.all(Array.from({ length: Math.min(2, files.length) }, () => worker()));
+    if (failed) {
+        await removeCloudinaryImages(attempted);
+        throw uploadError(502, "Could not upload images. Post was not saved");
+    }
     return results;
 }

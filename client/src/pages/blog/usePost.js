@@ -2,30 +2,20 @@ import {useState, useEffect} from "react" ;
 import {fetchPost} from "./postApi" ;
 
 export function usePost(slug) {
-    const [post, setPost] = useState(null) ;
-    const [loading, setLoading] = useState(true) ;
-    const [error, setError] = useState(null) ;
+    const [result, setResult] = useState({ slug: null, post: null, error: null });
 
     useEffect(() => {
         const controller = new AbortController() ;
         async function loadPost() {
-            setLoading(true) ;
-            setError(null) ;
-            setPost(null) ;
-
             try {
-                const result = await fetchPost(slug, controller.signal) ;
+                const post = await fetchPost(slug, controller.signal) ;
 
                 if(!controller.signal.aborted) {
-                    setPost(result) ;
+                    setResult({ slug, post, error: null });
                 }
             } catch (error) {
                 if(!controller.signal.aborted) {
-                    setError(error.message) ;
-                }
-            } finally {
-                if(!controller.signal.aborted) {
-                    setLoading(false) ;
+                    setResult({ slug, post: null, error: error.message });
                 }
             }
         }
@@ -35,5 +25,7 @@ export function usePost(slug) {
         return () => controller.abort() ;
     }, [slug]) ;
 
-    return { post, loading, error };
+    // Slug mới phải vào loading ngay trong render, không đợi useEffect xóa bài cũ.
+    const loading = result.slug !== slug;
+    return { post: loading ? null : result.post, loading, error: loading ? null : result.error };
 }

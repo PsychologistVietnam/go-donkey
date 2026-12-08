@@ -20,16 +20,16 @@ export async function fetchPost(slug, signal) {
 /** Lấy danh sách public; ảnh thumbnail dùng cùng cover với trang chi tiết. */
 export async function fetchPosts(page, limit, signal) {
     const query = new URLSearchParams({ page: String(page), limit: String(limit) });
-    const response = await fetch(`/posts?${query}`, { signal });
+    const response = await fetch(`/posts?${query}`, { signal, cache: "no-store" });
     if (!response.ok) throw new Error("Could not load stories");
     return response.json();
 }
 
-/** Gửi file từ máy đến Express; token Admin chỉ gửi cho backend cùng origin. */
-export async function uploadPostImages(files, accessToken, signal) {
-    const selected = Array.from(files);
-    if (selected.length < 1 || selected.length > 5) {
-        throw new Error("Choose 1 to 5 images");
+/** Field cover thay ảnh bìa; images thêm ảnh nội dung. Không tự đoán theo thứ tự file. */
+async function writePost(method, url, input, { cover, images = [] } = {}, accessToken, signal) {
+    const selected = [...(cover ? [cover] : []), ...Array.from(images)];
+    if (selected.length > 5) {
+        throw new Error("Choose at most 5 images");
     }
     if (selected.some((file) => file.size < 1 || file.size > 5 * 1024 * 1024)) {
         throw new Error("Each image must be non-empty and at most 5 MB");
@@ -37,16 +37,41 @@ export async function uploadPostImages(files, accessToken, signal) {
     if (!accessToken) throw new Error("Admin login required");
 
     const body = new FormData();
-    for (const file of selected) body.append("images", file);
-    const response = await fetch("/posts/images", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${accessToken}` },
-        body,
+    for (const [field, value] of Object.entries(input)) {
+        if (value !== undefined) body.append(field, field === "content" ? JSON.stringify(value) : value ?? "");
+    }
+    if (cover) body.append("cover", cover);
+    for (const file of images) body.append("images", file);
+    // JSON cho request không có file để giữ nguyên null, boolean và object.
+    const response = await fetch(url, {
+        method,
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            ...(selected.length ? {} : { "Content-Type": "application/json" }),
+        },
+        body: selected.length ? body : JSON.stringify(input),
         signal,
     });
     const data = await response.json();
-    // Giữ kết quả từng ảnh, kể cả khi một phần hoặc toàn bộ lô upload lỗi.
-    if (Array.isArray(data.results)) return data.results;
-    if (!response.ok) throw new Error(data.message || "Could not upload images");
-    throw new Error("Invalid image upload response");
+    if (!response.ok) throw new Error(data.message || "Could not save post");
+    return data.post;
+}
+
+export function createPost(input, files, accessToken, signal) {
+    return writePost("POST", "/posts", input, files, accessToken, signal);
+}
+
+export function updatePost(postId, input, files, accessToken, signal) {
+    return writePost("PATCH", `/posts/${encodeURIComponent(postId)}`, input, files, accessToken, signal);
+}
+
+/** Xóa vĩnh viễn bài cùng các ảnh riêng của bài. */
+export async function deletePost(postId, accessToken, signal) {
+    if (!accessToken) throw new Error("Admin login required");
+    const response = await fetch(`/posts/${encodeURIComponent(postId)}`, {
+        method: "DELETE", headers: { Authorization: `Bearer ${accessToken}` }, signal,
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Could not delete post");
+    return data;
 }

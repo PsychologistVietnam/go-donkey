@@ -1,10 +1,9 @@
 import { Router } from "express";
-import {listPosts,getPost} from "../controllers/postController.js";
+import {listPosts,getPost ,createPost,getAdminPost,updatePost,deletePost} from "../controllers/postController.js";
 import { rateLimit } from "express-rate-limit";
 import { requireAuth } from "../middleware/authMiddleware.js";
 import { requireAdmin } from "../middleware/roleMiddleware.js";
 import { uploadImages } from "../middleware/imgUploadMiddleware.js";
-import { uploadPostImagesController } from "../controllers/mediaController.js";
 
 const router = Router() ;
 
@@ -18,10 +17,15 @@ const uploadLimiter = rateLimit({
     message: { success: false, message: "Too many uploads. Try again later." },
 });
 
-router.post("/images", requireAuth, requireAdmin, uploadLimiter, uploadImages, uploadPostImagesController);
-
 router.get("/", listPosts) ;
 
 router.get("/:slug", getPost) ;
+
+router.post("/", requireAuth, requireAdmin, uploadLimiter, uploadImages, createPost);
+
+router.get("/admin/:id",requireAuth, requireAdmin, getAdminPost) ;
+
+router.patch("/:id", requireAuth, requireAdmin, uploadLimiter, uploadImages, updatePost);
+router.delete("/:id", requireAuth, requireAdmin, deletePost);
 
 export default router ;
