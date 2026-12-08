@@ -11,17 +11,8 @@
   background: var(--editorial-hero-surface);
 }
 
-.journey-page__hero::before,
-.walk-page__hero::before,
-.hope-page__hero::before {
-  position: absolute;
-  top: 0;
-  left: max(var(--page-gutter), calc((100% - var(--editorial-content-width)) / 2 + var(--page-gutter)));
-  width: 8rem;
-  height: 0.6rem;
-  background: var(--editorial-hero-accent);
-  content: "";
-}
+
+
 
 .page {
   display: flex;
