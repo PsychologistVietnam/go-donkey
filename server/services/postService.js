@@ -11,6 +11,9 @@ import {
 import {
     findImagesByIds, createImage, findImageAssetsByIds, deleteImageAssetsByIds
 } from "../models/mediaModel.js";
+
+
+import { countLikesByPostId} from "../models/postLikeModel.js"
 import { uploadPostImages, removeCloudinaryImages } from "./mediaService.js";
 import { createSlug} from "../utils/slug.js" ;
 import { createError } from "../utils/createError.js";
@@ -248,9 +251,12 @@ export async function getPublishedPost(slug) {
     const content = parseStoredContent(post.content) ;
 
     const blocks = await resolveImageBlocks(content.blocks);
+
+    const likeCount = await countLikesByPostId(post.id) ;
     return {
         ...post,
         // Ghi đè chuỗi content cũ bằng object đã kiểm tra và bổ sung URL ảnh.
+        likeCount,
         content: { ...content, blocks }
     } ;
 }

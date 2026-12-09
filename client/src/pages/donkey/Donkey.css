@@ -162,14 +162,25 @@
   background: #fff;
 }
 
-.donkey-page__team-photo {
-  display: block;
-  width: 100%;
+.donkey-page__team-photo-frame {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 1;
   background-color: var(--donkey-paper);
+}
+
+.donkey-page__team-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 28%;
-  background-repeat: no-repeat;
+}
+
+.donkey-page__team-photo--zoomed {
+  transform: scale(1.2);
 }
 
 .donkey-page__team-facts {

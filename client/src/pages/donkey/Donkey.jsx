@@ -8,16 +8,16 @@ import restingImage from "../../assets/images/donkey/resting.jpg";
 import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jpg";
 import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import tramPortrait from "../../assets/images/team/tram.jpg";
-import merijnPortrait from "../../assets/images/team/merijn.jpg";
+import merijnPortrait from "../../assets/images/team/merijn.webp";
 import dogPortrait from "../../assets/images/team/jean-louis.jpg";
 import catPortrait from "../../assets/images/team/em-oi.jpg";
 import "./Donkey.css";
 
 const teamMembers = [
   { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogPortrait, imageAlt: "Illustrative photo of a brown dog", mobileOrder: 4 },
-  { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, mobileOrder: 2 },
+  { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, imagePosition: "center bottom", zoomPortrait: true, mobileOrder: 2 },
   { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: grazingImage, imageAlt: "A dark donkey walking through a pasture", mobileOrder: 1 },
-  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait, mobileOrder: 3 },
+  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait, zoomPortrait: true, mobileOrder: 3 },
   { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catPortrait, imageAlt: "Illustrative photo of an orange cat", mobileOrder: 5 },
 ];
 
@@ -284,13 +284,16 @@ function Donkey() {
           <ul className="donkey-page__team-grid" id="team-members">
             {(isPhone ? mobileTeamMembers : teamMembers).map((member) => (
               <li className="donkey-page__team-card" key={member.name}>
-                <img
-                  className="donkey-page__team-photo"
-                  src={member.image}
-                  alt={member.imageAlt ?? `Portrait of ${member.name}`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="donkey-page__team-photo-frame">
+                  <img
+                    className={`donkey-page__team-photo${member.zoomPortrait ? " donkey-page__team-photo--zoomed" : ""}`}
+                    src={member.image}
+                    alt={member.imageAlt ?? `Portrait of ${member.name}`}
+                    style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <dl className="donkey-page__team-facts">
                   {teamFacts.map(({ key, label, icon }) => (
                     <div className="donkey-page__team-fact" key={key}>

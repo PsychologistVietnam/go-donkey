@@ -608,11 +608,12 @@
         rgba(13, 29, 17, 0.18) 100%
       ),
       var(--hero-phone-image);
-    background-position: center top;
+    background-size: 100% 100%, 96% auto;
+    background-position: center, center -32px;
   }
 
   .hero__container {
-    padding: 32px var(--page-gutter) 24px;
+    padding: 230px var(--page-gutter) 24px;
     gap: 28px;
   }
 
