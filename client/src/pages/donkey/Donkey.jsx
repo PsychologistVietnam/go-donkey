@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
-import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import ruralHouseImage from "../../assets/images/donkey/rural-house.jpg";
 import restingImage from "../../assets/images/donkey/resting.jpg";
@@ -16,7 +15,7 @@ import "./Donkey.css";
 const teamMembers = [
   { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogPortrait, imageAlt: "Illustrative photo of a brown dog", mobileOrder: 4 },
   { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, imagePosition: "center bottom", zoomPortrait: true, mobileOrder: 2 },
-  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: grazingImage, imageAlt: "A dark donkey walking through a pasture", mobileOrder: 1 },
+  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: donkeyImage, imageAlt: "Dark-coloured donkey in a mountain landscape", imagePosition: "15% center", mobileOrder: 1 },
   { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait, zoomPortrait: true, mobileOrder: 3 },
   { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catPortrait, imageAlt: "Illustrative photo of an orange cat", mobileOrder: 5 },
 ];

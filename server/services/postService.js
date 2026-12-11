@@ -13,7 +13,7 @@ import {
 } from "../models/mediaModel.js";
 
 
-import { countLikesByPostId} from "../models/postLikeModel.js"
+import { countLikesByPostId, addLike, hasLikedPost } from "../models/postLikeModel.js";
 import { uploadPostImages, removeCloudinaryImages } from "./mediaService.js";
 import { createSlug} from "../utils/slug.js" ;
 import { createError } from "../utils/createError.js";
@@ -236,12 +236,17 @@ async function validateImageReferences(content) {
 /**
  * Lấy bài public theo slug; không tìm thấy thì trả null để Controller trả 404.
  * Parse content từ LONGTEXT thành object và kiểm tra cấu trúc version 1.
+ * visitorHash do middleware tạo để trả liked theo cookie của khách hiện tại.
  * Lỗi JSON hoặc nội dung lưu sai được chuyển lên error middleware,
  * vì đây là lỗi dữ liệu phía server, không phải lỗi input của người đọc.
  */
-export async function getPublishedPost(slug) {
+export async function getPublishedPost(slug, visitorHash) {
     if(typeof slug !=="string" || slug.length< 1 || slug.length>255) {
         throw createError("Invalid slug", "INVALID_SLUG");
+    }
+
+    if (!Buffer.isBuffer(visitorHash) || visitorHash.length !== 32) {
+        throw createError("Invalid visitor identity", "INVALID_VISITOR");
     }
 
     const post = await findPublishedPost(slug) ;
@@ -252,11 +257,14 @@ export async function getPublishedPost(slug) {
 
     const blocks = await resolveImageBlocks(content.blocks);
 
+    // Trả tổng like thật từ post_likes cùng dữ liệu bài, không dùng số mock ở frontend.
     const likeCount = await countLikesByPostId(post.id) ;
+    const liked = await hasLikedPost(post.id, visitorHash);
     return {
         ...post,
         // Ghi đè chuỗi content cũ bằng object đã kiểm tra và bổ sung URL ảnh.
         likeCount,
+        liked,
         content: { ...content, blocks }
     } ;
 }
@@ -450,4 +458,39 @@ export async function deletePost(postId) {
         return { id: postId };
     });
     return { id: postId, deletedImages: assets.length };
+}
+
+
+
+/**
+ * Xử lý like không đăng nhập: kiểm tra slug và hash do middleware cung cấp.
+ * findPublishedPost chỉ trả bài published đã đến ngày xuất bản; không có thì null.
+ * Thêm like trước rồi đếm lại tổng. Like trùng không tăng số và vẫn trả liked: true,
+ * nghĩa là khách đang thích bài, không có nghĩa request này vừa tạo thêm một like.
+ * Service chỉ xử lý nghiệp vụ, không đọc req hoặc gửi HTTP response.
+ */
+export async function likePublishedPost(slug, visitorHash) {
+     if (typeof slug !== "string" || slug.length < 1 || slug.length > 255) {
+        throw createError("Invalid slug", "INVALID_SLUG");
+    }
+
+    if (!Buffer.isBuffer(visitorHash) || visitorHash.length !== 32) {
+        throw createError("Invalid visitor identity", "INVALID_VISITOR");
+    }
+
+    const post = await findPublishedPost(slug) ;
+
+    if (!post) {
+        return null
+    }
+
+    await addLike(post.id, visitorHash);
+
+
+    const likeCount = await countLikesByPostId(post.id) ;
+
+    return {
+        liked : true ,
+        likeCount,
+    } ;
 }

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
 import { usePost } from "./usePost";
 import { usePosts } from "./usePosts";
+import PostLikeButton from "./PostLikeButton";
 
 function PostDate({ date, locale }) {
   const formatLocale = locale === "vi" ? "vi-VN" : locale === "nl" ? "nl-NL" : "en-GB";
@@ -155,6 +156,14 @@ function SinglePost() {
                 ? post.content.blocks.map((block, index) => <ArticleBlock key={index} block={block} locale={locale} />)
                 : <p>{post.excerpt}</p>}
             </div>
+
+            <PostLikeButton
+              key={post.slug}
+              slug={post.slug}
+              initialLiked={post.liked}
+              initialLikeCount={post.likeCount}
+              locale={locale}
+            />
 
             {(previousPost || nextPost) && (
               <nav className="single-post__adjacent" aria-label="Previous and next stories">

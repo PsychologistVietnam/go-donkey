@@ -3,7 +3,7 @@
 export async function fetchPost(slug, signal) {
     const response = await fetch(
          `/posts/${encodeURIComponent(slug)}`,
-            { signal }
+            { signal, credentials: "same-origin", cache: "no-store" }
 
     )
     if (response.status=== 404) {
@@ -23,6 +23,26 @@ export async function fetchPosts(page, limit, signal) {
     const response = await fetch(`/posts?${query}`, { signal, cache: "no-store" });
     if (!response.ok) throw new Error("Could not load stories");
     return response.json();
+}
+
+/** Gửi cookie HttpOnly tự động cùng request; chỉ nhận số đếm đã xác nhận từ backend. */
+export async function likePost(slug, signal) {
+    const response = await fetch(`/posts/${encodeURIComponent(slug)}/like`, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        signal,
+    });
+    if (!response.ok) {
+        const error = new Error("Could not save your like");
+        error.status = response.status;
+        throw error;
+    }
+    const data = await response.json();
+    if (data.success !== true || data.liked !== true || !Number.isSafeInteger(data.likeCount) || data.likeCount < 0) {
+        throw new Error("Invalid like response");
+    }
+    return { liked: data.liked, likeCount: data.likeCount };
 }
 
 /** Field cover thay ảnh bìa; images thêm ảnh nội dung. Không tự đoán theo thứ tự file. */

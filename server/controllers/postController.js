@@ -6,7 +6,8 @@ import {
     createDraftPost,
     getPostForAdmin,
     updatePost as updatePostService,
-    deletePost as deletePostService
+    deletePost as deletePostService,
+    likePublishedPost
 } from "../services/postService.js";
 import { removeTemporaryImages } from "../services/mediaService.js";
 import { createError } from "../utils/createError.js";
@@ -43,8 +44,10 @@ export async function listPosts(req, res , next) {
 }
 
 export async function getPost(req, res , next) {
+    // liked phụ thuộc cookie, nên response chi tiết không được dùng chung qua cache.
+    res.set("Cache-Control", "no-store");
     try {
-        const post = await getPublishedPost(req.params.slug) ;
+        const post = await getPublishedPost(req.params.slug, req.visitorHash);
         if (!post) {
             return res.status(404).json({
                 success: false,
@@ -160,6 +163,44 @@ export async function deletePost(req, res, next) {
         if (Object.hasOwn(statuses, error.code)) {
             return res.status(statuses[error.code]).json({ success: false, message: error.message });
         }
+        return next(error);
+    }
+}
+
+
+
+/**
+ * Nhận POST /posts/:slug/like: slug lấy từ URL, visitorHash lấy từ middleware.
+ * Không nhận hash từ body và không yêu cầu JWT cho khách đọc bài.
+ * Trả 200 cho cả like mới/trùng, 404 khi không có bài public, 400 khi slug sai.
+ * Các lỗi khác chuyển next(error); return sau khi gửi response để tránh xử lý tiếp.
+ */
+export async function likePost(req, res, next) {
+    res.set("Cache-Control", "no-store");
+
+    try {
+      const result = await likePublishedPost(req.params.slug, req.visitorHash) ;
+
+      if (!result) {
+        return res.status(404).json({
+            success : false ,
+            message : "Post not found"
+        })
+      }
+      else{
+        return res.status(200).json({
+            success : true ,
+            ...result
+        })
+      }
+    } catch (error) {
+        if (error.code === "INVALID_SLUG") {
+           return res.status(400).json({
+            success : false ,
+            message: "Invalid slug",
+        })
+        }
+
         return next(error);
     }
 }

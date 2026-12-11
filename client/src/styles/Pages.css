@@ -661,6 +661,66 @@ a.stories-page__card-link:hover h3 {
   object-fit: cover;
 }
 
+.single-post__reactions {
+  margin-top: 4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid #cad4c8;
+}
+
+.single-post__like-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2rem;
+}
+
+.single-post__like-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 4.4rem;
+  padding: 1rem 1.8rem;
+  border: 1px solid #315d3a;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #315d3a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.single-post__like-button:hover:not(:disabled),
+.single-post__like-button--liked {
+  background: #315d3a;
+  color: #ffffff;
+}
+
+.single-post__like-button:focus-visible {
+  outline: 3px solid #b38b3c;
+  outline-offset: 3px;
+}
+
+.single-post__like-button:disabled {
+  cursor: default;
+}
+
+.single-post__like-button[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.single-post__like-count {
+  margin: 0;
+  color: #354b39;
+  font-variant-numeric: tabular-nums;
+}
+
+.single-post__like-error {
+  margin-top: 1.2rem;
+  color: #a12c35;
+  font-size: 1.4rem;
+}
+
 .single-post__adjacent {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

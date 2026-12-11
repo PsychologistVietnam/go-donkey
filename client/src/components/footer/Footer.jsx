@@ -5,7 +5,6 @@ import footerBackground from "../../assets/images/home/footer-bg.jpg";
 import footerLogo from "../../assets/images/home/logo-footer-small.png";
 import journeyArt from "../../assets/images/home/journey-optimized.png";
 import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
-import flagVi from "flag-icons/flags/4x3/vn.svg";
 import "./Footer.css";
 
 const footerGroups = [
@@ -115,10 +114,6 @@ function Footer() {
           ))}
 
           <div className="footer__journey">
-            <p className="footer__route">
-              <img src={flagVi} alt="Vietnam flag" loading="lazy" decoding="async" />
-              <span>From South to North Vietnam</span>
-            </p>
             <img
               className="footer__journey-art"
               src={journeyArt}

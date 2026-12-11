@@ -96,7 +96,7 @@ export default function JourneyUpdates() {
           ===================== */}
 
           <article
-            className="updates__card"
+            className="updates__card updates__card--route"
             id="journey-preview"
           >
             <div className="updates__heading">
@@ -205,7 +205,7 @@ export default function JourneyUpdates() {
               LATEST BLOG
           ===================== */}
 
-          <article className="updates__card">
+          <article className="updates__card updates__card--blog">
             <div className="updates__heading">
               <div className="updates__heading-info">
                 <i
@@ -283,7 +283,7 @@ export default function JourneyUpdates() {
               LATEST VIDEOS
           ===================== */}
 
-          <article className="updates__card">
+          <article className="updates__card updates__card--videos">
             <div className="updates__heading">
               <div className="updates__heading-info">
                 <i
