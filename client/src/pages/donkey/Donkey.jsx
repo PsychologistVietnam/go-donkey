@@ -7,17 +7,17 @@ import restingImage from "../../assets/images/donkey/resting.jpg";
 import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jpg";
 import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import tramPortrait from "../../assets/images/team/tram.jpg";
-import merijnPortrait from "../../assets/images/team/merijn.webp";
-import dogPortrait from "../../assets/images/team/jean-louis.jpg";
-import catPortrait from "../../assets/images/team/em-oi.jpg";
+import merijnCardImage from "../../assets/images/team/merijn-card.webp";
+import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
+import catCardImage from "../../assets/images/team/em-oi-card.webp";
 import "./Donkey.css";
 
 const teamMembers = [
-  { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogPortrait, imageAlt: "Illustrative photo of a brown dog", mobileOrder: 4 },
+  { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogCardImage, imageAlt: "Jean Louis standing on a leafy path", mobileOrder: 4 },
   { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, imagePosition: "center bottom", zoomPortrait: true, mobileOrder: 2 },
   { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: donkeyImage, imageAlt: "Dark-coloured donkey in a mountain landscape", imagePosition: "15% center", mobileOrder: 1 },
-  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnPortrait, zoomPortrait: true, mobileOrder: 3 },
-  { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catPortrait, imageAlt: "Illustrative photo of an orange cat", mobileOrder: 5 },
+  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnCardImage, imageAlt: "Merijn standing on a forest path", mobileOrder: 3 },
+  { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catCardImage, imageAlt: "Em Oi resting outdoors", mobileOrder: 5 },
 ];
 
 const mobileTeamMembers = [...teamMembers].sort((first, second) => first.mobileOrder - second.mobileOrder);
@@ -51,8 +51,8 @@ const animalStories = [
     id: "story-jean-louis",
     name: "Jean Louis",
     label: "The curious companion",
-    image: dogPortrait,
-    imageAlt: "Illustrative photo of a brown dog",
+    image: dogCardImage,
+    imageAlt: "Jean Louis standing on a leafy path",
     paragraphs: [
       "Jean Louis brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
       "As the journey takes shape, he is part of the everyday moments that make it more than a route on a map: a pause in the shade, a new place to explore and another day spent together.",
@@ -62,8 +62,8 @@ const animalStories = [
     id: "story-em-oi",
     name: "Em Oi",
     label: "A chance meeting in Đà Nẵng",
-    image: catPortrait,
-    imageAlt: "Illustrative photo of an orange cat",
+    image: catCardImage,
+    imageAlt: "Em Oi resting outdoors",
     paragraphs: [
       "Trâm and Merijn stopped at a roadside eatery in Đà Nẵng. There, an orange cat appeared and turned an ordinary meal into a meeting they would remember.",
       "That small encounter became part of the Go Donkey story. From that first hello to today, Em Oi brings warmth and a little playful curiosity to the family behind the journey.",
