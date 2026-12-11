@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import venueImage from "../../assets/images/visits/venue-house.jpg";
-import projectImage from "../../assets/images/visits/project-hero-optimized.jpg";
-import conversationImage from "../../assets/images/visits/community-conversation.jpg";
+import communityGatheringImage from "../../assets/images/visits/community-gathering.webp";
+import hopeEventImage from "../../assets/images/visits/hope-event.webp";
+import venueImage from "../../assets/images/visits/venue-house.webp";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import useJourneyReveal from "./useJourneyReveal";
@@ -36,8 +36,8 @@ const invitationPages = {
     lead: "We would love to learn about work that helps people feel connected and supported.",
     introduction:
       "If you run a charity or community project, or would like us to speak about mental health care, tell us what you are doing and where we might meet.",
-    image: projectImage,
-    imageAlt: "People discussing ideas together in a small meeting",
+    image: hopeEventImage,
+    imageAlt: "Audience at the opening ceremony for the HOPE Walk Expedition in Vietnam",
     heading: "Tell us about your idea",
     details: [
       "What your project does and who it serves.",
@@ -56,7 +56,7 @@ const invitationPages = {
     lead: "Some of the best encounters begin with a simple hello.",
     introduction:
       "If you represent a company, community group or local organisation, or simply have an idea that does not fit the other categories, we are happy to hear it.",
-    image: conversationImage,
+    image: communityGatheringImage,
     imageAlt: "People sharing ideas around a table at an outdoor gathering in Vietnam",
     heading: "What could we explore?",
     details: [

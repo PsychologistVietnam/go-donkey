@@ -3,6 +3,7 @@ import expeditionImage from "../../assets/images/home/hero.jpg";
 import roadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import companionsImage from "../../assets/images/walk/walking-companions.jpg";
+import responsibilityImage from "../../assets/images/walk/responsibility-hikers.webp";
 import valuesImage from "../../assets/images/walk/value-optimized.jpg";
 import useJourneyReveal from "../journey/useJourneyReveal";
 import "./WalkWithUs.css";
@@ -307,13 +308,21 @@ function WalkWithUs() {
 
       <div className="walk-page__practical">
         <div className="walk-page__wrap">
-          <section className="walk-page__section walk-page__practical-section" aria-labelledby="walk-responsibility-title">
-            <div className="walk-page__section-heading journey-page__reveal">
+          <section className="walk-page__section walk-page__practical-section walk-page__practical-section--responsibility" aria-labelledby="walk-responsibility-title">
+            <div className="walk-page__section-heading walk-page__responsibility-heading journey-page__reveal">
               <h2 id="walk-responsibility-title">Your Adventure, Your Responsibility</h2>
               <p>
                 Although we are happy to welcome you into our journey, you
                 participate as an independent travelling companion.
               </p>
+              <figure className="walk-page__responsibility-photo">
+                <img
+                  src={responsibilityImage}
+                  alt="Two hikers with large backpacks walking along a green forest trail"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </div>
             <div className="walk-page__reading-column journey-page__reveal">
               <p className="walk-page__age-rule">

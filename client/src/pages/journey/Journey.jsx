@@ -1,8 +1,9 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
+import { getPlanAtDay, planStart } from "./plannedRoute";
 import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";
 
@@ -10,49 +11,30 @@ const roadImage =
   "https://images.pexels.com/photos/36799992/pexels-photo-36799992.jpeg?auto=compress&cs=tinysrgb&w=1800";
 const communityImage =
   "https://images.pexels.com/photos/35315268/pexels-photo-35315268.jpeg?auto=compress&cs=tinysrgb&w=1600";
-const previewRouteStart = { city: "Cà Mau", position: [9.176944, 105.15] };
-// Approximate QL1 / QL20 corridor for the UI, not a recorded walking route.
-const previewRoutePath = [
-  [9.176944, 105.15],
-  [9.25, 105.42],
-  [9.285, 105.724],
-  [9.47, 105.88],
-  [9.6, 105.97],
-  [9.78, 105.72],
-  [10.03, 105.78],
-  [10.25, 105.97],
-  [10.36, 106.36],
-  [10.53, 106.4],
-  [10.82, 106.62],
-  [10.87, 106.75],
-  [10.95, 106.84],
-  [10.94, 107.16],
-  [11.2, 107.35],
-  [11.45, 107.57],
-  [11.55, 107.81],
-  [11.59, 108.06],
-  [11.74, 108.37],
-  [11.9404, 108.4583],
-];
-const previewLocation = {
-  city: "Da Lat",
-  country: "Vietnam",
-  position: [11.9404, 108.4583],
-  status: "planned",
-  updatedAt: null,
-};
+const vietnamBounds = [[8.3, 102.0], [23.6, 109.7]];
+const plannedKmPerDay = 30;
+const plannedStepsPerDay = 1700;
+
+function getPlanDate(day) {
+  const date = new Date(Date.UTC(2027, 8, 4 + day));
+  const datePart = String(date.getUTCDate()).padStart(2, "0");
+  const monthPart = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${datePart}/${monthPart}/${date.getUTCFullYear()}`;
+}
 const previewActivity = {
   label: "Planned route",
   icon: "fa-route",
   description: "Route preview",
 };
-const journeyProgress = { steps: null, distanceKm: null, daysWalked: null };
-
 function Journey() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
   const pageRef = useJourneyReveal();
   const dialogRef = useRef(null);
+  const [planDay, setPlanDay] = useState(0);
+  const { path: planPath, location: planLocation } = getPlanAtDay(planDay);
+  const plannedDistanceKm = planDay * plannedKmPerDay;
+  const plannedSteps = planDay * plannedStepsPerDay;
 
   return (
     <article ref={pageRef} className="journey-page" aria-labelledby="journey-title">
@@ -109,38 +91,71 @@ function Journey() {
         <div className="journey-page__wrap">
           <div className="journey-page__map-heading journey-page__reveal">
             <h2 id="journey-map-title">From south to north.</h2>
-            <p>Route preview: Cà Mau to Đà Lạt. The full journey continues north.</p>
+            <p>Explore an illustrative route from Đất Mũi to Lũng Cú over 350 days.</p>
           </div>
           <div className="journey-page__map-layout journey-page__reveal">
-            <div className="journey-page__map-frame" role="group" aria-label="Illustrative map from Cà Mau to Đà Lạt">
+            <div className="journey-page__map-frame" role="group" aria-label={`Illustrative route through Vietnam, day ${planDay}`}>
               <JourneyMap
-                location={previewLocation}
+                location={{ ...planLocation, country: "Vietnam", status: "planned", updatedAt: null }}
                 activity={previewActivity}
-                routeStart={previewRouteStart}
-                routePath={previewRoutePath}
+                routeStart={planStart}
+                routePath={planPath}
+                mapBounds={vietnamBounds}
+                followLocationZoom={8}
                 scrollWheelZoom={false}
                 showLocationPopup={false}
                 height="100%"
               />
-              <span className="journey-page__map-label">Route preview · Cà Mau → Đà Lạt</span>
+              <span className="journey-page__map-label">Planned route · Đất Mũi → Lũng Cú</span>
+              <div className="journey-page__map-slider-wrap">
+                <input
+                  className="journey-page__map-slider"
+                  id="journey-plan-day"
+                  type="range"
+                  min="0"
+                  max="350"
+                  value={planDay}
+                  style={{ "--journey-slider-progress": `${(planDay / 350) * 100}%` }}
+                  onChange={(event) => setPlanDay(Number(event.target.value))}
+                  aria-label="Planned walking days"
+                  aria-valuetext={`${planDay} days, ${getPlanDate(planDay)}`}
+                />
+              </div>
             </div>
             <aside className="journey-page__progress" aria-labelledby="journey-progress-title">
-              <h3 id="journey-progress-title">Journey progress</h3>
+              <h3 id="journey-progress-title">Our Plan</h3>
               <dl>
                 <div>
+                  <dt>Days walked</dt>
+                  <dd>{planDay}</dd>
+                </div>
+                <div>
+                  <dt>Planned date</dt>
+                  <dd className="journey-page__plan-date">{getPlanDate(planDay)}</dd>
+                </div>
+                <div>
                   <dt>Steps walked</dt>
-                  <dd>{journeyProgress.steps?.toLocaleString("en-GB") ?? "—"}</dd>
+                  <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
                 </div>
                 <div>
                   <dt>Distance walked</dt>
-                  <dd>{journeyProgress.distanceKm != null ? `${journeyProgress.distanceKm.toLocaleString("en-GB")} km` : "—"}</dd>
-                </div>
-                <div>
-                  <dt>Days walked</dt>
-                  <dd>{journeyProgress.daysWalked?.toLocaleString("en-GB") ?? "—"}</dd>
+                  <dd>{plannedDistanceKm.toLocaleString("en-GB")} km</dd>
                 </div>
               </dl>
-              <p className="journey-page__progress-note">Progress figures will appear when journey updates begin.</p>
+              <div className="journey-page__progress-note">
+                <h4>The journey ahead</h4>
+                <p>
+                  This is our starting plan. The route and timing may change as we
+                  respond to the weather, road conditions and our donkey&apos;s needs.
+                </p>
+                <p>
+                  Along the way, we hope to visit schools and make space for
+                  conversations about mental health.
+                </p>
+                <Link to={getLocalizedPath("visits", language)}>
+                  Explore visits <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </aside>
           </div>
         </div>

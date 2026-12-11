@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import classroomDiscussionImage from "../../assets/images/visits/classroom-discussion.jpg";
+import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
 import classroomInteractionImage from "../../assets/images/visits/classroom-interaction.jpg";
 import classroomSpaceImage from "../../assets/images/visits/classroom-space-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
@@ -43,8 +43,8 @@ function SchoolVisit() {
         </div>
         <div className="journey-page__hero-image visits-page__hero-image">
           <img
-            src={classroomDiscussionImage}
-            alt="Teacher leading a lesson in a Vietnamese classroom"
+            src={schoolCampusImage}
+            alt="School entrance in a green, tree-lined Vietnamese setting"
             fetchPriority="high"
           />
         </div>

@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-import conversationImage from "../../assets/images/visits/community-conversation.jpg";
-import projectCardImage from "../../assets/images/visits/project-card-optimized.jpg";
+import communityGatheringImage from "../../assets/images/visits/community-gathering.webp";
+import hopeEventImage from "../../assets/images/visits/hope-event.webp";
+import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
+import venueImage from "../../assets/images/visits/venue-house.webp";
 import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
@@ -11,28 +13,28 @@ const invitations = [
   {
     title: "School",
     path: "visits/school",
-    image: "https://images.pexels.com/photos/32476662/pexels-photo-32476662/free-photo-of-modern-exterior-of-international-school-campus.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    image: schoolCampusImage,
     description: "Invite us to give a mental health presentation at your school.",
     action: "Explore school visits",
   },
   {
     title: "Venue",
     path: "visits/venue",
-    image: "https://images.pexels.com/photos/32602811/pexels-photo-32602811/free-photo-of-tranquil-camping-in-da-l-t-misty-forest.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    image: venueImage,
     description: "Offer a safe place where the team and Go can rest overnight.",
     action: "Offer a place to stay",
   },
   {
     title: "Project",
     path: "visits/project",
-    image: projectCardImage,
+    image: hopeEventImage,
     description: "Share a charity project or invite us to speak about mental health care.",
     action: "Tell us about your project",
   },
   {
     title: "Others",
     path: "visits/others",
-    image: conversationImage,
+    image: communityGatheringImage,
     description: "Are you a company, a group or someone with another idea? Let's talk.",
     action: "Share your idea",
   },

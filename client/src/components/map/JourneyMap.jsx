@@ -27,6 +27,16 @@ function ResizeMapOnOpen({ isVisible }) {
   return null;
 }
 
+function FollowPlanLocation({ position, zoom }) {
+  const map = useMap();
+
+  useEffect(() => {
+    map.setView(position, zoom, { animate: false });
+  }, [map, position, zoom]);
+
+  return null;
+}
+
 function JourneyMap({
   location,
   activity,
@@ -35,6 +45,8 @@ function JourneyMap({
   isVisible = true,
   routeStart = null,
   routePath = null,
+  mapBounds = null,
+  followLocationZoom = null,
   scrollWheelZoom = true,
   showLocationPopup = true,
 }) {
@@ -47,14 +59,18 @@ function JourneyMap({
       <MapContainer
         center={routePoints ? undefined : location.position}
         zoom={routePoints ? undefined : 17}
-        bounds={routePoints ?? undefined}
-        boundsOptions={routePoints ? { padding: [12, 12] } : undefined}
-        zoomSnap={routePoints ? 0.5 : 1}
+        bounds={mapBounds ?? routePoints ?? undefined}
+        boundsOptions={mapBounds || routePoints ? { padding: [24, 24] } : undefined}
+        zoomSnap={mapBounds || routePoints ? 0.5 : 1}
         maxZoom={20}
         scrollWheelZoom={scrollWheelZoom}
+        preferCanvas={Boolean(mapBounds && !routePoints)}
         className="journey-map__leaflet"
       >
         <ResizeMapOnOpen isVisible={isVisible} />
+        {followLocationZoom != null && (
+          <FollowPlanLocation position={location.position} zoom={followLocationZoom} />
+        )}
         <TileLayer
           attribution={mapTiles.attribution}
           url={mapTiles.url}
@@ -62,11 +78,11 @@ function JourneyMap({
 
         {routePoints ? (
           <>
-            <Polyline
+            {routePoints.length > 1 && <Polyline
               positions={routePoints}
               pathOptions={{ color: "#ca3658", weight: 4, dashArray: "10 8" }}
-            />
-            <CircleMarker
+            />}
+            {routePoints.length > 1 && <CircleMarker
               center={routeStart.position}
               radius={8}
               pathOptions={{
@@ -79,7 +95,7 @@ function JourneyMap({
               <Tooltip permanent direction="bottom" offset={[0, 10]} className="journey-map__tooltip">
                 {routeStart.city}
               </Tooltip>
-            </CircleMarker>
+            </CircleMarker>}
           </>
         ) : (
           <Circle
