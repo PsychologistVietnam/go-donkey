@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
-import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 import heroPhoto from "../../assets/images/hope/hero.png";
 import heroLogo from "../../assets/images/hope/logo1.png";
 import educationPhoto from "../../assets/images/hope/education.jpg";
@@ -11,13 +10,15 @@ import "./Hope.css";
 const hopeWebsite = "https://hyvongsong.com/en/";
 const hopeDonations = "https://hyvongsong.com/en/donate-2/";
 const hopeVolunteers = "https://hyvongsong.com/en/career-opportunities/";
+const listeningPhoto = "https://images.pexels.com/photos/7709191/pexels-photo-7709191.jpeg?auto=compress&cs=tinysrgb&w=1200";
+const supportLandscapePhoto = "https://images.pexels.com/photos/6713508/pexels-photo-6713508.jpeg?auto=compress&cs=tinysrgb&w=1800";
 
 const objectives = [
-  "Making emotional support accessible to everyone.",
-  "Working towards a suicide prevention hotline available 24 hours a day, seven days a week.",
-  "Raising awareness of mental health throughout Vietnam.",
-  "Reducing the stigma surrounding psychological difficulties and suicide.",
-  "Helping people understand that asking for support is a sign of strength, not weakness.",
+  { icon: "fa-users", title: "Making emotional support accessible", detail: "to everyone." },
+  { icon: "fa-clock", title: "Working towards a 24/7 hotline", detail: "available every day of the week." },
+  { icon: "fa-bullhorn", title: "Raising awareness", detail: "of mental health throughout Vietnam." },
+  { icon: "fa-hand-holding-heart", title: "Reducing the stigma", detail: "surrounding psychological difficulties and suicide." },
+  { icon: "fa-heart", title: "Helping people understand", detail: "that asking for support is a sign of strength, not weakness." },
 ];
 
 const schoolTopics = [
@@ -76,21 +77,39 @@ function Hope() {
         </figure>
       </header>
 
-      <section className="hope-page__intro hope-page__wrap" aria-labelledby="hope-about-title">
-        <div className="hope-page__section-heading">
-          <h2 id="hope-about-title">What Is HOPE?</h2>
-          <p>Sometimes, having someone who truly listens can make an important difference.</p>
-          <div className="hope-page__identity">
-            <img src={hopeLogo} alt="HOPE Suicide Prevention Hotline logo" loading="lazy" decoding="async" />
+      <section className="hope-page__intro" aria-labelledby="hope-about-title">
+        <div className="hope-page__wrap hope-page__intro-layout">
+          <div className="hope-page__intro-heading">
+            <h2 id="hope-about-title">What Is HOPE?</h2>
+            <p>Sometimes, having someone who truly listens can make an important difference.</p>
+            <figure className="hope-page__intro-photo">
+              <img src={listeningPhoto} alt="Asian woman wearing a headset in an office" loading="lazy" decoding="async" />
+            </figure>
           </div>
-        </div>
-        <div className="hope-page__section-body">
-          <p>Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.</p>
-          <p>HOPE is a suicide prevention initiative in Vietnam, offering a listening ear to people experiencing emotional distress, loneliness, overwhelming difficulties or suicidal thoughts.</p>
-          <p>Through its hotline and dedicated volunteers, HOPE aims to provide a safe, compassionate and non-judgmental space where people can talk about what they are going through.</p>
-          <h3>Five core objectives</h3>
-          <ul className="hope-page__rule-list">{objectives.map((item) => <li key={item}>{item}</li>)}</ul>
-          <ExternalLink className="hope-page__text-link" href={hopeWebsite}>Learn more about HOPE</ExternalLink>
+          <div className="hope-page__intro-copy">
+            <p>Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.</p>
+            <p><strong>HOPE</strong> is a suicide prevention initiative in Vietnam, offering a listening ear to people experiencing emotional distress, loneliness, overwhelming difficulties or suicidal thoughts.</p>
+            <p>Through its hotline and dedicated volunteers, HOPE aims to provide a safe, compassionate and non-judgmental space where people can talk about what they are going through.</p>
+            <div className="hope-page__hotline-note">
+              <i className="fa-solid fa-headset" aria-hidden="true" />
+              <div>
+                <h3>HOPE Hotline</h3>
+                <p>A safe space to talk, listen and find support.</p>
+              </div>
+            </div>
+            <ExternalLink className="hope-page__button hope-page__intro-link" href={hopeWebsite}>Learn more about HOPE</ExternalLink>
+          </div>
+          <div className="hope-page__objectives">
+            <h3>Five Core Objectives</h3>
+            <ul className="hope-page__objective-list">
+              {objectives.map(({ icon, title, detail }) => (
+                <li key={title}>
+                  <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                  <p><strong>{title}</strong> {detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -185,15 +204,39 @@ function Hope() {
         </div>
       </section>
 
-      <section className="hope-page__ways hope-page__wrap" aria-labelledby="hope-ways-title">
-        <h2 id="hope-ways-title">How Can You Support HOPE?</h2>
-        <div className="hope-page__ways-list">
-          <section><h3>Make a Donation</h3><p>A one-time or recurring donation can help develop a more accessible and sustainable suicide prevention hotline.</p><ExternalLink href={hopeDonations}>Donate to HOPE</ExternalLink></section>
-          <section><h3>Become a Corporate Sponsor</h3><p>Companies and organisations can contribute through financial sponsorship, technology, professional expertise or educational resources.</p><ExternalLink href={hopeDonations}>Explore HOPE sponsorship</ExternalLink></section>
-          <section><h3>Become a Volunteer</h3><p>HOPE welcomes people who want to contribute their time, skills and experience, subject to selection and training requirements.</p><ExternalLink href={hopeVolunteers}>Volunteer with HOPE</ExternalLink></section>
-          <section><h3>Connect Us With Schools</h3><p>Teachers, principals and counsellors can help us bring mental health awareness to more young people along our journey.</p><Link to={contactPath}>Connect us with a school</Link></section>
-          <section><h3>Spread Our Message</h3><p>Share our journey, introduce someone to HOPE or start an open conversation about mental health. Sometimes the most valuable thing we can give is our time and attention.</p><ExternalLink href={hopeWebsite}>Share HOPE’s website</ExternalLink></section>
+      <section className="hope-page__ways" aria-labelledby="hope-ways-title">
+        <div className="hope-page__wrap hope-page__ways-inner">
+          <header className="hope-page__ways-heading">
+            <p className="hope-page__ways-eyebrow">Support our mission</p>
+            <h2 id="hope-ways-title">How Can You Support HOPE?</h2>
+            <p>There are many ways to get involved and help make mental health support more accessible in Vietnam.</p>
+          </header>
+          <div className="hope-page__ways-list">
+            <section className="hope-page__ways-card">
+              <i className="fa-solid fa-hand-holding-heart" aria-hidden="true" />
+              <div><h3>Make a Donation</h3><p>A one-time or recurring donation can help develop a more accessible and sustainable suicide prevention hotline.</p><ExternalLink href={hopeDonations}>Donate to HOPE →</ExternalLink></div>
+            </section>
+            <section className="hope-page__ways-card">
+              <i className="fa-solid fa-building" aria-hidden="true" />
+              <div><h3>Become a Corporate Sponsor</h3><p>Companies and organisations can contribute through financial sponsorship, technology, professional expertise or educational resources.</p><ExternalLink href={hopeDonations}>Explore HOPE sponsorship →</ExternalLink></div>
+            </section>
+            <section className="hope-page__ways-card">
+              <i className="fa-solid fa-people-group" aria-hidden="true" />
+              <div><h3>Become a Volunteer</h3><p>HOPE welcomes people who want to contribute their time, skills and experience, subject to selection and training requirements.</p><ExternalLink href={hopeVolunteers}>Volunteer with HOPE →</ExternalLink></div>
+            </section>
+            <section className="hope-page__ways-card">
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
+              <div><h3>Connect Us With Schools</h3><p>Teachers, principals and counsellors can help us bring mental health awareness to more young people along our journey.</p><Link to={contactPath}>Connect us with a school →</Link></div>
+            </section>
+            <section className="hope-page__ways-card hope-page__ways-card--wide">
+              <i className="fa-solid fa-bullhorn" aria-hidden="true" />
+              <div><h3>Spread Our Message</h3><p>Share our journey, introduce someone to HOPE or start an open conversation about mental health. Sometimes the most valuable thing we can give is our time and attention.</p><ExternalLink href={hopeWebsite}>Share HOPE’s website →</ExternalLink></div>
+            </section>
+          </div>
         </div>
+        <figure className="hope-page__ways-photo">
+          <img src={supportLandscapePhoto} alt="Rice terraces and mountains at sunrise in Sa Pa, Vietnam" loading="lazy" decoding="async" />
+        </figure>
       </section>
 
       <section className="hope-page__closing" aria-labelledby="hope-closing-title">

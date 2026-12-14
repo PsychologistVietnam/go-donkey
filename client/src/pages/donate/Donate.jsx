@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { fundraising } from "../../data/fundraising";
 import "./Donate.css";
 
@@ -10,28 +10,54 @@ const previewDonations = [
   { id: "preview-5", displayName: "Supporter 03", type: "individual", amount: 250_000, date: "2026-12-03" },
   { id: "preview-6", displayName: "Organization 03", type: "organization", amount: 2_500_000, date: "2026-12-05" },
 ];
-const amountOptions = [100_000, 250_000, 500_000, 1_000_000];
-const numberFormatter = new Intl.NumberFormat("en-US");
+const amountOptions = [100_000, 250_000, 500_000];
+const sponsorshipRates = [500, 1_000, 2_000, 5_000, 10_000, 20_000];
+const sponsorshipDistances = [50, 100, 500, 3_450];
+const journeyDistanceKm = 3_450;
+const hopeMessages = [
+  { id: "message-1", text: "For everyone who is struggling. You are not alone.", author: "Duc Anh 1", createdAt: "2026-12-01T09:30:00+07:00" },
+  { id: "message-2", text: "Wishing you a safe journey. Keep making a difference.", author: "Anonymous", createdAt: "2026-12-02T14:15:00+07:00" },
+  { id: "message-3", text: "Every conversation can help someone feel heard.", author: "Duc Anh 2", createdAt: "2026-12-04T10:45:00+07:00" },
+  { id: "message-4", text: "May this journey bring hope to more communities.", author: "Anonymous", createdAt: "2026-12-06T16:20:00+07:00" },
+  { id: "message-5", text: "Small acts of kindness can travel far.", author: "Duc Anh 3", createdAt: "2026-12-08T08:10:00+07:00" },
+  { id: "message-6", text: "Thank you for helping make support easier to find.", author: "Anonymous", createdAt: "2026-12-10T19:05:00+07:00" },
+];
+const numberFormatter = new Intl.NumberFormat("vi-VN");
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const messageDateTimeFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Ho_Chi_Minh" });
 const formatNumber = (value) => numberFormatter.format(value);
 const formatDate = (value) => dateFormatter.format(new Date(value));
 
+function HopeMessageCard({ message }) {
+  return (
+    <blockquote className="donate-page__hope-message">
+      <p>{message.text}</p>
+      <footer><span>{message.author}</span><time dateTime={message.createdAt}>{messageDateTimeFormatter.format(new Date(message.createdAt))}</time></footer>
+    </blockquote>
+  );
+}
+
 function Donate() {
+  const givingFormRef = useRef(null);
+  const messagesDialogRef = useRef(null);
+  const messagesTriggerRef = useRef(null);
   const donations = fundraising.publishedDonations;
   const [supporterType, setSupporterType] = useState("all");
   const [sortOrder, setSortOrder] = useState("amount-desc");
   const [amountChoice, setAmountChoice] = useState("250000");
   const [customAmount, setCustomAmount] = useState("");
-  const [donorType, setDonorType] = useState("individual");
+  const [sponsorshipRate, setSponsorshipRate] = useState(1_000);
+  const [sponsorshipKm, setSponsorshipKm] = useState(2_850);
+  const [isOrganisation, setIsOrganisation] = useState(false);
   const [donationFeedback, setDonationFeedback] = useState("");
   const hasPublishedDonations = donations.length > 0;
   const isPreviewData = !hasPublishedDonations;
   const ledgerDonations = isPreviewData ? previewDonations : donations;
-  const chosenAmount = amountChoice === "custom" ? Number(customAmount) : Number(amountChoice);
   const totalAmount = fundraising.raised;
   const organizationAmount = donations.reduce((sum, donation) => sum + (donation.type === "organization" ? donation.amount : 0), 0);
   const individualAmount = donations.reduce((sum, donation) => sum + (donation.type === "individual" ? donation.amount : 0), 0);
   const progress = fundraising.goal > 0 ? Math.min(100, (totalAmount / fundraising.goal) * 100) : 0;
+  const sponsorshipTotal = sponsorshipRate * sponsorshipKm;
 
   const visibleDonations = ledgerDonations
     .filter((donation) => supporterType === "all" || donation.type === supporterType)
@@ -44,7 +70,18 @@ function Donate() {
 
   function handleDonationSubmit(event) {
     event.preventDefault();
+    if (amountChoice === "custom" && Number(customAmount) < 1_000) {
+      setDonationFeedback("Enter an amount of at least 1.000 VND.");
+      return;
+    }
     setDonationFeedback("Online giving is not available yet. No payment was made.");
+  }
+
+  function useSponsorshipAmount() {
+    setAmountChoice("custom");
+    setCustomAmount(String(sponsorshipTotal));
+    setDonationFeedback("");
+    givingFormRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   }
 
   return (
@@ -56,7 +93,6 @@ function Donate() {
             <h1 id="donate-title">Every gift helps hope go further.</h1>
             <p>Your support helps Go Donkey raise awareness for mental health and support the HOPE Suicide Prevention Hotline in Vietnam.</p>
             <a className="donate-page__hero-button" href="#donate-form">Donate now <span aria-hidden="true">↓</span></a>
-            <p className="donate-page__availability"><span aria-hidden="true" />Giving directly on this website is being prepared.</p>
           </div>
 
           <div className="donate-page__total" aria-label="Public fundraising summary">
@@ -98,39 +134,104 @@ function Donate() {
 
       <section className="donate-page__giving" id="donate-form" aria-labelledby="donate-giving-title">
         <div className="donate-page__wrap donate-page__giving-layout">
-          <div className="donate-page__giving-intro">
-            <span className="donate-page__eyebrow">Give on this website</span>
-            <h2 id="donate-giving-title">Choose the gift you would like to make.</h2>
-            <p>Pick an amount and how you would like to give. The checkout will be connected here later; no payment can be made yet.</p>
-          </div>
-          <form className="donate-page__giving-form" onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
+          <form className="donate-page__giving-form" ref={givingFormRef} onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
+            <h2 id="donate-giving-title">Make a Donation</h2>
+            <p>Every gift helps HOPE go further.</p>
             <fieldset>
-              <legend>Donation amount</legend>
+              <legend>Donation amount ({fundraising.currency})</legend>
               <div className="donate-page__amount-options">
                 {amountOptions.map((amount) => (
                   <label key={amount} className={amountChoice === String(amount) ? "is-selected" : ""}>
                     <input type="radio" name="donation-amount" value={amount} checked={amountChoice === String(amount)} onChange={() => setAmountChoice(String(amount))} />
-                    {formatNumber(amount)} {fundraising.currency}
+                    {formatNumber(amount)}
                   </label>
                 ))}
-                <div className={`donate-page__custom-amount${amountChoice === "custom" ? " is-selected" : ""}`}>
-                  <input id="donation-custom-choice" type="radio" name="donation-amount" value="custom" checked={amountChoice === "custom"} onChange={() => setAmountChoice("custom")} />
-                  <label htmlFor="donation-custom-choice">Other amount</label>
-                  <input type="number" min="1000" step="1000" inputMode="numeric" value={customAmount} onFocus={() => setAmountChoice("custom")} onChange={(event) => setCustomAmount(event.target.value)} required={amountChoice === "custom"} aria-label="Other donation amount in VND" placeholder="VND" />
-                </div>
+                <label className={amountChoice === "custom" ? "is-selected" : ""}>
+                  <input type="radio" name="donation-amount" value="custom" checked={amountChoice === "custom"} onChange={() => setAmountChoice("custom")} />
+                  Other
+                </label>
               </div>
+              {amountChoice === "custom" && <input className="donate-page__custom-value" name="custom-amount" type="text" inputMode="numeric" value={customAmount ? formatNumber(Number(customAmount)) : ""} onChange={(event) => setCustomAmount(event.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12))} required aria-label="Other donation amount in VND" placeholder="Enter amount in VND" />}
             </fieldset>
-            <fieldset>
-              <legend>Giving as</legend>
-              <div className="donate-page__donor-options">
-                <label><input type="radio" name="donor-type" value="individual" checked={donorType === "individual"} onChange={() => setDonorType("individual")} /> Individual</label>
-                <label><input type="radio" name="donor-type" value="organization" checked={donorType === "organization"} onChange={() => setDonorType("organization")} /> Organization</label>
-              </div>
+            <div className="donate-page__field">
+              <label htmlFor="donation-name">Name or Organisation</label>
+              <input id="donation-name" name="name" type="text" autoComplete={isOrganisation ? "organization" : "name"} placeholder={isOrganisation ? "Enter organisation name" : "Enter name"} />
+              <label className="donate-page__organisation-toggle"><input type="checkbox" name="is-organisation" checked={isOrganisation} onChange={(event) => setIsOrganisation(event.target.checked)} /> Donating as an organisation</label>
+            </div>
+            <div className="donate-page__message-field">
+              <label htmlFor="donation-message">Leave a Message of HOPE</label>
+              <p>Share a dedication, personal story or words of encouragement (optional).</p>
+              <textarea id="donation-message" name="message" rows="4" placeholder="Write a message..."></textarea>
+            </div>
+            <fieldset className="donate-page__message-options">
+              <legend>Message privacy</legend>
+              <label><input type="radio" name="message-visibility" value="private" defaultChecked /> Keep my message private (HOPE team only)</label>
+              <label><input type="radio" name="message-visibility" value="public" /> Publish my message on the website</label>
+              <label><input type="checkbox" name="anonymous-publicly" /> Keep my name anonymous publicly</label>
             </fieldset>
-            <button className="donate-page__submit" type="submit">Donate now <span>{chosenAmount > 0 ? `${formatNumber(chosenAmount)} ${fundraising.currency}` : "Choose an amount"}</span></button>
+            <button className="donate-page__submit" type="submit">Continue to donation <span aria-hidden="true">→</span></button>
             <p className="donate-page__form-note">Checkout is not active yet. This form does not collect or charge payments.</p>
             {donationFeedback && <p className="donate-page__form-feedback" role="status">{donationFeedback}</p>}
           </form>
+          <aside className="donate-page__hope-messages" aria-labelledby="donate-messages-title">
+            <h3 id="donate-messages-title">Messages of HOPE</h3>
+            {hopeMessages.slice(0, 4).map((message) => <HopeMessageCard key={message.id} message={message} />)}
+            <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>View all messages <span aria-hidden="true">→</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <dialog className="donate-page__messages-dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
+        <div className="donate-page__messages-dialog-heading">
+          <div>
+            <h2 id="donate-all-messages-title">Messages of HOPE</h2>
+            <p>Example messages. Public messages will appear here when submissions are available.</p>
+          </div>
+          <button type="button" aria-label="Close messages" onClick={() => messagesDialogRef.current?.close()}>×</button>
+        </div>
+        <div className="donate-page__messages-dialog-list">
+          {hopeMessages.map((message) => <HopeMessageCard key={message.id} message={message} />)}
+        </div>
+      </dialog>
+
+      <section className="donate-page__footsteps" aria-labelledby="donate-footsteps-title">
+        <div className="donate-page__wrap">
+            <header className="donate-page__footsteps-heading">
+              <i className="fa-solid fa-shoe-prints" aria-hidden="true" />
+              <h2 id="donate-footsteps-title">Every Kilometre Counts</h2>
+              <p>{formatNumber(journeyDistanceKm)} kilometres. One meaningful mission.</p>
+              <p>Sponsor our footsteps and help support suicide prevention in Vietnam.</p>
+            </header>
+            <fieldset className="donate-page__sponsorship-rates">
+              <legend>How much would you like to sponsor per kilometre?</legend>
+              <div className="donate-page__sponsorship-rate-grid">
+                {sponsorshipRates.map((rate) => (
+                  <label key={rate} className={sponsorshipRate === rate ? "is-selected" : ""}>
+                    <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSponsorshipRate(rate)} />
+                    <strong>{formatNumber(rate)}</strong><span>{fundraising.currency} / km</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="donate-page__sponsorship-distance">
+              <div className="donate-page__sponsorship-distance-heading">
+                <label htmlFor="sponsorship-km">How many kilometres?</label>
+                <output htmlFor="sponsorship-km">{formatNumber(sponsorshipKm)} km</output>
+              </div>
+              <input id="sponsorship-km" type="range" min="50" max={journeyDistanceKm} step="50" value={sponsorshipKm} style={{ "--sponsorship-progress": `${((sponsorshipKm - 50) / (journeyDistanceKm - 50)) * 100}%` }} onChange={(event) => setSponsorshipKm(Number(event.target.value))} />
+              <div className="donate-page__sponsorship-presets">
+                {sponsorshipDistances.map((distance) => (
+                  <button key={distance} type="button" aria-pressed={sponsorshipKm === distance} onClick={() => setSponsorshipKm(distance)}>{formatNumber(distance)} km</button>
+                ))}
+              </div>
+            </div>
+            <div className="donate-page__sponsorship-total">
+              <span>Total sponsorship</span>
+              <strong>{formatNumber(sponsorshipTotal)} {fundraising.currency}</strong>
+              <small>{formatNumber(sponsorshipRate)} {fundraising.currency} × {formatNumber(sponsorshipKm)} km</small>
+            </div>
+            <button className="donate-page__sponsorship-apply" type="button" onClick={useSponsorshipAmount}>Use this amount in the donation form <span aria-hidden="true">→</span></button>
+            <p className="donate-page__sponsorship-note">This calculator estimates an amount only. No payment is processed here.</p>
         </div>
       </section>
 

@@ -351,95 +351,175 @@ function WalkWithUs() {
             </div>
           </section>
 
-          <section className="walk-page__section walk-page__practical-section walk-page__practical-section--limits" aria-labelledby="walk-not-title">
-            <div className="walk-page__limits-heading journey-page__reveal">
-              <h2 id="walk-not-title">
-                What This Journey <span className="walk-page__nowrap">Is Not</span>
-              </h2>
-              <p className="walk-page__limits-intro">
-                Although mental health awareness and suicide prevention are at
-                the heart of our mission, joining our walk is not a form of:
-              </p>
+        </div>
+      </div>
+
+      <section className="walk-page__limits-band" aria-labelledby="walk-not-title">
+        <div className="walk-page__wrap walk-page__limits-layout">
+          <div className="walk-page__limits-heading journey-page__reveal">
+            <p className="walk-page__limits-eyebrow">Walking together</p>
+            <h2 id="walk-not-title">
+              What This Journey <span className="walk-page__nowrap">Is Not</span>
+            </h2>
+            <p className="walk-page__limits-intro">
+              Although mental health awareness and suicide prevention are at
+              the heart of our mission, joining our walk is not a form of
+              professional treatment.
+            </p>
+            <div className="walk-page__limits-adventure">
+              <i className="fa-solid fa-person-walking" aria-hidden="true" />
+              <div>
+                <h3>A shared adventure</h3>
+                <p className="walk-page__limits-adventure-details">
+                  <span>A meaningful cause.</span>
+                  <span>A human connection.</span>
+                </p>
+              </div>
             </div>
-            <div className="walk-page__limits-detail journey-page__reveal">
-              <ul className="walk-page__simple-list walk-page__limits-list">
-                {journeyIsNot.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <p className="walk-page__limits-close">
+          </div>
+          <div className="walk-page__limits-detail journey-page__reveal">
+            <h3>Understanding our boundaries</h3>
+            <ul className="walk-page__simple-list walk-page__limits-list">
+              {journeyIsNot.map((item) => (
+                <li key={item}>
+                  <span className="walk-page__limits-icon" aria-hidden="true">
+                    <i className="fa-solid fa-xmark" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="walk-page__limits-close journey-page__reveal">
+            <i className="fa-regular fa-heart" aria-hidden="true" />
+            <div>
+              <h3>Simply people walking together.</h3>
+              <p>
                 You are welcome to share your story, but you are never expected
                 or pressured to do so. We are simply people walking together
                 for a meaningful cause.
               </p>
             </div>
-          </section>
-        </div>
-      </div>
-
-      <section className="walk-page__section walk-page__wrap walk-page__purpose" aria-labelledby="walk-purpose-title">
-        <div className="walk-page__section-heading journey-page__reveal">
-          <h2 id="walk-purpose-title">Walk for a Purpose</h2>
-        </div>
-        <div className="walk-page__reading-column journey-page__reveal">
-          <p>
-            We do not charge a participation fee for joining our expedition.
-            However, we kindly encourage participants to make a voluntary
-            financial donation or arrange sponsorship for their walk to support
-            our suicide prevention mission in Vietnam. You could ask friends,
-            family members, colleagues or your employer to sponsor your
-            adventure.
-          </p>
-          <p>Every contribution, big or small, can help make a difference.</p>
+          </div>
         </div>
       </section>
 
-      <figure className="walk-page__community-photo journey-page__reveal">
-        <img
-          src={communityImage}
-          alt="Hikers on a mountain trail in Lào Cai, Vietnam"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+      <section className="walk-page__purpose" aria-labelledby="walk-purpose-title">
+        <div className="walk-page__purpose-layout">
+          <div className="walk-page__purpose-intro">
+            <p className="walk-page__purpose-eyebrow">Every step makes a difference</p>
+            <h2 id="walk-purpose-title">Walk for a Purpose</h2>
+            <p className="walk-page__purpose-lead">Your adventure. A greater cause.</p>
+            <p className="walk-page__purpose-description">
+              Walking with us is free. By joining our journey, you can help raise
+              awareness and support suicide prevention in Vietnam.
+            </p>
+            <div className="walk-page__purpose-highlight">
+              <i className="fa-regular fa-heart" aria-hidden="true" />
+              <div>
+                <h3>Every contribution matters.</h3>
+                <p>Big or small, your support can help make a difference.</p>
+              </div>
+            </div>
+          </div>
+          <ul className="walk-page__purpose-steps">
+            <li>
+              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--walk" aria-hidden="true">
+                <i className="fa-solid fa-person-walking" />
+              </span>
+              <div>
+                <h3>Join the Walk</h3>
+                <p>No participation fee.<br />Simply become part of the journey.</p>
+              </div>
+            </li>
+            <li>
+              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--donate" aria-hidden="true">
+                <i className="fa-regular fa-heart" />
+              </span>
+              <div>
+                <h3>Make a Donation</h3>
+                <p>Voluntarily support our suicide prevention mission.</p>
+              </div>
+            </li>
+            <li>
+              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--sponsor" aria-hidden="true">
+                <i className="fa-solid fa-users" />
+              </span>
+              <div>
+                <h3>Find a Sponsor</h3>
+                <p>Invite friends, family, colleagues or your employer to support you.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <figure className="walk-page__community-photo">
+          <img
+            src={communityImage}
+            alt="Hikers on a mountain trail in Lào Cai, Vietnam"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div className="walk-page__purpose-footer">
+          <div className="walk-page__purpose-footer-inner">
+            <h3>Together, we walk for HOPE.</h3>
+            <p>Every step. Every conversation. Every contribution.</p>
+          </div>
+        </div>
+      </section>
 
       <section className="walk-page__closing" aria-labelledby="walk-interest-title">
         <div className="walk-page__wrap walk-page__closing-layout">
-          <div className="walk-page__closing-intro journey-page__reveal">
-            <h2 id="walk-interest-title">Still Enthusiastic?</h2>
+          <div className="walk-page__closing-intro">
+            <p className="walk-page__closing-eyebrow">Your adventure starts here</p>
+            <h2 id="walk-interest-title">Ready to Walk With Us?</h2>
             <p>
               If everything you have read makes you even more excited about
               joining us, we would love to hear from you!
             </p>
           </div>
-          <div className="walk-page__contact-panel journey-page__reveal">
-            <h3>Contact us</h3>
-            <p>
-              Tell us a little about yourself, why you would like to join our
-              journey and whether you are interested in walking with us for 2,
-              4 or 7 days.
-            </p>
-            <a
-              className="walk-page__contact-link"
-              href="mailto:godonkey@gmail.com?subject=Walk%20With%20Us"
-            >
-              Email us to join
-            </a>
-            <a className="walk-page__contact-address" href="mailto:godonkey@gmail.com">
-              godonkey@gmail.com
-            </a>
+          <ul className="walk-page__closing-durations" aria-label="Walking options">
+            <li><strong>2 days</strong><span>A little adventure</span></li>
+            <li><strong>4 days</strong><span>More time to explore</span></li>
+            <li><strong>7 days</strong><span>A week on the road</span></li>
+          </ul>
+          <div className="walk-page__closing-actions">
+            <div className="walk-page__contact-panel">
+              <h3>Tell us about yourself</h3>
+              <p>
+                Who are you, why would you like to join us, and how long would
+                you like to walk?
+              </p>
+              <a
+                className="walk-page__contact-link"
+                href="mailto:godonkey@gmail.com?subject=Walk%20With%20Us"
+              >
+                <i className="fa-regular fa-envelope" aria-hidden="true" />
+                Email us to join
+              </a>
+              <a className="walk-page__contact-address" href="mailto:godonkey@gmail.com">
+                godonkey@gmail.com
+              </a>
+            </div>
+            <div className="walk-page__closing-note">
+              <i className="fa-solid fa-users" aria-hidden="true" />
+              <div>
+                <h3>A small group. A shared journey.</h3>
+                <p>
+                  Maximum of two guests at a time. Participation is subject to
+                  availability and acceptance.
+                </p>
+                <p>
+                  We will get in touch to explore the possibilities and see
+                  whether we are a good match.
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="walk-page__closing-note journey-page__reveal">
-            <p>
-              As we only welcome a maximum of two guests at a time, we cannot
-              guarantee availability or acceptance.
-            </p>
-            <p>
-              We will get in touch to explore the possibilities and see whether
-              we are a good match.
-            </p>
+          <div className="walk-page__closing-farewell">
+            <p>Come as a stranger. Walk as a friend. Leave with a story.</p>
+            <p>One journey. Many connections.</p>
           </div>
-          <p className="walk-page__closing-farewell journey-page__reveal">
-            Come as a stranger. Walk as a friend. Leave with a story.
-          </p>
         </div>
       </section>
     </article>
