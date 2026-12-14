@@ -57,7 +57,7 @@ function simplifyForDisplay(points) {
   keep[0] = 1;
   keep[points.length - 1] = 1;
   const pending = [[0, points.length - 1]];
-  const toleranceSquared = 30 ** 2;
+  const toleranceSquared = 90 ** 2;
 
   while (pending.length) {
     const [start, end] = pending.pop();
@@ -89,6 +89,7 @@ const legs = routeStops.slice(1).map((stop, index) => {
     city: stop.city,
     startDay: routeStops[index].day,
     endDay: stop.day,
+    distanceKm: stop.distanceKm,
     points,
     distances,
     totalMeters: distances.at(-1),
@@ -96,6 +97,7 @@ const legs = routeStops.slice(1).map((stop, index) => {
 });
 
 export const planStart = { city: routeStops[0].city, position: legs[0].points[0] };
+export const totalPlannedRouteKm = legs.reduce((total, leg) => total + leg.distanceKm, 0);
 
 export function getPlanAtDay(day) {
   if (day === 0) return { path: [planStart.position], location: planStart };
@@ -124,3 +126,35 @@ export function getPlanAtDay(day) {
 
   return { path, location: { city: legs.at(-1).city, position: legs.at(-1).points.at(-1) } };
 }
+
+export function getPlanDayAtDistance(distanceKm) {
+  const targetKm = Math.max(0, Math.min(distanceKm, totalPlannedRouteKm));
+  if (targetKm >= totalPlannedRouteKm) return legs.at(-1).endDay;
+
+  let completedKm = 0;
+  for (const leg of legs) {
+    const nextKm = completedKm + leg.distanceKm;
+    if (targetKm <= nextKm) {
+      const portion = leg.distanceKm ? (targetKm - completedKm) / leg.distanceKm : 0;
+      return leg.startDay + portion * (leg.endDay - leg.startDay);
+    }
+    completedKm = nextKm;
+  }
+
+  return legs.at(-1).endDay;
+}
+
+export const fullPlannedRoute = getPlanAtDay(legs.at(-1).endDay);
+
+const routeBounds = fullPlannedRoute.path.reduce(
+  ([[south, west], [north, east]], [latitude, longitude]) => [
+    [Math.min(south, latitude), Math.min(west, longitude)],
+    [Math.max(north, latitude), Math.max(east, longitude)],
+  ],
+  [[Infinity, Infinity], [-Infinity, -Infinity]]
+);
+
+export const plannedRouteBounds = [
+  [routeBounds[0][0] - 0.1, routeBounds[0][1] - 0.1],
+  [routeBounds[1][0] + 0.1, routeBounds[1][1] + 0.1],
+];

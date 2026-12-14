@@ -1,26 +1,19 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
+import JourneyPlanner from "../../components/journey/JourneyPlanner";
+import useJourneyPlanner from "../../components/journey/useJourneyPlanner";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
-import { getPlanAtDay, planStart } from "./plannedRoute";
-import useJourneyReveal from "./useJourneyReveal";
+import { fullPlannedRoute, plannedRouteBounds, planStart, totalPlannedRouteKm } from "./plannedRoute";
 import "./Journey.css";
 
 const roadImage =
-  "https://images.pexels.com/photos/36799992/pexels-photo-36799992.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  "https://images.unsplash.com/photo-1745676540962-ed5b0f2514c2?auto=format&fit=crop&w=1600&q=80";
 const communityImage =
   "https://images.pexels.com/photos/35315268/pexels-photo-35315268.jpeg?auto=compress&cs=tinysrgb&w=1600";
-const vietnamBounds = [[8.3, 102.0], [23.6, 109.7]];
-const plannedKmPerDay = 30;
 const plannedStepsPerDay = 1700;
 
-function getPlanDate(day) {
-  const date = new Date(Date.UTC(2027, 8, 4 + day));
-  const datePart = String(date.getUTCDate()).padStart(2, "0");
-  const monthPart = String(date.getUTCMonth() + 1).padStart(2, "0");
-  return `${datePart}/${monthPart}/${date.getUTCFullYear()}`;
-}
 const previewActivity = {
   label: "Planned route",
   icon: "fa-route",
@@ -29,15 +22,14 @@ const previewActivity = {
 function Journey() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
-  const pageRef = useJourneyReveal();
   const dialogRef = useRef(null);
-  const [planDay, setPlanDay] = useState(0);
-  const { path: planPath, location: planLocation } = getPlanAtDay(planDay);
-  const plannedDistanceKm = planDay * plannedKmPerDay;
+  const planner = useJourneyPlanner();
+  const { selectedDistanceKm, planDay, planPath, planLocation, planProgress, planDate } = planner;
+  const plannedDistanceKm = Math.round(Math.min(selectedDistanceKm, totalPlannedRouteKm));
   const plannedSteps = planDay * plannedStepsPerDay;
 
   return (
-    <article ref={pageRef} className="journey-page" aria-labelledby="journey-title">
+    <article className="journey-page" aria-labelledby="journey-title">
       <header className="journey-page__hero">
         <div className="journey-page__hero-copy journey-page__reveal">
           <h1 id="journey-title">Our Journey</h1>
@@ -49,7 +41,6 @@ function Journey() {
             health awareness, suicide prevention and human connection.
           </p>
           <nav className="journey-page__hero-links" aria-label="Explore The Journey">
-            <a href="#journey-route">The route</a>
             <a href="#journey-map-title">Map &amp; progress</a>
             <a href="#journey-road-life-title">Communities</a>
             <a href="#journey-follow-title">Follow along</a>
@@ -58,34 +49,11 @@ function Journey() {
         <div className="journey-page__hero-image">
           <img
             src={roadImage}
-            alt="A winding road through green mountains in Vietnam"
+            alt="Houses lining a rural road in Mai Chau, Vietnam"
             fetchPriority="high"
           />
         </div>
       </header>
-
-      <section
-        className="journey-page__route"
-        id="journey-route"
-        aria-labelledby="journey-route-title"
-      >
-        <div className="journey-page__wrap journey-page__route-inner">
-          <div className="journey-page__route-copy journey-page__reveal">
-            <h2 id="journey-route-title">A direction, not a fixed route.</h2>
-            <p>
-              We plan to zigzag through countryside, mountains and remote
-              villages, avoiding major cities where possible. Weather, school
-              visits, road safety and our donkey’s well-being will shape each day.
-            </p>
-          </div>
-          <dl className="journey-page__facts journey-page__reveal">
-            <div><dt>Starting point</dt><dd>Southernmost Vietnam</dd></div>
-            <div><dt>Destination</dt><dd>Northernmost Vietnam</dd></div>
-            <div><dt>Estimated distance</dt><dd>3,450 km</dd></div>
-            <div><dt>Travelling by</dt><dd>Our feet and one donkey</dd></div>
-          </dl>
-        </div>
-      </section>
 
       <section className="journey-page__map-section" aria-labelledby="journey-map-title">
         <div className="journey-page__wrap">
@@ -94,69 +62,69 @@ function Journey() {
             <p>Explore an illustrative route from Đất Mũi to Lũng Cú over 350 days.</p>
           </div>
           <div className="journey-page__map-layout journey-page__reveal">
-            <div className="journey-page__map-frame" role="group" aria-label={`Illustrative route through Vietnam, day ${planDay}`}>
-              <JourneyMap
-                location={{ ...planLocation, country: "Vietnam", status: "planned", updatedAt: null }}
-                activity={previewActivity}
-                routeStart={planStart}
-                routePath={planPath}
-                mapBounds={vietnamBounds}
-                followLocationZoom={8}
-                scrollWheelZoom={false}
-                showLocationPopup={false}
-                height="100%"
-              />
-              <span className="journey-page__map-label">Planned route · Đất Mũi → Lũng Cú</span>
-              <div className="journey-page__map-slider-wrap">
-                <input
-                  className="journey-page__map-slider"
-                  id="journey-plan-day"
-                  type="range"
-                  min="0"
-                  max="350"
-                  value={planDay}
-                  style={{ "--journey-slider-progress": `${(planDay / 350) * 100}%` }}
-                  onChange={(event) => setPlanDay(Number(event.target.value))}
-                  aria-label="Planned walking days"
-                  aria-valuetext={`${planDay} days, ${getPlanDate(planDay)}`}
+            <div className="journey-page__map-column">
+              <div className="journey-page__map-frame" role="group" aria-label={`Illustrative route through Vietnam, day ${planDay}`}>
+                <JourneyMap
+                  location={{ ...planLocation, country: "Vietnam", status: "planned", updatedAt: null }}
+                  activity={previewActivity}
+                  routeStart={planStart}
+                  routePath={planPath}
+                  fullRoutePath={fullPlannedRoute.path}
+                  mapBounds={plannedRouteBounds}
+                  scrollWheelZoom={false}
+                  showLocationPopup={false}
+                  height="100%"
                 />
+                <span className="journey-page__map-label">Planned route · Đất Mũi → Lũng Cú</span>
               </div>
             </div>
             <aside className="journey-page__progress" aria-labelledby="journey-progress-title">
-              <h3 id="journey-progress-title">Our Plan</h3>
+              <div className="journey-page__progress-heading">
+                <h3 id="journey-progress-title">Journey Overview</h3>
+                <div className="journey-page__progress-ring" style={{ "--journey-progress": `${planProgress}%` }} aria-label={`${planProgress}% of illustrated route`}><strong>{planProgress}%</strong><span>of route</span></div>
+              </div>
               <dl>
                 <div>
-                  <dt>Days walked</dt>
-                  <dd>{planDay}</dd>
+                  <dt><i className="fa-solid fa-location-dot" aria-hidden="true" />Planned location</dt>
+                  <dd>{planLocation.city}</dd>
                 </div>
                 <div>
-                  <dt>Planned date</dt>
-                  <dd className="journey-page__plan-date">{getPlanDate(planDay)}</dd>
+                  <dt><i className="fa-regular fa-calendar" aria-hidden="true" />Planned date</dt>
+                  <dd className="journey-page__plan-date">{planDate}</dd>
                 </div>
                 <div>
-                  <dt>Steps walked</dt>
-                  <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
+                  <dt><i className="fa-regular fa-calendar-days" aria-hidden="true" />Total duration</dt>
+                  <dd>350 days</dd>
                 </div>
                 <div>
-                  <dt>Distance walked</dt>
+                  <dt><i className="fa-solid fa-route" aria-hidden="true" />Route shown</dt>
+                  <dd>{Math.round(totalPlannedRouteKm).toLocaleString("en-GB")} km</dd>
+                </div>
+                <div>
+                  <dt><i className="fa-solid fa-person-walking" aria-hidden="true" />Distance previewed</dt>
                   <dd>{plannedDistanceKm.toLocaleString("en-GB")} km</dd>
+                </div>
+                <div>
+                  <dt><i className="fa-solid fa-shoe-prints" aria-hidden="true" />Steps previewed</dt>
+                  <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
                 </div>
               </dl>
               <div className="journey-page__progress-note">
-                <h4>The journey ahead</h4>
+                <h4>Along the way</h4>
+                <ul>
+                  <li>Walk through villages and meet local communities.</li>
+                  <li>Visit schools when invited and make space for conversations about mental health.</li>
+                  <li>Share stories and moments from the road with permission.</li>
+                </ul>
                 <p>
-                  This is our starting plan. The route and timing may change as we
-                  respond to the weather, road conditions and our donkey&apos;s needs.
-                </p>
-                <p>
-                  Along the way, we hope to visit schools and make space for
-                  conversations about mental health.
+                  Our route may change with the weather, road conditions and our donkey&apos;s needs.
                 </p>
                 <Link to={getLocalizedPath("visits", language)}>
                   Explore visits <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </aside>
+          <JourneyPlanner id="journey-plan-day" planner={planner} />
           </div>
         </div>
       </section>

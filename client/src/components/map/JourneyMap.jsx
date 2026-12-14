@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -14,15 +14,49 @@ import "leaflet/dist/leaflet.css";
 import "./JourneyMap.css";
 import { mapTiles } from "./mapTiles";
 
-function ResizeMapOnOpen({ isVisible }) {
+function ResizeMapOnOpen({ isVisible, bounds, verticalFocusOffset = 0 }) {
   const map = useMap();
+  const baseCenterRef = useRef(null);
+  const focusOffsetRef = useRef(verticalFocusOffset);
+  focusOffsetRef.current = verticalFocusOffset;
 
   useEffect(() => {
     if (!isVisible) return undefined;
 
-    const frame = requestAnimationFrame(() => map.invalidateSize());
-    return () => cancelAnimationFrame(frame);
-  }, [isVisible, map]);
+    let frame;
+    const syncMapSize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        map.invalidateSize({ animate: false });
+        if (bounds) {
+          map.fitBounds(bounds, { padding: [10, 10], animate: false });
+          baseCenterRef.current = map.getCenter();
+          const center = baseCenterRef.current;
+          map.panTo([center.lat + focusOffsetRef.current, center.lng], { animate: false });
+        }
+      });
+    };
+
+    syncMapSize();
+    const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(syncMapSize) : null;
+    resizeObserver?.observe(map.getContainer());
+    window.addEventListener("resize", syncMapSize);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", syncMapSize);
+    };
+  }, [isVisible, map, bounds]);
+
+  useEffect(() => {
+    if (!isVisible || !bounds || !baseCenterRef.current) return;
+    const center = baseCenterRef.current;
+    map.panTo([center.lat + verticalFocusOffset, center.lng], {
+      animate: true,
+      duration: 0.35,
+    });
+  }, [isVisible, map, bounds, verticalFocusOffset]);
 
   return null;
 }
@@ -45,6 +79,7 @@ function JourneyMap({
   isVisible = true,
   routeStart = null,
   routePath = null,
+  fullRoutePath = null,
   mapBounds = null,
   followLocationZoom = null,
   scrollWheelZoom = true,
@@ -53,49 +88,51 @@ function JourneyMap({
   const routePoints = routeStart
     ? routePath ?? [routeStart.position, location.position]
     : null;
+  const nearNorthernEdge = mapBounds && location.position[0] > mapBounds[1][0] - 0.5;
+  const verticalFocusOffset = mapBounds && routePoints && followLocationZoom == null
+    ? location.position[0] >= 19.5
+      ? 1
+      : location.position[0] <= mapBounds[0][0] + 0.5
+        ? -1
+        : 0
+    : 0;
 
   return (
     <div className={`journey-map ${className}`.trim()} style={{ height }}>
       <MapContainer
         center={routePoints ? undefined : location.position}
-        zoom={routePoints ? undefined : 17}
+        zoom={routePoints ? undefined : followLocationZoom ?? 17}
         bounds={mapBounds ?? routePoints ?? undefined}
-        boundsOptions={mapBounds || routePoints ? { padding: [24, 24] } : undefined}
-        zoomSnap={mapBounds || routePoints ? 0.5 : 1}
+        boundsOptions={mapBounds || routePoints ? { padding: [10, 10] } : undefined}
+        zoomSnap={mapBounds ? 0 : routePoints ? 0.5 : 1}
         maxZoom={20}
         scrollWheelZoom={scrollWheelZoom}
         preferCanvas={Boolean(mapBounds && !routePoints)}
         className="journey-map__leaflet"
       >
-        <ResizeMapOnOpen isVisible={isVisible} />
-        {followLocationZoom != null && (
-          <FollowPlanLocation position={location.position} zoom={followLocationZoom} />
-        )}
+        <ResizeMapOnOpen
+          isVisible={isVisible}
+          bounds={mapBounds}
+          verticalFocusOffset={verticalFocusOffset}
+        />
         <TileLayer
           attribution={mapTiles.attribution}
           url={mapTiles.url}
         />
+        {followLocationZoom != null && (
+          <FollowPlanLocation position={location.position} zoom={followLocationZoom} />
+        )}
 
         {routePoints ? (
           <>
+            {fullRoutePath?.length > 1 && <Polyline
+              positions={fullRoutePath}
+              pathOptions={{ color: "#d5a92c", weight: 2.5, opacity: 0.9, dashArray: "7 7", lineCap: "butt" }}
+            />}
             {routePoints.length > 1 && <Polyline
               positions={routePoints}
-              pathOptions={{ color: "#ca3658", weight: 4, dashArray: "10 8" }}
+              pathOptions={{ color: "#ca3658", weight: 3, dashArray: "8 7", lineCap: "butt" }}
             />}
-            {routePoints.length > 1 && <CircleMarker
-              center={routeStart.position}
-              radius={8}
-              pathOptions={{
-                color: "#ffffff",
-                weight: 3,
-                fillColor: "#ca3658",
-                fillOpacity: 1,
-              }}
-            >
-              <Tooltip permanent direction="bottom" offset={[0, 10]} className="journey-map__tooltip">
-                {routeStart.city}
-              </Tooltip>
-            </CircleMarker>}
           </>
         ) : (
           <Circle
@@ -112,18 +149,18 @@ function JourneyMap({
 
         <CircleMarker
           center={location.position}
-          radius={9}
+          radius={routePoints ? 11 : 9}
           pathOptions={{
             color: "#ffffff",
-            weight: 3,
-            fillColor: location.status === "walking" ? "#2f8748" : "#d59a35",
+            weight: routePoints ? 4 : 3,
+            fillColor: routePoints ? "#173b29" : location.status === "walking" ? "#2f8748" : "#d59a35",
             fillOpacity: 1,
           }}
         >
           <Tooltip
             permanent
-            direction="top"
-            offset={[0, -12]}
+            direction={nearNorthernEdge ? "bottom" : "top"}
+            offset={nearNorthernEdge ? [0, 14] : [0, -12]}
             className="journey-map__tooltip"
           >
             <span className="journey-map__tooltip-content">

@@ -443,7 +443,6 @@
 }
 
 .donkey-page__welfare-photo,
-.donkey-page__gear-photo,
 .donkey-page__break-photo,
 .donkey-page__road-photo,
 .donkey-page__stay-photo,
@@ -457,7 +456,6 @@
 }
 
 .donkey-page__welfare-photo img,
-.donkey-page__gear-photo img,
 .donkey-page__break-photo img,
 .donkey-page__road-photo img,
 .donkey-page__stay-photo img,
@@ -519,15 +517,91 @@
   max-width: 70rem;
 }
 
-.donkey-page__gear-photo {
-  margin-top: 3rem;
+.donkey-page__band-heading {
+  display: flex;
+  flex-direction: column;
 }
 
-.donkey-page__gear-photo img {
-  aspect-ratio: 16 / 10;
-  object-position: center;
+.donkey-page__weight-guide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 2.4rem;
 }
 
+.donkey-page__weight-guide-table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #aec4a9;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.donkey-page__weight-guide h3 {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #aec4a9;
+  background: #e1ecd9;
+  color: var(--donkey-deep);
+  font-size: 1.9rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.donkey-page__weight-guide table {
+  flex: 1;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.donkey-page__weight-guide th,
+.donkey-page__weight-guide td {
+  padding: 0.9rem 0.7rem;
+  border-right: 1px solid #c3d2bf;
+  border-bottom: 1px solid #c3d2bf;
+  overflow-wrap: break-word;
+}
+
+.donkey-page__weight-guide tr > :last-child { border-right: 0; }
+.donkey-page__weight-guide tbody tr:last-child > * { border-bottom: 0; }
+
+.donkey-page__weight-guide thead th {
+  background: #eaf2e5;
+  color: var(--donkey-deep);
+  font-weight: 700;
+  text-align: center;
+}
+
+.donkey-page__weight-guide thead th:first-child,
+.donkey-page__weight-guide tbody th {
+  width: 42%;
+  text-align: left;
+}
+
+.donkey-page__weight-guide tbody th { font-weight: 500; }
+.donkey-page__weight-guide tbody td { text-align: center; }
+.donkey-page__weight-guide tbody td:last-child { background: #f0f5eb; }
+
+.donkey-page__weight-guide .donkey-page__weight-guide-plan {
+  background: #dcebd2;
+  color: var(--donkey-deep);
+  font-size: 2.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.donkey-page .donkey-page__weight-guide p {
+  margin-top: 0.35rem;
+  color: var(--donkey-muted);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.donkey-page .donkey-page__weight-guide p:first-of-type { margin-top: 1rem; }
 .donkey-page__cart {
   padding-top: clamp(5rem, 7vw, 9rem);
   padding-bottom: clamp(5rem, 7vw, 9rem);
@@ -645,7 +719,7 @@
 }
 
 .donkey-page__stay-photo img {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   object-position: center;
 }
 
@@ -693,7 +767,7 @@
 }
 
 .donkey-page__future-photo img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   object-position: center;
 }
 
@@ -742,6 +816,8 @@
 }
 
 @media (max-width: 900px) {
+  .donkey-page__weight-guide-table,
+  .donkey-page__weight-guide table { flex: none; }
   .donkey-page__story {
     grid-template-columns: 5rem minmax(0, 1fr);
     min-height: 0;
@@ -794,15 +870,14 @@
     aspect-ratio: 16 / 9;
   }
 
-  .donkey-page__gear-photo img,
   .donkey-page__future-photo img {
     max-height: 42rem;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 3 / 2;
   }
 
   .donkey-page__stay-photo img {
     max-height: 42rem;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 }
 

@@ -1,36 +1,8 @@
 
-import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import JourneyMap from "../map/JourneyMap";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import { usePosts } from "../../pages/blog/usePosts";
 import "./JourneyUpdates.css";
-
-// ====================================
-// DEMO LOCATION
-// ====================================
-
-const initialLocation = {
-  city: "Đất Mũi",
-  country: "Vietnam",
-  position: [8.6084, 104.7187],
-  status: "walking",
-  updatedAt: null,
-};
-
-// Only two supported activities
-const activities = {
-  walking: {
-    label: "Walking",
-    icon: "fa-person-walking",
-    description: "Currently walking across Vietnam",
-  },
-  resting: {
-    label: "Resting",
-    icon: "fa-mug-hot",
-    description: "Taking a break from the journey",
-  },
-};
 
 function PublishedDate({ value, language }) {
   const date = new Date(value);
@@ -57,31 +29,6 @@ export default function JourneyUpdates() {
   const language = getLanguageFromPath(pathname);
   // Cùng nguồn dữ liệu với trang Blog; chỉ đọc các bài đã xuất bản, mới nhất trước.
   const { posts, loading: postsLoading, error: postsError } = usePosts(1, 3);
-  const [location, setLocation] = useState(initialLocation);
-  const [mapOpen, setMapOpen] = useState(false);
-  const [mapRequested, setMapRequested] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 600px)").matches);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
-    const updateMobile = () => setIsMobile(mediaQuery.matches);
-    mediaQuery.addEventListener("change", updateMobile);
-    return () => mediaQuery.removeEventListener("change", updateMobile);
-  }, []);
-
-  const activity = activities[location.status];
-  const renderMap = !isMobile || mapRequested;
-
-  function toggleActivity() {
-    setLocation((previous) => ({
-      ...previous,
-      status:
-        previous.status === "walking"
-          ? "resting"
-          : "walking",
-      updatedAt: new Date().toISOString(),
-    }));
-  }
 
   return (
     <section
@@ -92,107 +39,61 @@ export default function JourneyUpdates() {
         <div className="updates__grid">
 
           {/* =====================
-              OUR ROUTE
+              UPCOMING EVENTS
           ===================== */}
 
           <article
-            className="updates__card updates__card--route"
-            id="journey-preview"
+            className="updates__card updates__card--events"
           >
             <div className="updates__heading">
               <div className="updates__heading-info">
                 <i
-                  className="fa-solid fa-route"
+                  className="fa-regular fa-calendar-days"
                   aria-hidden="true"
                 />
                 <h2 className="updates__title">
-                  Our Route
+                  Upcoming Events
                 </h2>
               </div>
 
               <p className="updates__subtitle">
-                Follow the journey across Vietnam
+                Be part of our journey
               </p>
             </div>
 
-            <button
-              type="button"
-              className="updates__map-toggle"
-              aria-controls="journey-preview-map"
-              aria-expanded={mapOpen}
-              onClick={() => {
-                setMapRequested(true);
-                setMapOpen((open) => !open);
-              }}
-            >
-              <span>{mapOpen ? "Hide map" : "Show map"}</span>
-              <i
-                className={`fa-solid fa-chevron-${mapOpen ? "up" : "down"}`}
-                aria-hidden="true"
-              />
-            </button>
-
-            <div
-              id="journey-preview-map"
-              className={`updates__map${mapOpen ? "" : " updates__map--collapsed"}`}
-            >
-              {renderMap && (
-                <JourneyMap
-                  location={location}
-                  activity={activity}
-                  height="100%"
-                  isVisible={!isMobile || mapOpen}
-                />
-              )}
-
-              <span className="updates__demo">
-                DEMO
-              </span>
-            </div>
-
-            <div className="updates__location">
-              <div className="updates__location-top">
-                <span className="updates__location-label">
-                  <i
-                    className="fa-solid fa-location-dot"
-                    aria-hidden="true"
-                  />
-                  Current location
-                </span>
-
-                <strong className="updates__location-city">
-                  {location.city}
-                </strong>
+            <div className="updates__events">
+              <div className="updates__event">
+                <time className="updates__event-date" dateTime="2027-09-04">
+                  <span>SEP</span>
+                  <strong>04</strong>
+                </time>
+                <div className="updates__event-copy">
+                  <h3>Expedition Kick-off</h3>
+                  <p>Đất Mũi, Cà Mau</p>
+                </div>
               </div>
-
-              <div className="updates__location-bottom">
-                <span
-                  className={`updates__activity updates__activity--${location.status}`}
-                >
-                  <i
-                    className={`fa-solid ${activity.icon}`}
-                    aria-hidden="true"
-                  />
-                  {activity.label}
-                </span>
-
-                <button
-                  type="button"
-                  className="updates__test-button"
-                  onClick={toggleActivity}
-                  title="Demo only: change activity"
-                >
-                  Switch status
-                </button>
+              <div className="updates__event">
+                <span className="updates__event-icon"><i className="fa-solid fa-school" aria-hidden="true" /></span>
+                <div className="updates__event-copy">
+                  <h3>School Presentations</h3>
+                  <p>Dates to be announced</p>
+                </div>
+              </div>
+              <div className="updates__event">
+                <span className="updates__event-icon"><i className="fa-solid fa-people-group" aria-hidden="true" /></span>
+                <div className="updates__event-copy">
+                  <h3>Community Meet-ups</h3>
+                  <p>Coming soon</p>
+                </div>
               </div>
             </div>
 
             <div className="updates__footer">
               <Link
-                to={getLocalizedPath("journey", language)}
+                to={getLocalizedPath("visits", language)}
                 className="updates__view"
               >
-                View Journey
+                View All Events
                 <i
                   className="fa-solid fa-arrow-right"
                   aria-hidden="true"

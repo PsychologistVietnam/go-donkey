@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
+import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
-import ruralHouseImage from "../../assets/images/donkey/rural-house.jpg";
+import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
-import travelEquipmentImage from "../../assets/images/donkey/travel-equipment.jpg";
-import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import tramPortrait from "../../assets/images/team/tram.jpg";
 import merijnCardImage from "../../assets/images/team/merijn-card.webp";
 import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
@@ -338,9 +337,34 @@ function Donkey() {
         <div className="donkey-page__wrap donkey-page__band-inner">
           <div className="donkey-page__band-heading" data-scroll-reveal>
             <h2 id="donkey-weight-title">How Much Weight Will She Pull?</h2>
-            <figure className="donkey-page__gear-photo">
-              <img src={travelEquipmentImage} alt="Expedition backpack with a water bottle and sleeping mat" loading="lazy" decoding="async" />
-            </figure>
+            <div className="donkey-page__weight-guide">
+              <div className="donkey-page__weight-guide-table">
+                <h3 id="donkey-weight-guide-title">For a 100 kg donkey</h3>
+                <table aria-labelledby="donkey-weight-guide-title">
+                  <thead>
+                    <tr>
+                      <th scope="col">Load type</th>
+                      <th scope="col">General upper guideline</th>
+                      <th scope="col">Our plan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Carrying on her back</th>
+                      <td>25 kg</td>
+                      <td>0 kg<sup>*</sup></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pulling a wheeled cart</th>
+                      <td>200 kg<sup>**</sup></td>
+                      <td className="donkey-page__weight-guide-plan">70 kg</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><sup>*</sup>No luggage planned on her back.</p>
+              <p><sup>**</sup>Flat, level ground; not a guaranteed safe load.</p>
+            </div>
           </div>
           <div data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
             <p>Our donkey weighs more than 100 kilograms, while our specially designed cart has a target total weight of approximately 70 kilograms, including our luggage and equipment.</p>
@@ -403,7 +427,7 @@ function Donkey() {
             <a className="donkey-page__contact" href="mailto:godonkey@gmail.com?subject=Offer%20Our%20Donkey%20a%20Place%20to%20Stay">Offer Our Donkey a Place to Stay</a>
           </div>
           <figure className="donkey-page__stay-photo" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-            <img src={ruralHouseImage} alt="A wooden house surrounded by greenery in rural Vietnam" loading="lazy" decoding="async" />
+            <img src={donkeyRestImage} alt="Go resting beneath a shelter in a green rural setting" loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>
@@ -412,7 +436,7 @@ function Donkey() {
         <h2 id="donkey-future-title" data-scroll-reveal>What Happens After Our Journey?</h2>
         <div className="donkey-page__future-layout">
           <figure className="donkey-page__future-photo" data-scroll-reveal>
-            <img src={dalatLandscapeImage} alt="Pine trees and farmland in Đà Lạt, Vietnam" loading="lazy" decoding="async" />
+            <img src={grazingImage} alt="A donkey walking through a grassy field" loading="lazy" decoding="async" />
           </figure>
           <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
             <p>Our responsibility towards our donkey does not end when we reach our final destination.</p>

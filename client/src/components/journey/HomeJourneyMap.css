@@ -1,0 +1,125 @@
+.home-journey-map {
+  padding: clamp(3.2rem, 5vw, 6rem) var(--page-gutter);
+  background: #f7f8f4;
+  color: #263d2c;
+}
+
+.home-journey-map__inner {
+  width: min(100%, 138rem);
+  margin-inline: auto;
+}
+
+.home-journey-map__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.home-journey-map__eyebrow {
+  margin: 0 0 0.6rem;
+  color: #5c7956;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-journey-map__heading h2 {
+  margin: 0;
+  color: #204a31;
+  font-size: clamp(2.8rem, 3.5vw, 4.2rem);
+  line-height: 1.2;
+}
+
+.home-journey-map__heading > p {
+  max-width: 43rem;
+  margin: 0;
+  color: #526456;
+  font-size: 1.5rem;
+  line-height: 1.55;
+}
+
+.home-journey-map__frame {
+  position: relative;
+  height: clamp(38rem, 50vw, 55rem);
+  overflow: hidden;
+  border: 1px solid #cbd9c8;
+  border-radius: 1.2rem;
+  background: #e4ede2;
+}
+
+.home-journey-map__preview-note {
+  position: absolute;
+  z-index: 500;
+  top: 1.5rem;
+  left: 1.5rem;
+  max-width: calc(100% - 3rem);
+  margin: 0;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #204a31;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home-journey-map .journey-planner { margin-top: 1rem; }
+
+.home-journey-map__actions,
+.home-journey-map__actions > div {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.home-journey-map__actions {
+  justify-content: space-between;
+  margin-top: 1.7rem;
+}
+
+.home-journey-map__actions p {
+  margin: 0;
+  color: #526456;
+  font-size: 1.4rem;
+}
+
+.home-journey-map__actions button,
+.home-journey-map__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-journey-map__actions button {
+  border: 1px solid #204a31;
+  background: #204a31;
+  color: #fff;
+  cursor: pointer;
+}
+
+.home-journey-map__actions button:hover { background: #173b29; }
+.home-journey-map__actions a { color: #204a31; }
+.home-journey-map__actions a:hover { text-decoration: underline; }
+.home-journey-map__actions :is(button, a):focus-visible { outline: 3px solid #d5a92c; outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .home-journey-map__heading,
+  .home-journey-map__actions,
+  .home-journey-map__actions > div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-journey-map__frame { height: 38rem; }
+  .home-journey-map__actions > div { gap: 0.4rem; }
+}

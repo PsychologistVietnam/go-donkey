@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Hero from "../../components/hero/Hero";
+import HomeJourneyMap from "../../components/journey/HomeJourneyMap";
 import JourneyUpdates from "../../components/journey/JourneyUpdates";
 
 function Home() {
@@ -35,6 +36,7 @@ function Home() {
     <>
       <div id="home">
         <Hero />
+        <HomeJourneyMap />
         <JourneyUpdates />
       </div>
       {error ? (
