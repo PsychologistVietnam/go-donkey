@@ -30,7 +30,7 @@ function Journey() {
 
   return (
     <article className="journey-page" aria-labelledby="journey-title">
-      <header className="journey-page__hero">
+      <header className="journey-page__hero editorial-split editorial-split--bleed">
         <div className="journey-page__hero-copy journey-page__reveal">
           <h1 id="journey-title">Our Journey</h1>
           <p className="journey-page__lead">
@@ -131,7 +131,7 @@ function Journey() {
 
       <section className="journey-page__road-life" aria-labelledby="journey-road-life-title">
         <div className="journey-page__wrap">
-          <div className="journey-page__community-intro journey-page__reveal">
+          <div className="journey-page__community-intro journey-page__reveal editorial-split">
             <div>
               <h2 id="journey-road-life-title">Connecting With Vietnam&apos;s Communities</h2>
             </div>
@@ -177,7 +177,7 @@ function Journey() {
       </section>
 
       <section className="journey-page__visit-teaser" aria-labelledby="journey-visit-teaser-title">
-        <div className="journey-page__wrap journey-page__visit-teaser-inner journey-page__reveal">
+        <div className="journey-page__wrap journey-page__visit-teaser-inner journey-page__reveal editorial-split">
           <div>
             <p className="journey-page__visit-teaser-label">School visits</p>
             <h2 id="journey-visit-teaser-title">Making space for mental health conversations at school.</h2>
@@ -196,7 +196,7 @@ function Journey() {
       </section>
 
       <section className="journey-page__follow" aria-labelledby="journey-follow-title">
-        <div className="journey-page__wrap journey-page__follow-inner">
+        <div className="journey-page__wrap journey-page__follow-inner editorial-split">
           <div className="journey-page__reveal">
             <h2 id="journey-follow-title">Follow Our Footsteps</h2>
             <p>

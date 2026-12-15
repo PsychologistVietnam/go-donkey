@@ -33,9 +33,16 @@ export default function JourneyUpdates() {
   return (
     <section
       className="updates"
-      aria-label="Latest Go Donkey updates"
+      aria-labelledby="updates-section-title"
     >
       <div className="updates__container">
+        <div className="updates__section-heading">
+          <h2 className="updates__section-title" id="updates-section-title">
+            News from the journey
+          </h2>
+          <p>Meet-ups, stories and moments from the road through Vietnam.</p>
+        </div>
+
         <div className="updates__grid">
 
           {/* =====================
@@ -51,9 +58,9 @@ export default function JourneyUpdates() {
                   className="fa-regular fa-calendar-days"
                   aria-hidden="true"
                 />
-                <h2 className="updates__title">
+                <h3 className="updates__title">
                   Upcoming Events
-                </h2>
+                </h3>
               </div>
 
               <p className="updates__subtitle">
@@ -68,21 +75,21 @@ export default function JourneyUpdates() {
                   <strong>04</strong>
                 </time>
                 <div className="updates__event-copy">
-                  <h3>Expedition Kick-off</h3>
+                  <h4>Expedition Kick-off</h4>
                   <p>Đất Mũi, Cà Mau</p>
                 </div>
               </div>
               <div className="updates__event">
                 <span className="updates__event-icon"><i className="fa-solid fa-school" aria-hidden="true" /></span>
                 <div className="updates__event-copy">
-                  <h3>School Presentations</h3>
+                  <h4>School Presentations</h4>
                   <p>Dates to be announced</p>
                 </div>
               </div>
               <div className="updates__event">
                 <span className="updates__event-icon"><i className="fa-solid fa-people-group" aria-hidden="true" /></span>
                 <div className="updates__event-copy">
-                  <h3>Community Meet-ups</h3>
+                  <h4>Community Meet-ups</h4>
                   <p>Coming soon</p>
                 </div>
               </div>
@@ -113,9 +120,9 @@ export default function JourneyUpdates() {
                   className="fa-solid fa-pen"
                   aria-hidden="true"
                 />
-                <h2 className="updates__title">
+                <h3 className="updates__title">
                   Latest Blog
-                </h2>
+                </h3>
               </div>
 
               <p className="updates__subtitle">
@@ -153,7 +160,7 @@ export default function JourneyUpdates() {
                       )}
                       <div className="updates__post-copy">
                         <PublishedDate value={post.publishedAt} language={language} />
-                        <h3>{post.title}</h3>
+                        <h4>{post.title}</h4>
                       </div>
                     </Link>
                   </article>
@@ -191,9 +198,9 @@ export default function JourneyUpdates() {
                   className="fa-solid fa-circle-play"
                   aria-hidden="true"
                 />
-                <h2 className="updates__title">
+                <h3 className="updates__title">
                   Latest Videos
-                </h2>
+                </h3>
               </div>
 
               <p className="updates__subtitle">

@@ -77,7 +77,7 @@ function Visits() {
       </header>
 
       <section className="visits-hub__introduction" aria-labelledby="visits-introduction-title">
-        <div className="visits-hub__introduction-inner journey-page__wrap">
+        <div className="visits-hub__introduction-inner journey-page__wrap editorial-split">
           <div className="visits-hub__introduction-copy journey-page__reveal">
             <h2 id="visits-introduction-title">Would you like to invite us?</h2>
             <p className="visits-hub__lead">We are always happy to meet new people.</p>

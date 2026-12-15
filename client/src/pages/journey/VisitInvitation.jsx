@@ -82,7 +82,7 @@ function VisitInvitation({ type }) {
 
   return (
     <article ref={pageRef} className="journey-page visits-page visit-detail-page" aria-labelledby="visit-detail-title">
-      <header className="journey-page__hero visit-detail-page__hero">
+      <header className="journey-page__hero visit-detail-page__hero editorial-split editorial-split--bleed">
         <div className="journey-page__hero-copy">
           <Link className="visits-page__breadcrumb" to={getLocalizedPath("visits", language)}>← All visits</Link>
           <p className="visits-page__eyebrow">{invitation.eyebrow}</p>
@@ -98,7 +98,7 @@ function VisitInvitation({ type }) {
         </div>
       </header>
 
-      <section className="visit-detail-page__information journey-page__wrap" aria-labelledby="visit-detail-information-title">
+      <section className="visit-detail-page__information journey-page__wrap editorial-split" aria-labelledby="visit-detail-information-title">
         <div className="journey-page__reveal">
           <p className="visits-page__section-label">Before you write</p>
           <h2 id="visit-detail-information-title">{invitation.heading}</h2>

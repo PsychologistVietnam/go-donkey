@@ -91,17 +91,22 @@ function Blog() {
   const { posts, loading, error } = usePosts(1, 4);
 
   return (
-    <section className="page stories-page" aria-labelledby="page-title">
-      <div className="page__container">
-        <span className="page__label">OUR STORIES</span>
-        <h1 className="page__title" id="page-title">
-          Blog &amp; Video
-        </h1>
-        <p className="page__description">
-          Read the stories behind the journey and watch the moments that bring
-          our route across Vietnam to life.
-        </p>
+    <section className="page stories-page stories-page--landing" aria-labelledby="page-title">
+      <header className="stories-page__hero">
+        <div className="stories-page__hero-content">
+          <span className="page__label">OUR STORIES</span>
+          <h1 className="page__title" id="page-title">
+            Blog &amp; Video
+          </h1>
+          <p className="page__description">
+            Read the stories behind the journey and watch the moments that
+            <br />
+            bring our route across Vietnam to life.
+          </p>
+        </div>
+      </header>
 
+      <div className="page__container stories-page__content">
         <StoryCollection
           id="latest-posts"
           priority

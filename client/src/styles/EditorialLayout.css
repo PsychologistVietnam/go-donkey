@@ -1,0 +1,35 @@
+.editorial-container,
+.walk-page__wrap,
+.journey-page__wrap,
+.hope-page__wrap,
+.donate-page__wrap,
+.donkey-page__wrap,
+.contact-page__wrap {
+  width: min(100%, var(--editorial-content-width));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: var(--editorial-grid-columns);
+  gap: var(--editorial-grid-gap);
+}
+
+.editorial-split > * {
+  min-width: 0;
+}
+
+.editorial-split--bleed {
+  width: 100%;
+  padding-inline: max(
+    var(--page-gutter),
+    calc((100% - var(--editorial-content-width)) / 2 + var(--page-gutter))
+  );
+}
+
+@media (max-width: 900px) {
+  .editorial-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

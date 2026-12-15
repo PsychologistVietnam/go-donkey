@@ -26,12 +26,6 @@
   transform: translate3d(0, 0, 0);
 }
 
-.donkey-page__wrap {
-  width: min(100%, 120rem);
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
-
 .donkey-page h1,
 .donkey-page h2,
 .donkey-page h3,
@@ -430,9 +424,6 @@
 
 .donkey-page__section,
 .donkey-page__band-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(3rem, 6vw, 8rem);
   padding-top: clamp(5rem, 7vw, 9rem);
   padding-bottom: clamp(5rem, 7vw, 9rem);
 }
@@ -608,10 +599,7 @@
 }
 
 .donkey-page__cart-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 8rem);
 }
 
 .donkey-page__cart-layout p:first-of-type {
@@ -706,10 +694,7 @@
 }
 
 .donkey-page__stay-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 8rem);
   padding-top: clamp(5rem, 7vw, 9rem);
   padding-bottom: clamp(5rem, 7vw, 9rem);
 }
@@ -760,10 +745,7 @@
 }
 
 .donkey-page__future-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 8rem);
 }
 
 .donkey-page__future-photo img {

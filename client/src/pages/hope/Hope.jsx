@@ -55,7 +55,7 @@ function Hope() {
 
   return (
     <article className="hope-page" aria-labelledby="hope-title">
-      <header className="hope-page__hero">
+      <header className="hope-page__hero editorial-split editorial-split--bleed">
         <div className="hope-page__hero-copy">
           <h1 id="hope-title">
             Support Hope
@@ -78,7 +78,7 @@ function Hope() {
       </header>
 
       <section className="hope-page__intro" aria-labelledby="hope-about-title">
-        <div className="hope-page__wrap hope-page__intro-layout">
+        <div className="hope-page__wrap hope-page__intro-layout editorial-split">
           <div className="hope-page__intro-heading">
             <h2 id="hope-about-title">What Is HOPE?</h2>
             <p>Sometimes, having someone who truly listens can make an important difference.</p>
@@ -114,7 +114,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__dream" aria-labelledby="hope-dream-title">
-        <div className="hope-page__wrap hope-page__dream-layout">
+        <div className="hope-page__wrap hope-page__dream-layout editorial-split">
           <div className="hope-page__dream-vision">
             <span>Our ambition</span>
             <strong>24/7</strong>
@@ -132,7 +132,7 @@ function Hope() {
         </div>
       </section>
 
-      <section className="hope-page__reach hope-page__wrap" aria-labelledby="hope-reach-title">
+      <section className="hope-page__reach hope-page__wrap editorial-split" aria-labelledby="hope-reach-title">
         <figure className="hope-page__portrait">
           <img src={communityPhoto} alt="A HOPE team member spending time with a child at a community activity" loading="lazy" decoding="async" />
           <figcaption>Photo: HOPE Vietnam</figcaption>
@@ -149,7 +149,7 @@ function Hope() {
 
       <section className="hope-page__schools" aria-labelledby="hope-schools-title">
         <div className="hope-page__wrap hope-page__schools-inner">
-          <div className="hope-page__schools-intro">
+          <div className="hope-page__schools-intro editorial-split">
             <h2 id="hope-schools-title">Bringing Mental Health Into Schools</h2>
             <div>
               <p>Young people are at the heart of our mission. Academic pressure, family expectations, social isolation, bullying, relationship difficulties and uncertainty about the future can all affect students’ emotional well-being.</p>
@@ -160,7 +160,7 @@ function Hope() {
             <img src={educationPhoto} alt="HOPE Vietnam representatives in front of an event screen naming the Psychology Science Club at the University of Da Nang" loading="lazy" decoding="async" />
             <figcaption>HOPE Vietnam with the Psychology Science Club, School of Medicine and Pharmacy, University of Da Nang.</figcaption>
           </figure>
-          <div className="hope-page__schools-details">
+          <div className="hope-page__schools-details editorial-split">
             <div>
               <h3>Our school presentations focus on</h3>
               <ul className="hope-page__rule-list">{schoolTopics.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -177,7 +177,7 @@ function Hope() {
         </div>
       </section>
 
-      <section className="hope-page__walking hope-page__wrap" aria-labelledby="hope-walking-title">
+      <section className="hope-page__walking hope-page__wrap editorial-split" aria-labelledby="hope-walking-title">
         <div className="hope-page__walking-intro">
           <h2 id="hope-walking-title">Why Are We Walking?</h2>
           <figure className="hope-page__walking-photo">
@@ -193,7 +193,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__impact" aria-labelledby="hope-impact-title">
-        <div className="hope-page__wrap hope-page__impact-layout">
+        <div className="hope-page__wrap hope-page__impact-layout editorial-split">
           <div>
             <h2 id="hope-impact-title">Where Your Support Makes a Difference</h2>
             <p>Financial contributions to HOPE help support the development and sustainability of its suicide prevention initiative. Your support can contribute towards:</p>
@@ -240,7 +240,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__closing" aria-labelledby="hope-closing-title">
-        <div className="hope-page__wrap hope-page__closing-layout">
+        <div className="hope-page__wrap hope-page__closing-layout editorial-split">
           <div className="hope-page__closing-copy">
             <h2 id="hope-closing-title">Together, We Can Make a Difference</h2>
             <p>One expedition cannot solve every mental health challenge in Vietnam, and one hotline cannot reach everyone overnight. But meaningful change begins somewhere.</p>

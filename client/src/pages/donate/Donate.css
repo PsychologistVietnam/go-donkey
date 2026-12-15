@@ -13,12 +13,6 @@
   font-family: "Be Vietnam Pro", "Poppins", Arial, sans-serif;
 }
 
-.donate-page__wrap {
-  width: min(100%, var(--editorial-content-width));
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
-
 .donate-page h1,
 .donate-page h2,
 .donate-page h3,
@@ -38,9 +32,6 @@
 }
 
 .donate-page__hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(4rem, 7vw, 9rem);
   align-items: center;
   padding-block: clamp(5rem, 7vw, 8rem);
 }

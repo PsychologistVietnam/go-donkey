@@ -87,7 +87,7 @@ function Donate() {
   return (
     <article className="donate-page" aria-labelledby="donate-title">
       <header className="donate-page__hero">
-        <div className="donate-page__wrap donate-page__hero-layout">
+        <div className="donate-page__wrap donate-page__hero-layout editorial-split">
           <div className="donate-page__hero-copy">
             <span className="donate-page__eyebrow">Support HOPE</span>
             <h1 id="donate-title">Every gift helps hope go further.</h1>

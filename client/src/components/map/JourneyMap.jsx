@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -13,12 +13,16 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./JourneyMap.css";
 import { mapTiles } from "./mapTiles";
+import VectorBaseLayer from "./VectorBaseLayer";
 
 function ResizeMapOnOpen({ isVisible, bounds, verticalFocusOffset = 0 }) {
   const map = useMap();
   const baseCenterRef = useRef(null);
   const focusOffsetRef = useRef(verticalFocusOffset);
-  focusOffsetRef.current = verticalFocusOffset;
+
+  useLayoutEffect(() => {
+    focusOffsetRef.current = verticalFocusOffset;
+  }, [verticalFocusOffset]);
 
   useEffect(() => {
     if (!isVisible) return undefined;
@@ -85,6 +89,14 @@ function JourneyMap({
   scrollWheelZoom = true,
   showLocationPopup = true,
 }) {
+  const [vectorReady, setVectorReady] = useState(false);
+  const [vectorFailed, setVectorFailed] = useState(false);
+  const onVectorReady = useCallback(() => setVectorReady(true), []);
+  const onVectorFailure = useCallback(() => {
+    setVectorFailed(true);
+    setVectorReady(false);
+  }, []);
+
   const routePoints = routeStart
     ? routePath ?? [routeStart.position, location.position]
     : null;
@@ -115,10 +127,10 @@ function JourneyMap({
           bounds={mapBounds}
           verticalFocusOffset={verticalFocusOffset}
         />
-        <TileLayer
-          attribution={mapTiles.attribution}
-          url={mapTiles.url}
-        />
+        {!vectorReady && <TileLayer attribution={mapTiles.attribution} url={mapTiles.url} />}
+        {mapTiles.vectorStyleUrl && !vectorFailed && (
+          <VectorBaseLayer onReady={onVectorReady} onFailure={onVectorFailure} />
+        )}
         {followLocationZoom != null && (
           <FollowPlanLocation position={location.position} zoom={followLocationZoom} />
         )}

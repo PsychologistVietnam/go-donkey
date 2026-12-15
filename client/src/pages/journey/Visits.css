@@ -76,10 +76,6 @@
   object-position: center 45%;
 }
 
-.visits-page .journey-page__schools-heading {
-  align-items: start;
-}
-
 .visits-page .visits-page__section-label {
   margin: 0 0 1.2rem;
   color: var(--journey-green);
@@ -87,30 +83,6 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.visits-page__schools-story p {
-  max-width: 62rem;
-  color: var(--journey-muted);
-  font-size: 1.7rem;
-  line-height: 1.65;
-}
-
-.visits-page__schools-story p + p {
-  margin-top: 1.5rem;
-}
-
-.visits-page__classroom-photo {
-  margin: clamp(3rem, 5vw, 5rem) 0 0;
-  overflow: hidden;
-}
-
-.visits-page__classroom-photo img {
-  display: block;
-  width: 100%;
-  height: clamp(30rem, 38vw, 46rem);
-  object-fit: cover;
-  object-position: center 47%;
 }
 
 .visits-page .visits-page__status-intro {
@@ -228,10 +200,7 @@
 }
 
 .visits-hub__introduction-inner {
-  display: grid;
-  grid-template-columns: var(--editorial-grid-columns);
   align-items: center;
-  gap: var(--editorial-grid-gap);
   padding-block: clamp(6rem, 7vw, 8rem);
 }
 
@@ -316,9 +285,6 @@
 }
 
 .visit-detail-page__information {
-  display: grid;
-  grid-template-columns: var(--editorial-grid-columns);
-  gap: var(--editorial-grid-gap);
   padding-block: clamp(6rem, 8vw, 10rem);
 }
 
@@ -395,14 +361,6 @@
   .visits-hub__grid { grid-template-columns: 1fr; }
   .visits-hub__card-image { height: 22rem; }
   .visits-hub__introduction-image img { aspect-ratio: 1; }
-
-  .visits-page__classroom-photo img {
-    height: 25rem;
-  }
-
-  .visits-page__schools-story p {
-    font-size: 1.6rem;
-  }
 
   .visits-page__page-links {
     flex-direction: column;

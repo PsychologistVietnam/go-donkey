@@ -43,7 +43,7 @@ function Contact() {
   return (
     <article className="contact-page" aria-labelledby="contact-title">
       <header className="contact-page__hero">
-        <div className="contact-page__wrap contact-page__hero-layout">
+        <div className="contact-page__wrap contact-page__hero-layout editorial-split">
           <div className="contact-page__hero-copy">
             <p className="contact-page__eyebrow">Get in touch</p>
             <h1 id="contact-title">Contact Us</h1>

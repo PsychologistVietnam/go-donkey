@@ -316,7 +316,7 @@ function Donkey() {
         <strong>Their well-being is more important than completing our journey.</strong>
       </div>
 
-      <section className="donkey-page__section donkey-page__wrap" aria-labelledby="donkey-welfare-title">
+      <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
           <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
           <p>Go, Jean Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.</p>
@@ -334,7 +334,7 @@ function Donkey() {
       </section>
 
       <section className="donkey-page__band" aria-labelledby="donkey-weight-title">
-        <div className="donkey-page__wrap donkey-page__band-inner">
+        <div className="donkey-page__wrap donkey-page__band-inner editorial-split">
           <div className="donkey-page__band-heading" data-scroll-reveal>
             <h2 id="donkey-weight-title">How Much Weight Will She Pull?</h2>
             <div className="donkey-page__weight-guide">
@@ -376,7 +376,7 @@ function Donkey() {
       </section>
 
       <section className="donkey-page__cart" aria-labelledby="donkey-cart-title">
-        <div className="donkey-page__wrap donkey-page__cart-layout">
+        <div className="donkey-page__wrap donkey-page__cart-layout editorial-split">
           <div data-scroll-reveal>
             <h2 id="donkey-cart-title">Our Custom-Built Cart</h2>
             <p>Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.</p>
@@ -417,7 +417,7 @@ function Donkey() {
       </div>
 
       <section className="donkey-page__stay" aria-labelledby="donkey-stay-title">
-        <div className="donkey-page__wrap donkey-page__stay-inner">
+        <div className="donkey-page__wrap donkey-page__stay-inner editorial-split">
           <div className="donkey-page__stay-copy" data-scroll-reveal>
             <h2 id="donkey-stay-title">Where Will Our Donkey Sleep?</h2>
             <p>Finding a safe overnight location for our donkey will always be our first consideration when looking for accommodation.</p>
@@ -434,7 +434,7 @@ function Donkey() {
 
       <section className="donkey-page__future donkey-page__wrap" aria-labelledby="donkey-future-title">
         <h2 id="donkey-future-title" data-scroll-reveal>What Happens After Our Journey?</h2>
-        <div className="donkey-page__future-layout">
+        <div className="donkey-page__future-layout editorial-split">
           <figure className="donkey-page__future-photo" data-scroll-reveal>
             <img src={grazingImage} alt="A donkey walking through a grassy field" loading="lazy" decoding="async" />
           </figure>
