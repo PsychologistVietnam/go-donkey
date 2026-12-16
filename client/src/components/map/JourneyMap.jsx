@@ -112,10 +112,10 @@ function JourneyMap({
   return (
     <div className={`journey-map ${className}`.trim()} style={{ height }}>
       <MapContainer
-        center={routePoints ? undefined : location.position}
-        zoom={routePoints ? undefined : followLocationZoom ?? 17}
-        bounds={mapBounds ?? routePoints ?? undefined}
-        boundsOptions={mapBounds || routePoints ? { padding: [10, 10] } : undefined}
+        center={routePoints && followLocationZoom == null ? undefined : location.position}
+        zoom={routePoints && followLocationZoom == null ? undefined : followLocationZoom ?? 17}
+        bounds={followLocationZoom == null ? mapBounds ?? routePoints ?? undefined : undefined}
+        boundsOptions={followLocationZoom == null && (mapBounds || routePoints) ? { padding: [10, 10] } : undefined}
         zoomSnap={mapBounds ? 0 : routePoints ? 0.5 : 1}
         maxZoom={20}
         scrollWheelZoom={scrollWheelZoom}

@@ -1,4 +1,9 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useParams } from "react-router-dom";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminAuthProvider from "./pages/admin/AdminAuthProvider";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminPosts from "./pages/admin/AdminPosts";
+import PostEditor from "./pages/admin/PostEditor";
 import MainLayout from "./layouts/MainLayout";
 import Blog from "./pages/blog/Blog";
 import BlogArchive from "./pages/blog/BlogArchive";
@@ -35,8 +40,20 @@ function LegacyDonkeyRedirect() {
 function App() {
   return (
     <BrowserRouter useTransitions={false}>
+      <AdminAuthProvider>
       <Routes>
+        <Route path="/admin" element={<Outlet />}>
+          <Route path="login" element={<AdminLogin />} />
+          <Route element={<AdminLayout />}>
+            <Route index element={<Navigate to="posts" replace />} />
+            <Route path="posts" element={<AdminPosts />} />
+            <Route path="posts/new" element={<PostEditor />} />
+            <Route path="posts/:id" element={<PostEditor />} />
+            <Route path="*" element={<Navigate to="/admin/posts" replace />} />
+          </Route>
+        </Route>
         <Route element={<MainLayout />}>
+
           <Route path=":locale?" element={<LocalizedRoutes />}>
             <Route index element={<Home />} />
             <Route path="journey" element={<Journey />} />
@@ -59,6 +76,7 @@ function App() {
           </Route>
         </Route>
       </Routes>
+      </AdminAuthProvider>
     </BrowserRouter>
   );
 }

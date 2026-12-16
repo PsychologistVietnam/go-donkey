@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
 import JourneyPlanner from "./JourneyPlanner";
 import useJourneyPlanner from "./useJourneyPlanner";
-import { fullPlannedRoute, plannedRouteBounds, planStart } from "../../pages/journey/plannedRoute";
+import { fullPlannedRoute, planStart } from "../../pages/journey/plannedRoute";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import "./HomeJourneyMap.css";
 
@@ -75,7 +75,7 @@ function HomeJourneyMap({ liveLocation = null }) {
               routeStart={planStart}
               routePath={planPath}
               fullRoutePath={fullPlannedRoute.path}
-              mapBounds={plannedRouteBounds}
+              followLocationZoom={8}
               height="100%"
               scrollWheelZoom={false}
               showLocationPopup={false}

@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { compileFunction } from "node:vm";
 import { createError } from "../server/utils/createError.js";
+import { isValidBlockFormatting } from "../shared/postFormatting.js";
 
 // Không import MySQL pool hoặc gọi Cloudinary thật. Mọi thao tác xóa dùng dữ liệu trong RAM.
 async function load(path, dependencies, names) {
+    dependencies = { isValidBlockFormatting, ...dependencies };
     const source = (await readFile(new URL(path, import.meta.url), "utf8"))
         .replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;[ \t]*\r?\n/gm, "")
         .replace(/^export /gm, "");
@@ -208,11 +210,11 @@ test("DELETE route requires authentication and Admin role, and does not parse fi
     let handlers;
     const dependencies = {
         Router: () => ({ get() {}, post() {}, patch() {}, delete(path, ...steps) { assert.equal(path, "/:id"); handlers = steps; } }),
-        listPosts() {}, getPost() {}, getAdminPost() {}, updatePost() {}, createPost() {}, deletePost() {},
+        listPosts() {}, listAdminPosts() {}, getPost() {}, getAdminPost() {}, updatePost() {}, createPost() {}, deletePost() {}, likePost() {}, identifyVisitor() {},
         rateLimit: () => () => {}, requireAuth() {}, requireAdmin() {}, uploadImages() {},
     };
     let source = await readFile(new URL("../server/routes/postRoutes.js", import.meta.url), "utf8");
-    source = source.replace(/^import .*;\r?\n/gm, "").replace(/export default router\s*;/, "");
+    source = source.replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;?[ \t]*\r?\n/gm, "").replace(/export default router\s*;/, "");
     compileFunction(source, Object.keys(dependencies))(...Object.values(dependencies));
     assert.deepEqual(handlers, [dependencies.requireAuth, dependencies.requireAdmin, dependencies.deletePost]);
 });

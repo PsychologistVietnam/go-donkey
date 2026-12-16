@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { compileFunction } from "node:vm";
 import { createError } from "../server/utils/createError.js";
+import { isValidBlockFormatting } from "../shared/postFormatting.js";
 import { createSlug } from "../server/utils/slug.js";
 import express from "express";
 import { once } from "node:events";
@@ -12,6 +13,7 @@ import { removeTemporaryImages } from "../server/services/mediaService.js";
 
 // Thay dependencies, không import connection pool và không kết nối database chính.
 async function load(path, dependencies, exports) {
+    dependencies = { isValidBlockFormatting, ...dependencies };
     const source = (await readFile(new URL(path, import.meta.url), "utf8"))
         .replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;[ \t]*\r?\n/gm, "")
         .replace(/^export /gm, "");
@@ -184,12 +186,12 @@ test("PATCH route checks authentication and Admin role before the Controller", a
     const handler = () => {};
     let handlers;
     let source = await readFile(new URL("../server/routes/postRoutes.js", import.meta.url), "utf8");
-    source = source.replace(/^import .*;\r?\n/gm, "").replace(/export default router\s*;/, "");
+    source = source.replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;?[ \t]*\r?\n/gm, "").replace(/export default router\s*;/, "");
     const limiter = () => {};
     const parser = () => {};
     const dependencies = {
         Router: () => ({ get() {}, post() {}, delete() {}, patch(path, ...steps) { assert.equal(path, "/:id"); handlers = steps; } }),
-        listPosts() {}, getPost() {}, createPost() {}, getAdminPost() {}, deletePost() {}, updatePost: handler,
+        listPosts() {}, listAdminPosts() {}, getPost() {}, createPost() {}, getAdminPost() {}, deletePost() {}, updatePost: handler, likePost() {}, identifyVisitor() {},
         rateLimit: () => limiter, requireAuth: auth, requireAdmin: admin,
         uploadImages: parser,
     };

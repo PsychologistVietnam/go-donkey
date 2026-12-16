@@ -1,6 +1,7 @@
 
 
 import {
+    listAdminPosts as listAdminPostsService,
     listPublishedPosts,
     getPublishedPost,
     createDraftPost,
@@ -11,6 +12,19 @@ import {
 } from "../services/postService.js";
 import { removeTemporaryImages } from "../services/mediaService.js";
 import { createError } from "../utils/createError.js";
+
+export async function listAdminPosts(req, res, next) {
+    res.set("Cache-Control", "no-store");
+    try {
+        const result = await listAdminPostsService(req.query.page, req.query.limit);
+        return res.json({ success: true, ...result });
+    } catch (error) {
+        if (error.code === "INVALID_PAGINATION") {
+            return res.status(400).json({ success: false, message: "Invalid pagination" });
+        }
+        return next(error);
+    }
+}
 
 /** Multipart gửi content dạng chuỗi JSON; JSON request thường giữ nguyên object. */
 function readPostInput(req) {

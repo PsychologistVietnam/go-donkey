@@ -11,9 +11,11 @@ import { uploadImages } from "../server/middleware/imgUploadMiddleware.js";
 import { removeTemporaryImages } from "../server/services/mediaService.js";
 import { createError } from "../server/utils/createError.js";
 import { createSlug } from "../server/utils/slug.js";
+import { isValidBlockFormatting } from "../shared/postFormatting.js";
 
 // Dependencies giả: không import MySQL pool, không gọi Cloudinary thật.
 async function load(path, dependencies, names) {
+    dependencies = { isValidBlockFormatting, ...dependencies };
     const source = (await readFile(new URL(path, import.meta.url), "utf8"))
         .replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;[ \t]*\r?\n/gm, "")
         .replace(/^export /gm, "");
@@ -300,13 +302,13 @@ test("Create route authenticates and authorizes before limiter, multipart parser
     const routes = [];
     const dependencies = {
         Router: () => ({ get() {}, patch() {}, delete() {}, post(path, ...steps) { routes.push({ path, steps }); } }),
-        listPosts() {}, getPost() {}, getAdminPost() {}, updatePost() {}, createPost() {}, deletePost() {},
+        listPosts() {}, listAdminPosts() {}, getPost() {}, getAdminPost() {}, updatePost() {}, createPost() {}, deletePost() {}, likePost() {}, identifyVisitor() {},
         rateLimit: () => "limiter", requireAuth() {}, requireAdmin() {}, uploadImages() {},
     };
     let source = await readFile(new URL("../server/routes/postRoutes.js", import.meta.url), "utf8");
-    source = source.replace(/^import .*;\r?\n/gm, "").replace(/export default router\s*;/, "");
+    source = source.replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;?[ \t]*\r?\n/gm, "").replace(/export default router\s*;/, "");
     compileFunction(source, Object.keys(dependencies))(...Object.values(dependencies));
-    assert.equal(routes.length, 1);
+    assert.equal(routes.length, 2); // Create và public Like là hai POST riêng.
     assert.equal(routes[0].path, "/");
     assert.deepEqual(routes[0].steps, [dependencies.requireAuth, dependencies.requireAdmin, "limiter", dependencies.uploadImages, dependencies.createPost]);
 });

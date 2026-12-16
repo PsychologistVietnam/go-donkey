@@ -1,4 +1,6 @@
 import {
+    findAdminPosts,
+    countAdminPosts,
     findPublishedPosts,
     countPublishedPosts,
     findPublishedPost,
@@ -18,6 +20,7 @@ import { uploadPostImages, removeCloudinaryImages } from "./mediaService.js";
 import { createSlug} from "../utils/slug.js" ;
 import { createError } from "../utils/createError.js";
 import { warn } from "../utils/logger.js";
+import { isValidBlockFormatting } from "../../shared/postFormatting.js";
 
 /**
  * Chuyển query string thành số nguyên dương để dùng cho phân trang.
@@ -68,6 +71,16 @@ export async function listPublishedPosts(pageValue, limitValue) {
     } ;
 }
 
+/** Chỉ route có requireAdmin được gọi service liệt kê này. */
+export async function listAdminPosts(pageValue, limitValue) {
+    const page = parsePositiveInt(pageValue, 1, 1000);
+    const limit = parsePositiveInt(limitValue, 12, 50);
+    const [posts, total] = await Promise.all([
+        findAdminPosts(limit, (page - 1) * limit), countAdminPosts(),
+    ]);
+    return { posts, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+}
+
 
 /**
  * Kiểm tra metadata của một ảnh: mediaId là chuỗi số nguyên dương,
@@ -92,7 +105,7 @@ function isValidImage(image) {
  * Trả false cho dữ liệu sai cấu trúc hoặc loại block chưa hỗ trợ.
  */
 function isValidBlock(block) {
-    if (block === null || typeof block !== "object" || Array.isArray(block)) {
+    if (block === null || typeof block !== "object" || Array.isArray(block) || !isValidBlockFormatting(block)) {
         return false;
     }
 

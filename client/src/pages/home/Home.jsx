@@ -36,8 +36,8 @@ function Home() {
     <>
       <div id="home">
         <Hero />
-        <HomeJourneyMap />
         <JourneyUpdates />
+        <HomeJourneyMap />
       </div>
       {error ? (
         <p style={{ color: "red" }}>{error}</p>

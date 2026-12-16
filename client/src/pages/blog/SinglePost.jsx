@@ -3,6 +3,8 @@ import { getLocalizedPath } from "../../routing/paths";
 import { usePost } from "./usePost";
 import { usePosts } from "./usePosts";
 import PostLikeButton from "./PostLikeButton";
+import PostText from "./PostText";
+import { POST_ALIGNMENTS } from "../../../../shared/postFormatting.js";
 
 function PostDate({ date, locale }) {
   const formatLocale = locale === "vi" ? "vi-VN" : locale === "nl" ? "nl-NL" : "en-GB";
@@ -20,10 +22,15 @@ function PostDate({ date, locale }) {
 }
 
 function ArticleBlock({ block, locale }) {
-  if (block.type === "paragraph") return <p>{block.text}</p>;
-  if (block.type === "heading") return <h2>{block.text}</h2>;
+  const style = POST_ALIGNMENTS.includes(block.align) ? { textAlign: block.align } : undefined;
+  if (block.type === "paragraph") return <p style={style}><PostText text={block.text} runs={block.runs} /></p>;
+  if (block.type === "heading") {
+    const Heading = block.level === 3 ? "h3" : block.level === 4 ? "h4" : "h2";
+    return <Heading style={style}><PostText text={block.text} runs={block.runs} /></Heading>;
+  }
   if (block.type === "list") {
-    return <ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+    const List = block.ordered ? "ol" : "ul";
+    return <List style={style}>{block.items.map((item, index) => <li key={index}><PostText text={item} runs={block.itemRuns?.[index]} /></li>)}</List>;
   }
   if (block.type === "link") {
     return <p><Link to={getLocalizedPath(block.page, locale)}>{block.label}</Link></p>;

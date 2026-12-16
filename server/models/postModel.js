@@ -2,6 +2,22 @@ import db from "../config.js" ;
 import { createError } from "../utils/createError.js";
 import { warn } from "../utils/logger.js";
 
+/** Danh sách Admin bao gồm cả draft và archived. */
+export async function findAdminPosts(limit, offset) {
+    const [rows] = await db.execute(`SELECT CAST(p.id AS CHAR) AS id,
+        p.title, p.slug, p.status, p.excerpt, p.updated_at AS updatedAt,
+        p.published_at AS publishedAt, m.secure_url AS image
+        FROM posts p LEFT JOIN media_assets m ON m.id = p.cover_media_id
+        AND m.resource_type = 'image'
+        ORDER BY p.updated_at DESC, p.id DESC LIMIT ? OFFSET ?`, [limit, offset]);
+    return rows;
+}
+
+export async function countAdminPosts() {
+    const [rows] = await db.execute("SELECT COUNT(*) AS total FROM posts");
+    return Number(rows[0].total);
+}
+
 /** Chỉ giữ connection trong lúc ghi MySQL, không giữ trong lúc upload Cloudinary. */
 export async function withPostTransaction(work) {
     const connection = await db.getConnection();

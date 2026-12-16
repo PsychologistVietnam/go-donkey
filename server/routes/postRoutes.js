@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {listPosts,getPost ,
+        listAdminPosts,
         createPost,getAdminPost,
         updatePost,
         deletePost,
@@ -36,6 +37,9 @@ const likeLimiter = rateLimit({
 })
 
 router.get("/", listPosts) ;
+
+// Trước /:slug để 'admin' không bị hiểu là slug public.
+router.get("/admin", requireAuth, requireAdmin, listAdminPosts);
 
 // Tạo/đọc cookie ngay khi xem bài để trình duyệt có định danh trước lúc bấm Like.
 router.get("/:slug", identifyVisitor,getPost) ;

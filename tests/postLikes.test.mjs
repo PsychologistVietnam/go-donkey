@@ -5,11 +5,13 @@ import { compileFunction } from "node:vm";
 import { once } from "node:events";
 import express from "express";
 import { createError } from "../server/utils/createError.js";
+import { isValidBlockFormatting } from "../shared/postFormatting.js";
 import { hashVisitorId } from "../server/utils/visitorIdentity.js";
 import { identifyVisitor } from "../server/middleware/visitorMiddleware.js";
 
 // Đọc source thật, thay dependencies để không import pool và không truy cập DB chính.
 async function load(path, dependencies, exports) {
+    dependencies = { isValidBlockFormatting, ...dependencies };
     const source = (await readFile(new URL(path, import.meta.url), "utf8"))
         .replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["']\s*;?[ \t]*\r?\n/gm, "")
         .replace(/^export /gm, "");
