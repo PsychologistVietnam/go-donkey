@@ -12,6 +12,7 @@ import VideoArchive from "./pages/blog/VideoArchive";
 import Contact from "./pages/contact/Contact";
 import Donate from "./pages/donate/Donate";
 import Donkey from "./pages/donkey/Donkey";
+import TeamMemberProfile from "./pages/donkey/TeamMemberProfile";
 import Hope from "./pages/hope/Hope";
 import Home from "./pages/home/Home";
 import Journey from "./pages/journey/Journey";
@@ -63,6 +64,7 @@ function App() {
             <Route path="visits/project" element={<VisitInvitation type="project" />} />
             <Route path="visits/others" element={<VisitInvitation type="others" />} />
             <Route path="who-are-we" element={<Donkey />} />
+            <Route path="who-are-we/:memberSlug" element={<TeamMemberProfile />} />
             <Route path="donkey" element={<LegacyDonkeyRedirect />} />
             <Route path="walk-with-us" element={<WalkWithUs />} />
             <Route path="blog" element={<Blog />} />

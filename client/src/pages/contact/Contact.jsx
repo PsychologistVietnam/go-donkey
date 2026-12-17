@@ -65,10 +65,10 @@ function Contact() {
                   </div>
                 </div>
               </div>
+              <a className="contact-page__explore" href="#contact-invitations" onClick={scrollToInvitations}>
+                Explore more ways to connect <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </a>
             </div>
-            <a className="contact-page__explore" href="#contact-invitations" onClick={scrollToInvitations}>
-              Explore more ways to connect <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-            </a>
           </div>
           <section className="contact-page__message" id="send-message" ref={formRef} aria-labelledby="contact-message-title">
             <div className="contact-page__message-heading">
@@ -95,21 +95,31 @@ function Contact() {
         </div>
       </header>
 
-      <div className="contact-page__wrap contact-page__invitations" id="contact-invitations" ref={invitationsRef}>
-        <section aria-labelledby="contact-media-title">
-          <h2 id="contact-media-title">Media and Press Enquiries</h2>
-          <p>We welcome local and international journalists, newspapers, television stations, radio stations, documentary makers and other media organisations interested in our expedition and its mission.</p>
-          <p>For interviews, press releases, photographs, video materials or additional information, please contact us by email.</p>
-          <p>We will do our best to respond as soon as possible. However, please understand that during our expedition, we may have limited internet access, particularly when travelling through remote areas of Vietnam.</p>
-          <button className="contact-page__button" type="button" onClick={() => openForm("Media and Press")}>Send a media enquiry</button>
-        </section>
-        <section aria-labelledby="contact-partners-title">
-          <h2 id="contact-partners-title">Partnerships and Sponsorships</h2>
-          <p>We believe that meaningful change happens when people and organisations work together.</p>
-          <p>If a company or organisation shares our passion for mental health awareness, suicide prevention, education, animal welfare or community development, we would be delighted to explore potential collaborations.</p>
-          <p>Together, we can create something that goes beyond the journey itself.</p>
-          <button className="contact-page__button" type="button" onClick={() => openForm("Corporate Sponsorship")}>Discuss a partnership</button>
-        </section>
+      <div className="contact-page__landscape-divider" aria-hidden="true" />
+
+      <div className="contact-page__invitations-area">
+        <div className="contact-page__wrap contact-page__invitations" id="contact-invitations" ref={invitationsRef}>
+          <section aria-labelledby="contact-media-title">
+            <div className="contact-page__invitation-heading">
+              <span className="contact-page__invitation-icon" aria-hidden="true"><i className="fa-solid fa-bullhorn" /></span>
+              <h2 id="contact-media-title">Media and Press Enquiries</h2>
+            </div>
+            <p>We welcome local and international journalists, newspapers, television stations, radio stations, documentary makers and other media organisations interested in our expedition and its mission.</p>
+            <p>For interviews, press releases, photographs, video materials or additional information, please contact us by email.</p>
+            <p>We will do our best to respond as soon as possible. However, please understand that during our expedition, we may have limited internet access, particularly when travelling through remote areas of Vietnam.</p>
+            <button className="contact-page__button" type="button" onClick={() => openForm("Media and Press")}>Send a media enquiry</button>
+          </section>
+          <section aria-labelledby="contact-partners-title">
+            <div className="contact-page__invitation-heading">
+              <span className="contact-page__invitation-icon" aria-hidden="true"><i className="fa-solid fa-handshake" /></span>
+              <h2 id="contact-partners-title">Partnerships and Sponsorships</h2>
+            </div>
+            <p>We believe that meaningful change happens when people and organisations work together.</p>
+            <p>If a company or organisation shares our passion for mental health awareness, suicide prevention, education, animal welfare or community development, we would be delighted to explore potential collaborations.</p>
+            <p>Together, we can create something that goes beyond the journey itself.</p>
+            <button className="contact-page__button" type="button" onClick={() => openForm("Corporate Sponsorship")}>Discuss a partnership</button>
+          </section>
+        </div>
       </div>
 
     </article>

@@ -406,7 +406,8 @@
 
 .hope-page__dream-vision strong {
   display: block;
-  margin-top: 0.8rem;
+  text-align: center;
+  margin-top: calc(0.8rem + 70px);
   color: #f1d87b;
   font-size: clamp(8rem, 10vw, 15rem);
   font-weight: 700;
@@ -416,6 +417,7 @@
 
 .hope-page .hope-page__dream-vision p {
   margin-top: 2rem;
+  text-align: center;
   color: #f1d87b;
   font-size: clamp(2rem, 2vw, 2.7rem);
   font-weight: 600;

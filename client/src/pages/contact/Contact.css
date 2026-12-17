@@ -49,8 +49,9 @@
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(rgba(158, 158, 158, 1), rgba(245, 245, 239, 0.1)),
-    url("https://images.pexels.com/photos/29900618/pexels-photo-29900618.jpeg?auto=compress&cs=tinysrgb&w=1800") center 100% / cover no-repeat;
+    radial-gradient(ellipse 70% 24% at 0 94%, rgba(218, 231, 206, 0.68) 0 68%, transparent 69%),
+    radial-gradient(ellipse 78% 30% at 100% 100%, rgba(224, 234, 211, 0.76) 0 68%, transparent 69%),
+    linear-gradient(180deg, #f8f9ef 0%, #f6f7eb 65%, #eef2e2 100%);
 }
 
 .contact-page__hero-layout {
@@ -126,14 +127,25 @@
 .contact-page__contact-links {
   display: flex;
   flex-direction: column;
-  gap: 2.8rem;
+  gap: 1.6rem;
+  max-width: 50rem;
   margin-top: 2rem;
+  padding: 1.8rem;
+  border: 1px solid rgba(203, 215, 200, 0.8);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 250, 0.88);
+  box-shadow: 0 1rem 2.8rem rgba(23, 59, 41, 0.08);
 }
 
 .contact-page__contact-item {
   display: flex;
   align-items: center;
   gap: 1.2rem;
+}
+
+.contact-page__contact-item + .contact-page__contact-item {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--contact-rule);
 }
 
 .contact-page__contact-item > div {
@@ -200,9 +212,9 @@
   position: relative;
   align-items: center;
   gap: 1.4rem;
-  width: min(100%, 36rem);
+  width: 100%;
   min-height: 4.8rem;
-  margin-top: 2.4rem;
+  margin-top: 0.4rem;
   padding: 1.1rem 4.8rem;
   justify-content: center;
   border: 1px solid var(--contact-highlight);
@@ -238,13 +250,31 @@
   transform: translateX(3px);
 }
 
+.contact-page__landscape-divider {
+  height: clamp(12rem, 17vw, 22rem);
+  background-color: #dce7cd;
+  background-image:
+    linear-gradient(180deg, rgba(248, 249, 239, 0.18), transparent 30%, transparent 70%, rgba(246, 248, 235, 0.16)),
+    url("https://images.pexels.com/photos/29900618/pexels-photo-29900618.jpeg?auto=compress&cs=tinysrgb&w=1800"),
+    url("../../assets/images/contact/vietnam-countryside-optimized.jpg");
+  background-position: center, center 72%, center 65%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.contact-page__invitations-area {
+  background:
+    radial-gradient(ellipse 75% 35% at 0 0, rgba(222, 232, 209, 0.65), transparent 75%),
+    radial-gradient(ellipse 85% 40% at 100% 100%, rgba(227, 235, 213, 0.72), transparent 75%),
+    #f7f8ed;
+}
+
 .contact-page__invitations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  padding-top: clamp(5rem, 7vw, 9rem);
-  padding-bottom: clamp(5rem, 7vw, 9rem);
-  border-top: 2px solid var(--contact-forest);
+  gap: clamp(2rem, 3vw, 3.2rem);
+  padding-top: clamp(3rem, 5vw, 6rem);
+  padding-bottom: clamp(4rem, 6vw, 7rem);
   scroll-margin-top: 8rem;
 }
 
@@ -253,27 +283,46 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 2.4rem;
+  padding: clamp(2.2rem, 3vw, 3.4rem);
+  border: 1px solid #e3e9d8;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 251, 0.94);
+  box-shadow: 0 1rem 2.8rem rgba(23, 59, 41, 0.07);
 }
 
-.contact-page__invitations section:first-child {
-  padding-right: clamp(2rem, 4vw, 5rem);
+.contact-page__invitation-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 1.8rem;
 }
 
-.contact-page__invitations section + section {
-  padding-left: clamp(2rem, 4vw, 5rem);
-  border-left: 1px solid var(--contact-rule);
+.contact-page__invitation-icon {
+  display: grid;
+  flex: 0 0 4.6rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: #e5efcf;
+  color: var(--contact-forest);
+  font-size: 2rem;
 }
 
 .contact-page__invitations h2 {
-  margin-bottom: 2rem;
+  margin: 0;
+  font-size: clamp(2.4rem, 2.4vw, 3.4rem);
 }
 
 .contact-page__invitations .contact-page__button {
-  margin-top: 2.5rem;
+  margin-top: auto;
   border: 1px solid var(--contact-forest);
   background: transparent;
   color: var(--contact-forest);
+}
+
+.contact-page__invitations p:last-of-type {
+  margin-bottom: 2.5rem;
 }
 
 .contact-page__invitations .contact-page__button:hover {
@@ -438,19 +487,23 @@
   }
 
   .contact-page__invitations {
-    gap: 0;
+    gap: 1.6rem;
   }
 
-  .contact-page__invitations section:first-child {
-    padding-right: 0;
+  .contact-page__landscape-divider {
+    height: 10rem;
   }
 
-  .contact-page__invitations section + section {
-    margin-top: 4rem;
-    padding-top: 3rem;
-    padding-left: 0;
-    border-top: 1px solid var(--contact-rule);
-    border-left: 0;
+  .contact-page__contact-links {
+    padding: 1.4rem;
+  }
+
+  .contact-page__invitations section {
+    padding: 2rem;
+  }
+
+  .contact-page__invitations h2 {
+    font-size: 2.5rem;
   }
 
   .contact-page__message {

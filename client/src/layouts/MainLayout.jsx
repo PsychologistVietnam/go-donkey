@@ -13,6 +13,7 @@ const pageTitles = {
     "visits/project": "Projects",
     "visits/others": "Other Invitations",
     "who-are-we": "Our Donkey",
+    "who-are-we/member": "Our Team",
     donkey: "Who are we",
     "walk-with-us": "Walk with us",
     blog: "Blog & Video",
@@ -32,6 +33,7 @@ const pageTitles = {
     "visits/project": "Dự án",
     "visits/others": "Lời mời khác",
     "who-are-we": "Chú lừa của chúng tôi",
+    "who-are-we/member": "Đội ngũ của chúng tôi",
     donkey: "Chúng tôi là ai",
     "walk-with-us": "Đi cùng chúng tôi",
     blog: "Blog & Video",
@@ -51,6 +53,7 @@ const pageTitles = {
     "visits/project": "Projecten",
     "visits/others": "Andere uitnodigingen",
     "who-are-we": "Onze ezel",
+    "who-are-we/member": "Ons team",
     donkey: "Wie zijn wij",
     "walk-with-us": "Loop met ons",
     blog: "Blog & Video",
@@ -79,7 +82,9 @@ function MainLayout() {
       : segments;
     const page = pageSegments.length === 3 && pageSegments[0] === "stories" && pageSegments[1] === "blog"
       ? "stories/blog/post"
-      : pageSegments.join("/");
+      : pageSegments.length === 2 && pageSegments[0] === "who-are-we"
+        ? "who-are-we/member"
+        : pageSegments.join("/");
     const title =
       pageSegments.length === 0
         ? "GoDonkey"

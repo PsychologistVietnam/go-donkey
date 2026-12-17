@@ -1,23 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
-import tramPortrait from "../../assets/images/team/tram.jpg";
-import merijnCardImage from "../../assets/images/team/merijn-card.webp";
 import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
-import catCardImage from "../../assets/images/team/em-oi-card.webp";
+import catCardImage from "../../assets/images/team/em-oi-main.png";
+import { getLocalizedPath } from "../../routing/paths";
+import { teamMembers } from "./teamMembers";
 import "./Donkey.css";
-
-const teamMembers = [
-  { name: "Jean Louis", age: "3 years", weight: "21 kg", origin: "Ho Chi Minh", image: dogCardImage, imageAlt: "Jean Louis standing on a leafy path", mobileOrder: 4 },
-  { name: "Trâm", age: "29", weight: "49 kg", origin: "Dalat", image: tramPortrait, imagePosition: "center bottom", zoomPortrait: true, mobileOrder: 2 },
-  { name: "Go", age: "2 years", weight: "120 kg", origin: "Dalat", image: donkeyImage, imageAlt: "Dark-coloured donkey in a mountain landscape", imagePosition: "15% center", mobileOrder: 1 },
-  { name: "Merijn", age: "41", weight: "100 kg", origin: "Eindhoven", image: merijnCardImage, imageAlt: "Merijn standing on a forest path", mobileOrder: 3 },
-  { name: "Em Oi", age: "2 years", weight: "4 kg", origin: "Danang", image: catCardImage, imageAlt: "Em Oi resting outdoors", mobileOrder: 5 },
-];
 
 const mobileTeamMembers = [...teamMembers].sort((first, second) => first.mobileOrder - second.mobileOrder);
 
@@ -48,12 +41,12 @@ const animalStories = [
   },
   {
     id: "story-jean-louis",
-    name: "Jean Louis",
+    name: "Jean-Louis",
     label: "The curious companion",
     image: dogCardImage,
-    imageAlt: "Jean Louis standing on a leafy path",
+    imageAlt: "Jean-Louis standing on a leafy path",
     paragraphs: [
-      "Jean Louis brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
+      "Jean-Louis brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
       "As the journey takes shape, he is part of the everyday moments that make it more than a route on a map: a pause in the shade, a new place to explore and another day spent together.",
     ],
   },
@@ -62,7 +55,7 @@ const animalStories = [
     name: "Em Oi",
     label: "A chance meeting in Đà Nẵng",
     image: catCardImage,
-    imageAlt: "Em Oi resting outdoors",
+    imageAlt: "Em Oi sitting by a window",
     paragraphs: [
       "Trâm and Merijn stopped at a roadside eatery in Đà Nẵng. There, an orange cat appeared and turned an ordinary meal into a meeting they would remember.",
       "That small encounter became part of the Go Donkey story. From that first hello to today, Em Oi brings warmth and a little playful curiosity to the family behind the journey.",
@@ -83,7 +76,7 @@ const welfareNeeds = [
   "Safe, comfortable places to rest and spend the night.",
   "Health checks and veterinary care whenever needed.",
   "Hoof and harness care for Go, with time to graze freely.",
-  "Paw checks and a comfortable walking pace for Jean Louis.",
+  "Paw checks and a comfortable walking pace for Jean-Louis.",
   "A quiet, secure space and familiar routine for Em Oi.",
   "Time for each animal to rest and behave naturally.",
 ];
@@ -209,6 +202,7 @@ function AnimalStories() {
 }
 
 function Donkey() {
+  const { locale } = useParams();
   const pageRef = useRef(null);
   const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 600px)").matches);
 
@@ -282,27 +276,29 @@ function Donkey() {
           <ul className="donkey-page__team-grid" id="team-members">
             {(isPhone ? mobileTeamMembers : teamMembers).map((member) => (
               <li className="donkey-page__team-card" key={member.name}>
-                <div className="donkey-page__team-photo-frame">
-                  <img
-                    className={`donkey-page__team-photo${member.zoomPortrait ? " donkey-page__team-photo--zoomed" : ""}`}
-                    src={member.image}
-                    alt={member.imageAlt ?? `Portrait of ${member.name}`}
-                    style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <dl className="donkey-page__team-facts">
-                  {teamFacts.map(({ key, label, icon }) => (
-                    <div className="donkey-page__team-fact" key={key}>
-                      <dt>
-                        <i className={`fa-solid ${icon}`} aria-hidden="true" />
-                        <span>{label}:</span>
-                      </dt>
-                      <dd>{member[key]}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <Link to={getLocalizedPath(`who-are-we/${member.slug}`, locale)} aria-label={`Read ${member.name}'s profile`}>
+                  <div className="donkey-page__team-photo-frame">
+                    <img
+                      className={`donkey-page__team-photo${member.zoomPortrait ? " donkey-page__team-photo--zoomed" : ""}`}
+                      src={member.image}
+                      alt={member.imageAlt ?? `Portrait of ${member.name}`}
+                      style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <dl className="donkey-page__team-facts">
+                    {teamFacts.map(({ key, label, icon }) => (
+                      <div className="donkey-page__team-fact" key={key}>
+                        <dt>
+                          <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                          <span>{label}:</span>
+                        </dt>
+                        <dd>{member[key]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Link>
               </li>
             ))}
           </ul>
@@ -319,7 +315,7 @@ function Donkey() {
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
           <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
-          <p>Go, Jean Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.</p>
+          <p>Go, Jean-Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.</p>
           <figure className="donkey-page__welfare-photo">
             <img src={restingImage} alt="A donkey resting in a safe enclosure" loading="lazy" decoding="async" />
           </figure>
@@ -327,8 +323,8 @@ function Donkey() {
         <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
           <p>We will adapt their daily care to what each animal needs:</p>
           <ul className="donkey-page__needs">{welfareNeeds.map((need) => <li key={need}>{need}</li>)}</ul>
-          <p>We will pay attention to Go's, Jean Louis's and Em Oi's behaviour, appetite, energy and physical condition. A donkey, a dog and a cat respond differently to travel, noise and unfamiliar places.</p>
-          <p>If Go or Jean Louis needs to stop, we will stop. Em Oi will have a secure place to rest and will never be expected to keep pace on foot. If any of them shows signs of discomfort, exhaustion or illness, we will adjust our plans and seek veterinary care when needed.</p>
+          <p>We will pay attention to Go's, Jean-Louis's and Em Oi's behaviour, appetite, energy and physical condition. A donkey, a dog and a cat respond differently to travel, noise and unfamiliar places.</p>
+          <p>If Go or Jean-Louis needs to stop, we will stop. Em Oi will have a secure place to rest and will never be expected to keep pace on foot. If any of them shows signs of discomfort, exhaustion or illness, we will adjust our plans and seek veterinary care when needed.</p>
           <p className="donkey-page__emphasis">No appointment, school visit, sponsorship agreement or daily distance target will ever take priority over the welfare of our animals.</p>
         </div>
       </section>
@@ -453,7 +449,7 @@ function Donkey() {
           <div className="donkey-page__promise-columns">
             <div data-scroll-reveal>
               <p>We have an ambitious goal of walking approximately 3,450 kilometres through Vietnam. However, completing that distance is not our ultimate measure of success.</p>
-              <p>A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that Go, Jean Louis and Em Oi remain healthy, comfortable and well cared for.</p>
+              <p>A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that Go, Jean-Louis and Em Oi remain healthy, comfortable and well cared for.</p>
             </div>
             <div className="donkey-page__promise-decisions" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
               <p>If our journey needs to change, we will change it.</p>

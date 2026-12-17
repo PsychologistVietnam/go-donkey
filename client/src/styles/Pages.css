@@ -3,6 +3,10 @@
   min-width: 0;
 }
 
+.main-layout__main > :not(#home) {
+  --editorial-content-width: 140rem;
+}
+
 .journey-page__hero,
 .walk-page__hero,
 .hope-page__hero {
@@ -26,7 +30,7 @@
 
 .page__container {
   width: 100%;
-  max-width: 120rem;
+  max-width: var(--editorial-content-width);
   margin: 0 auto;
   text-align: center;
 }

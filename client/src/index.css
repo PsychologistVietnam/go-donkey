@@ -1,5 +1,5 @@
 :root {
-  --page-gutter: 3rem;
+  --page-gutter: 1.2rem;
   --editorial-content-width: 120rem;
   --editorial-grid-columns: repeat(2, minmax(0, 1fr));
   --editorial-grid-gap: clamp(3rem, 5vw, 6rem);
@@ -35,19 +35,19 @@
 
 @media (max-width: 1200px) {
   :root {
-    --page-gutter: 2rem;
+    --page-gutter: 1.2rem;
   }
 }
 
 @media (max-width: 600px) {
   :root {
-    --page-gutter: 1.6rem;
+    --page-gutter: 1rem;
   }
 }
 
 @media (max-width: 360px) {
   :root {
-    --page-gutter: 1.2rem;
+    --page-gutter: 0.8rem;
   }
 }
 
