@@ -250,18 +250,6 @@
   transform: translateX(3px);
 }
 
-.contact-page__landscape-divider {
-  height: clamp(12rem, 17vw, 22rem);
-  background-color: #dce7cd;
-  background-image:
-    linear-gradient(180deg, rgba(248, 249, 239, 0.18), transparent 30%, transparent 70%, rgba(246, 248, 235, 0.16)),
-    url("https://images.pexels.com/photos/29900618/pexels-photo-29900618.jpeg?auto=compress&cs=tinysrgb&w=1800"),
-    url("../../assets/images/contact/vietnam-countryside-optimized.jpg");
-  background-position: center, center 72%, center 65%;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
 .contact-page__invitations-area {
   background:
     radial-gradient(ellipse 75% 35% at 0 0, rgba(222, 232, 209, 0.65), transparent 75%),
@@ -488,10 +476,6 @@
 
   .contact-page__invitations {
     gap: 1.6rem;
-  }
-
-  .contact-page__landscape-divider {
-    height: 10rem;
   }
 
   .contact-page__contact-links {

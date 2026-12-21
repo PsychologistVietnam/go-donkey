@@ -41,13 +41,164 @@
   line-height: 1.55;
 }
 
+.home-journey-map__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(28rem, 0.9fr);
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
 .home-journey-map__frame {
   position: relative;
-  height: clamp(38rem, 50vw, 55rem);
+  height: clamp(48rem, 60vw, 64rem);
   overflow: hidden;
   border: 1px solid #cbd9c8;
   border-radius: 1.2rem;
   background: #e4ede2;
+}
+
+.home-journey-map__overview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 2rem;
+  border: 1px solid #cbd9c8;
+  border-radius: 1.2rem;
+  background: #eef4e9;
+  color: #263d2c;
+}
+
+.home-journey-map__overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid #cad8c6;
+}
+
+.home-journey-map__overview-heading h3,
+.home-journey-map__along-way h4 {
+  margin: 0;
+  color: #204a31;
+}
+
+.home-journey-map__overview-heading h3 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.home-journey-map__progress-ring {
+  --home-journey-progress: 0%;
+  display: grid;
+  flex: 0 0 8.2rem;
+  place-content: center;
+  width: 8.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#346d43 var(--home-journey-progress), #d7e2d4 0);
+  text-align: center;
+  position: relative;
+}
+
+.home-journey-map__progress-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border-radius: 50%;
+  background: #eef4e9;
+}
+
+.home-journey-map__progress-ring strong,
+.home-journey-map__progress-ring span {
+  position: relative;
+  z-index: 1;
+}
+
+.home-journey-map__progress-ring strong {
+  color: #204a31;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.home-journey-map__progress-ring span {
+  margin-top: 0.2rem;
+  color: #526456;
+  font-size: 1.1rem;
+}
+
+.home-journey-map__details {
+  display: grid;
+  flex: 1;
+  align-content: stretch;
+  margin: 0;
+  padding: 0.6rem 0;
+}
+
+.home-journey-map__details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #dce5d8;
+}
+
+.home-journey-map__details dt,
+.home-journey-map__details dd {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.home-journey-map__details dt {
+  display: flex;
+  gap: 0.7rem;
+  color: #526456;
+}
+
+.home-journey-map__details dt i {
+  width: 1.5rem;
+  color: #346d43;
+  text-align: center;
+}
+
+.home-journey-map__details dd {
+  color: #204a31;
+  font-weight: 800;
+  text-align: right;
+}
+
+.home-journey-map__along-way {
+  padding-top: 1.4rem;
+}
+
+.home-journey-map__along-way h4 {
+  font-size: 1.6rem;
+}
+
+.home-journey-map__along-way ul {
+  margin: 0.8rem 0 1.2rem;
+  padding-left: 1.8rem;
+  color: #526456;
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.home-journey-map__along-way a {
+  color: #204a31;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-journey-map__along-way a:hover { text-decoration: underline; }
+.home-journey-map__along-way a:focus-visible { outline: 3px solid #d5a92c; outline-offset: 3px; }
+
+.home-journey-map .journey-planner {
+  grid-column: 1 / -1;
+  margin-top: 0;
 }
 
 .home-journey-map__preview-note {
@@ -65,8 +216,6 @@
   font-weight: 700;
   line-height: 1.4;
 }
-
-.home-journey-map .journey-planner { margin-top: 1rem; }
 
 .home-journey-map__actions,
 .home-journey-map__actions > div {
@@ -112,6 +261,15 @@
 .home-journey-map__actions a:hover { text-decoration: underline; }
 .home-journey-map__actions :is(button, a):focus-visible { outline: 3px solid #d5a92c; outline-offset: 3px; }
 
+@media (max-width: 900px) {
+  .home-journey-map__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-journey-map__frame { height: clamp(38rem, 70vw, 52rem); }
+  .home-journey-map .journey-planner { grid-column: 1; }
+}
+
 @media (max-width: 700px) {
   .home-journey-map__heading,
   .home-journey-map__actions,
@@ -121,5 +279,8 @@
   }
 
   .home-journey-map__frame { height: 38rem; }
+  .home-journey-map__overview { padding: 1.6rem; }
+  .home-journey-map__overview-heading { align-items: flex-start; }
+  .home-journey-map__details > div { grid-template-columns: 1fr auto; }
   .home-journey-map__actions > div { gap: 0.4rem; }
 }

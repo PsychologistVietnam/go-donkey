@@ -185,17 +185,19 @@ function WalkWithUs() {
         </ul>
       </section>
 
-      <section className="walk-page__section walk-page__wrap walk-page__field-notes editorial-split" aria-labelledby="walk-unexpected-title">
-        <figure className="walk-page__editorial-photo walk-page__editorial-photo--road journey-page__reveal">
-          <img
-            src={unexpectedImage}
-            alt="A walker and donkey follow a path through green rice fields beneath mountain hills in Vietnam"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <div className="walk-page__reading-column journey-page__reveal">
+      <section className="walk-page__section walk-page__wrap walk-page__field-notes" aria-labelledby="walk-unexpected-title">
+        <div className="walk-page__field-notes-scene">
           <h2 id="walk-unexpected-title">Expect the Unexpected</h2>
+          <figure className="walk-page__editorial-photo walk-page__editorial-photo--road">
+            <img
+              src={unexpectedImage}
+              alt="A walker and donkey follow a path through green rice fields beneath mountain hills in Vietnam"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+        <div className="walk-page__reading-column">
           <p>
             This is an expedition, not an organised holiday. Quite often, when
             we wake up in the morning, we have no idea where we will sleep that
@@ -208,13 +210,13 @@ function WalkWithUs() {
             landscapes, kind people, meaningful conversations and unforgettable
             memories.
           </p>
-          <ul className="walk-page__field-notes-highlights" aria-label="What to expect on the journey">
-            <li><i className="fa-solid fa-cloud-showers-heavy" aria-hidden="true" /><span>Real<br />challenges</span></li>
-            <li><i className="fa-solid fa-binoculars" aria-hidden="true" /><span>Amazing<br />landscapes</span></li>
-            <li><i className="fa-solid fa-people-group" aria-hidden="true" /><span>Meaningful<br />encounters</span></li>
-            <li><i className="fa-regular fa-heart" aria-hidden="true" /><span>Unforgettable<br />memories</span></li>
-          </ul>
         </div>
+        <ul className="walk-page__field-notes-highlights" aria-label="What to expect on the journey">
+          <li><i className="fa-solid fa-cloud-showers-heavy" aria-hidden="true" /><span>Real<br />challenges</span></li>
+          <li><i className="fa-solid fa-binoculars" aria-hidden="true" /><span>Amazing<br />landscapes</span></li>
+          <li><i className="fa-solid fa-people-group" aria-hidden="true" /><span>Meaningful<br />encounters</span></li>
+          <li><i className="fa-regular fa-heart" aria-hidden="true" /><span>Unforgettable<br />memories</span></li>
+        </ul>
       </section>
 
       <section className="walk-page__section walk-page__section--single walk-page__wrap editorial-split" aria-labelledby="walk-companion-title">
@@ -241,37 +243,35 @@ function WalkWithUs() {
       </section>
 
       <section className="walk-page__section walk-page__section--soft" aria-labelledby="walk-values-title">
-        <div className="walk-page__wrap walk-page__values-layout editorial-split">
-          <div className="walk-page__section-heading journey-page__reveal">
+        <div className="walk-page__wrap walk-page__values-layout">
+          <div className="walk-page__values-heading">
             <h2 id="walk-values-title">Our Values</h2>
             <p>
               We are friendly, enthusiastic, approachable and open-minded. We
               welcome people from different backgrounds, cultures and walks of
               life.
             </p>
-            <figure className="walk-page__section-photo walk-page__section-photo--values">
-              <img
-                src={valuesImage}
-                alt="Three companions resting with a donkey above a sea of clouds"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
           </div>
-          <div className="walk-page__values-content journey-page__reveal">
-            <ul className="walk-page__values-list">
-              {values.map(({ title, description }) => (
-                <li key={title}>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="walk-page__values-close">
-              You do not have to agree with us on everything. Mutual respect is
-              what matters.
-            </p>
-          </div>
+          <ul className="walk-page__values-list">
+            {values.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title.replace(/:$/, "")}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+          <figure className="walk-page__values-outlook">
+            <img
+              src={valuesImage}
+              alt="Companions and animals resting above a sea of clouds"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="walk-page__values-close">
+              <span>You do not have to agree with us on everything.</span>
+              <strong>Mutual respect is what matters.</strong>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -360,9 +360,9 @@ function WalkWithUs() {
       </div>
 
       <section className="walk-page__limits-band" aria-labelledby="walk-not-title">
-        <div className="walk-page__wrap walk-page__limits-layout editorial-split">
+        <div className="walk-page__wrap walk-page__limits-layout editorial-split walk-page__limits-layout--open">
           <div className="walk-page__limits-heading journey-page__reveal">
-            <h2 id="walk-not-title">What This<br />Journey Is Not</h2>
+            <h2 id="walk-not-title">What This Journey Is Not</h2>
             <p className="walk-page__limits-intro">
               Although mental health awareness and suicide prevention are at
               the heart of our mission, joining our walk is not a form of:

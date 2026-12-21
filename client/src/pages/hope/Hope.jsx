@@ -177,19 +177,19 @@ function Hope() {
         </div>
       </section>
 
-      <section className="hope-page__walking hope-page__wrap editorial-split" aria-labelledby="hope-walking-title">
+      <section className="hope-page__walking hope-page__wrap" aria-labelledby="hope-walking-title">
         <div className="hope-page__walking-intro">
           <h2 id="hope-walking-title">Why Are We Walking?</h2>
+          <p className="hope-page__walking-lead">We could raise awareness through social media, organise events or run traditional fundraising campaigns. Instead, we have chosen to walk approximately 3,450 kilometres through Vietnam with our donkey.</p>
           <figure className="hope-page__walking-photo">
             <img src={villageDonkeyPhoto} alt="People walking with a donkey along a road in a rural village" loading="lazy" decoding="async" />
           </figure>
         </div>
-        <div>
-          <p>We could raise awareness through social media, organise events or run traditional fundraising campaigns. Instead, we have chosen to walk approximately 3,450 kilometres through Vietnam with our donkey.</p>
+        <div className="hope-page__walking-copy">
           <p>We want to meet people face to face. We want to listen to their stories, visit their communities and create meaningful connections beyond the digital world.</p>
           <p>Our journey provides an opportunity to bring mental health into everyday conversations and draw attention to a subject that is still too often surrounded by silence. Every village we visit, every school presentation we deliver and every conversation we have contributes to our mission.</p>
-          <p className="hope-page__emphasis">Our donkey may attract attention, but our message is what we hope people will remember.</p>
         </div>
+        <p className="hope-page__walking-message">Our donkey may attract attention, but our message is what we hope people will remember.</p>
       </section>
 
       <section className="hope-page__impact" aria-labelledby="hope-impact-title">

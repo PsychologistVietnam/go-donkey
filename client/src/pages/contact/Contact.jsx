@@ -95,8 +95,6 @@ function Contact() {
         </div>
       </header>
 
-      <div className="contact-page__landscape-divider" aria-hidden="true" />
-
       <div className="contact-page__invitations-area">
         <div className="contact-page__wrap contact-page__invitations" id="contact-invitations" ref={invitationsRef}>
           <section aria-labelledby="contact-media-title">
