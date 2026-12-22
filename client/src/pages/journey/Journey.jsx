@@ -7,6 +7,8 @@ import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import { fullPlannedRoute, plannedRouteBounds, planStart, totalPlannedRouteKm } from "./plannedRoute";
 import "./Journey.css";
+import schoolImage from "../../assets/images/visits/classroom-interaction.jpg";
+import footstepsImage from "../../assets/images/walk/unexpected-journey.jpg";
 
 const roadImage =
   "https://images.unsplash.com/photo-1745676540962-ed5b0f2514c2?auto=format&fit=crop&w=1600&q=80";
@@ -131,7 +133,7 @@ function Journey() {
 
       <section className="journey-page__road-life" aria-labelledby="journey-road-life-title">
         <div className="journey-page__wrap">
-          <div className="journey-page__community-intro journey-page__reveal editorial-split">
+          <div className="journey-page__community-intro journey-page__reveal">
             <div>
               <h2 id="journey-road-life-title">Connecting With Vietnam&apos;s Communities</h2>
             </div>
@@ -177,12 +179,9 @@ function Journey() {
       </section>
 
       <section className="journey-page__visit-teaser" aria-labelledby="journey-visit-teaser-title">
-        <div className="journey-page__wrap journey-page__visit-teaser-inner journey-page__reveal editorial-split">
+        <div className="journey-page__wrap journey-page__visit-teaser-inner journey-page__reveal">
           <div>
-            <p className="journey-page__visit-teaser-label">School visits</p>
             <h2 id="journey-visit-teaser-title">Making space for mental health conversations at school.</h2>
-          </div>
-          <div>
             <p>
               We hope to visit schools along our route, especially in rural and
               underserved communities. Explore the presentation, planned visits
@@ -192,11 +191,12 @@ function Journey() {
               Explore school visits <span aria-hidden="true">→</span>
             </Link>
           </div>
+          <img className="journey-page__visit-image" src={schoolImage} alt="A teacher speaking with students in a Vietnamese classroom" loading="lazy" decoding="async" />
         </div>
       </section>
 
       <section className="journey-page__follow" aria-labelledby="journey-follow-title">
-        <div className="journey-page__wrap journey-page__follow-inner editorial-split">
+        <div className="journey-page__wrap journey-page__follow-inner">
           <div className="journey-page__reveal">
             <h2 id="journey-follow-title">Follow Our Footsteps</h2>
             <p>
@@ -221,6 +221,7 @@ function Journey() {
           <div className="journey-page__follow-links journey-page__reveal">
             <Link to={getLocalizedPath("blog", language)}>Explore stories <span aria-hidden="true">↗</span></Link>
             <Link to={getLocalizedPath("walk-with-us", language)}>Walk with us <span aria-hidden="true">↗</span></Link>
+            <img src={footstepsImage} alt="A walker and donkey following a path through rice fields" loading="lazy" decoding="async" />
           </div>
         </div>
         <div className="journey-page__wrap">

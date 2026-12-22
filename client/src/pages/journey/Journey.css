@@ -459,12 +459,15 @@
 }
 
 .journey-page__road-life {
-  padding-block: clamp(6rem, 8vw, 9rem);
+  padding-block: clamp(3rem, 4vw, 5rem);
   background: var(--journey-paper);
 }
 
 .journey-page__community-intro {
-  align-items: end;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(25rem, 0.85fr);
+  gap: clamp(2rem, 5vw, 7rem);
 }
 
 .journey-page__community-intro > p {
@@ -475,11 +478,14 @@
   line-height: 1.65;
 }
 
-.journey-page__road-life-image { min-width: 0; margin: 3.5rem 0 0; }
+.journey-page__road-life-image { min-width: 0; margin: 2rem 0 0; }
 
 .journey-page__road-life-image img {
+  display: block;
   width: 100%;
-  height: clamp(34rem, 42vw, 54rem);
+  height: auto;
+  aspect-ratio: 3.25 / 1;
+  border-radius: 0.8rem;
   object-fit: cover;
   object-position: center 43%;
 }
@@ -487,8 +493,8 @@
 .journey-page__community-bottom {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(3rem, 8vw, 10rem);
-  margin-top: 3.5rem;
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-top: 2rem;
 }
 
 .journey-page__road-life h2,
@@ -792,29 +798,35 @@
 .journey-page__school-invite .journey-page__button { align-self: center; width: fit-content; margin-top: 3rem; }
 
 .journey-page__visit-teaser {
-  padding-block: clamp(5rem, 7vw, 8rem);
+  padding-block: clamp(2.4rem, 3vw, 4rem);
   background: #eaf0e6;
 }
 
 .journey-page__visit-teaser-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: clamp(2rem, 4vw, 5rem);
   align-items: center;
 }
 
-.journey-page .journey-page__visit-teaser-label {
-  margin-bottom: 1.2rem;
-  color: var(--journey-green);
-  font-size: 1.5rem;
-  font-weight: 700;
+.journey-page__visit-image,
+.journey-page__follow-links img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  border-radius: 0.8rem;
 }
 
 .journey-page__visit-teaser h2 {
   color: var(--journey-green);
-  font-size: clamp(3rem, 3.8vw, 5rem);
+  font-size: clamp(2.8rem, 3vw, 4.2rem);
   line-height: 1.15;
   text-wrap: balance;
 }
 
-.journey-page__visit-teaser-inner > div:last-child > p {
+.journey-page__visit-teaser-inner > div > p {
+  margin-top: 1.2rem;
   color: var(--journey-muted);
   font-size: 1.7rem;
   line-height: 1.65;
@@ -826,14 +838,25 @@
 }
 
 .journey-page__follow {
-  padding-block: clamp(5rem, 7vw, 8rem);
+  padding-block: clamp(3rem, 4vw, 5rem);
   border-top: 1px solid var(--journey-rule);
   background: var(--journey-paper);
   color: var(--journey-ink);
 }
 
 .journey-page__follow-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  gap: clamp(2rem, 4vw, 5rem);
   align-items: start;
+}
+
+@media (min-width: 901px) {
+  .journey-page__community-intro > p,
+  .journey-page__follow-links {
+    border-left: 1px solid var(--journey-rule);
+    padding-left: clamp(2rem, 3vw, 4rem);
+  }
 }
 
 .journey-page__follow h2 { color: var(--journey-green); }
@@ -846,16 +869,16 @@
   line-height: 1.65;
 }
 
-.journey-page__follow-topics { margin-top: 2.6rem; }
+.journey-page__follow-topics { margin-top: 1.6rem; }
 .journey-page__follow-topics h3 { color: var(--journey-green); font-size: 1.8rem; font-weight: 700; }
 
 .journey-page__follow-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 3rem;
-  row-gap: 1.2rem;
+  row-gap: 0.7rem;
   max-width: 78rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding-left: 2rem;
   font-size: 1.6rem;
   line-height: 1.55;
@@ -865,11 +888,13 @@
 
 .journey-page__follow-links {
   display: grid;
-  flex: 0 0 23rem;
+  min-width: 0;
   gap: 1.2rem;
 }
 
 .journey-page__follow-links a {
+  width: min(100%, 26rem);
+  font-size: 1.9rem;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -881,9 +906,8 @@
 }
 
 .journey-page .journey-page__closing-quote {
-  margin: clamp(3rem, 4vw, 4.5rem) auto 0;
-  padding-top: clamp(2.4rem, 3vw, 3.2rem);
-  border-top: 1px solid var(--journey-rule);
+  margin: 2.4rem auto 0;
+  font-style: italic;
   color: var(--journey-green);
   font-size: clamp(1.8rem, 2vw, 2.2rem);
   font-weight: 700;
@@ -1036,11 +1060,11 @@
 
   .journey-page__hero-image img { height: 42rem; min-height: 0; }
   .journey-page__map-frame { height: 52rem; }
-  .journey-page__road-life-image img { height: 40rem; }
+  .journey-page__road-life-image img { aspect-ratio: 2; }
   .journey-page__community-intro > p { max-width: 65rem; }
   .journey-page__road-life-note { padding-left: 0; padding-top: 2.5rem; border-left: 0; border-top: 2px solid var(--journey-green); }
-  .journey-page__follow-inner { align-items: start; }
-  .journey-page__follow-links { flex: none; width: min(100%, 34rem); }
+  .journey-page__follow-inner { grid-template-columns: 1fr; }
+  .journey-page__follow-links a { width: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -1055,7 +1079,9 @@
   .journey-page__hero { padding-block: 4rem; }
   .journey-page__hero-links a { flex: 1 1 13rem; }
   .journey-page__hero-image img { height: 30rem; }
-  .journey-page__road-life-image img { height: 29rem; }
+  .journey-page__road-life-image img,
+  .journey-page__visit-image,
+  .journey-page__follow-links img { aspect-ratio: 1.5; }
   .journey-page__map-frame { height: 46rem; }
   .journey-page__community-intro > p { font-size: 1.6rem; }
   .journey-page__school-invite-photo { min-height: 28rem; }

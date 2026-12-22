@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
 import JourneyPlanner from "./JourneyPlanner";
@@ -15,32 +14,11 @@ const routeActivity = {
   description: "Illustrative route preview",
 };
 
-const liveActivity = {
-  label: "Latest public update",
-  icon: "fa-location-dot",
-  description: "Public journey location",
-};
-
-const startingPointActivity = {
-  label: "Planned starting point",
-  icon: "fa-location-dot",
-  description: "Đất Mũi, Cà Mau",
-};
-
-const startingPointLocation = {
-  ...planStart,
-  country: "Vietnam",
-  status: "planned",
-  updatedAt: null,
-};
-
-function HomeJourneyMap({ liveLocation = null }) {
+function HomeJourneyMap() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
-  const [mode, setMode] = useState("route");
   const planner = useJourneyPlanner();
   const { selectedDistanceKm, planDay, planLocation, planPath, planProgress, planDate } = planner;
-  const showingLive = mode === "live";
   const plannedDistanceKm = Math.round(Math.min(selectedDistanceKm, totalPlannedRouteKm));
   const plannedSteps = planDay * plannedStepsPerDay;
 
@@ -57,35 +35,17 @@ function HomeJourneyMap({ liveLocation = null }) {
 
         <div className="home-journey-map__layout">
           <div className="home-journey-map__frame">
-            {showingLive ? (
-              <>
-                <JourneyMap
-                  location={liveLocation ?? startingPointLocation}
-                  activity={liveLocation ? liveActivity : startingPointActivity}
-                  height="100%"
-                  followLocationZoom={8}
-                  scrollWheelZoom={false}
-                  showLocationPopup={false}
-                />
-                {!liveLocation && (
-                  <p className="home-journey-map__preview-note" role="status">
-                    Đất Mũi · Starting point preview. Live tracking has not started yet.
-                  </p>
-                )}
-              </>
-            ) : (
-              <JourneyMap
-                location={{ ...planLocation, country: "Vietnam", status: "planned", updatedAt: null }}
-                activity={routeActivity}
-                routeStart={planStart}
-                routePath={planPath}
-                fullRoutePath={fullPlannedRoute.path}
-                followLocationZoom={8}
-                height="100%"
-                scrollWheelZoom={false}
-                showLocationPopup={false}
-              />
-            )}
+            <JourneyMap
+              location={{ ...planLocation, country: "Vietnam", status: "planned", updatedAt: null }}
+              activity={routeActivity}
+              routeStart={planStart}
+              routePath={planPath}
+              fullRoutePath={fullPlannedRoute.path}
+              followLocationZoom={8}
+              height="100%"
+              scrollWheelZoom={false}
+              showLocationPopup={false}
+            />
           </div>
 
           <aside className="home-journey-map__overview" aria-labelledby="home-journey-overview-title">
@@ -93,10 +53,10 @@ function HomeJourneyMap({ liveLocation = null }) {
               <h3 id="home-journey-overview-title">Journey Overview</h3>
               <div
                 className="home-journey-map__progress-ring"
-                style={{ "--home-journey-progress": `${showingLive ? 0 : planProgress}%` }}
-                aria-label={`${showingLive ? 0 : planProgress}% of illustrated route`}
+                style={{ "--home-journey-progress": `${planProgress}%` }}
+                aria-label={`${planProgress}% of illustrated route`}
               >
-                <strong>{showingLive ? 0 : planProgress}%</strong>
+                <strong>{planProgress}%</strong>
                 <span>of route</span>
               </div>
             </div>
@@ -104,11 +64,11 @@ function HomeJourneyMap({ liveLocation = null }) {
             <dl className="home-journey-map__details">
               <div>
                 <dt><i className="fa-solid fa-location-dot" aria-hidden="true" />Location</dt>
-                <dd>{showingLive ? (liveLocation?.city ?? "Đất Mũi") : planLocation.city}</dd>
+                <dd>{planLocation.city}</dd>
               </div>
               <div>
                 <dt><i className="fa-regular fa-calendar" aria-hidden="true" />Planned date</dt>
-                <dd>{showingLive ? "Starting 04/09/2027" : planDate}</dd>
+                <dd>{planDate}</dd>
               </div>
               <div>
                 <dt><i className="fa-regular fa-calendar-days" aria-hidden="true" />Duration</dt>
@@ -120,11 +80,11 @@ function HomeJourneyMap({ liveLocation = null }) {
               </div>
               <div>
                 <dt><i className="fa-solid fa-person-walking" aria-hidden="true" />Distance previewed</dt>
-                <dd>{showingLive ? "0" : plannedDistanceKm.toLocaleString("en-GB")} km</dd>
+                <dd>{plannedDistanceKm.toLocaleString("en-GB")} km</dd>
               </div>
               <div>
                 <dt><i className="fa-solid fa-shoe-prints" aria-hidden="true" />Steps previewed</dt>
-                <dd>{showingLive ? "0" : plannedSteps.toLocaleString("en-GB")}</dd>
+                <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
               </div>
             </dl>
 
@@ -139,19 +99,9 @@ function HomeJourneyMap({ liveLocation = null }) {
             </div>
           </aside>
 
-          {!showingLive && <JourneyPlanner id="home-journey-plan-day" planner={planner} />}
+          <JourneyPlanner id="home-journey-plan-day" planner={planner} />
         </div>
 
-        <div className="home-journey-map__actions">
-          <p>{showingLive ? liveLocation ? "Latest public journey location" : "Starting point preview · Đất Mũi" : "Illustrative route · Đất Mũi to Lũng Cú"}</p>
-          <div>
-            <button type="button" onClick={() => setMode(showingLive ? "route" : "live") }>
-              {showingLive ? "Back to route preview" : "View live map"}
-              <i className={`fa-solid ${showingLive ? "fa-arrow-left" : "fa-arrow-right"}`} aria-hidden="true" />
-            </button>
-            <Link to={getLocalizedPath("journey", language)}>Explore the full journey</Link>
-          </div>
-        </div>
       </div>
     </section>
   );

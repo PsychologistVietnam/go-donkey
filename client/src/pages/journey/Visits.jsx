@@ -51,6 +51,12 @@ function Visits() {
         <div className="visits-hub__header-inner journey-page__wrap">
           <div className="visits-hub__header-heading">
             <h1 id="visits-title">Visits</h1>
+            <svg className="visits-hub__trail" viewBox="0 0 560 78" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round">
+              <path d="M2 63C96 88 139 18 232 47S362 23 424 33S506 57 558 32" strokeDasharray="5 5" />
+              <path d="m355 25 36-14 12 4 19-12 33 17 14-6 41 13m-113-7 25-17-7 12 9-4 8 7M152 43l-6-9m6 9 1-13m0 13 6-8M305 52l-6-9m6 9 1-12m1 12 6-8" />
+              <circle cx="351" cy="15" r="3" fill="currentColor" />
+              <path strokeWidth="2.5" d="m349 21-4 11-8 10m8-10 7 4 1 6m-4-21 5 7 6-1m0-4 2 17m-18-20-3 8" />
+            </svg>
             <p>Choose how we can meet along the journey.</p>
           </div>
           <nav className="visits-hub__grid" aria-label="Choose an invitation">
@@ -77,7 +83,7 @@ function Visits() {
       </header>
 
       <section className="visits-hub__introduction" aria-labelledby="visits-introduction-title">
-        <div className="visits-hub__introduction-inner journey-page__wrap editorial-split">
+        <div className="visits-hub__introduction-inner journey-page__wrap">
           <div className="visits-hub__introduction-copy journey-page__reveal">
             <h2 id="visits-introduction-title">Would you like to invite us?</h2>
             <p className="visits-hub__lead">We are always happy to meet new people.</p>

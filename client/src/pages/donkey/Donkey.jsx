@@ -4,8 +4,11 @@ import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
+import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
+import countrysideImage from "../../assets/images/contact/vietnam-countryside-optimized.jpg";
+import communityImage from "../../assets/images/visits/community-gathering.webp";
 import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
 import catCardImage from "../../assets/images/team/em-oi-main.png";
 import { getLocalizedPath } from "../../routing/paths";
@@ -82,15 +85,15 @@ const welfareNeeds = [
 ];
 
 const cartFeatures = [
-  ["Lightweight construction", "To minimise the physical effort required from our donkey."],
-  ["Suspension system", "To absorb shocks and reduce the impact of uneven roads."],
-  ["Braking system", "To improve control and safety, particularly when travelling downhill."],
-  ["Electrical lighting", "To improve visibility and safety on the road."],
-  ["Specially fitted harness", "Designed to distribute pulling forces appropriately and minimise pressure and friction."],
-  ["Balanced weight distribution", "To reduce unnecessary strain on our donkey."],
-  ["Supporting legs", "Allowing the cart to stand independently when disconnected from our donkey."],
-  ["Protective wheel structure", "To improve safety around the moving wheels."],
-  ["Weather-resistant storage", "To protect our equipment, supplies and personal belongings."],
+  ["Lightweight construction", "To minimise the physical effort required from our donkey.", "fa-feather"],
+  ["Suspension system", "To absorb shocks and reduce the impact of uneven roads.", "fa-sliders"],
+  ["Braking system", "To improve control and safety, particularly when travelling downhill.", "fa-circle-stop"],
+  ["Electrical lighting", "To improve visibility and safety on the road.", "fa-lightbulb"],
+  ["Specially fitted harness", "Designed to distribute pulling forces appropriately and minimise pressure and friction.", "fa-horse-head"],
+  ["Balanced weight distribution", "To reduce unnecessary strain on our donkey.", "fa-scale-balanced"],
+  ["Supporting legs", "Allowing the cart to stand independently when disconnected from our donkey.", "fa-arrows-to-circle"],
+  ["Protective wheel structure", "To improve safety around the moving wheels.", "fa-gear"],
+  ["Weather-resistant storage", "To protect our equipment, supplies and personal belongings.", "fa-box-archive"],
 ];
 
 function AnimalStories() {
@@ -312,6 +315,10 @@ function Donkey() {
         <strong>Their well-being is more important than completing our journey.</strong>
       </div>
 
+      <figure className="donkey-page__landscape-divider" data-scroll-reveal>
+        <img src={countrysideImage} alt="The Vietnamese countryside along the journey" loading="lazy" decoding="async" />
+      </figure>
+
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
           <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
@@ -348,43 +355,40 @@ function Donkey() {
                     <tr>
                       <th scope="row">Carrying on her back</th>
                       <td>25 kg</td>
-                      <td>0 kg<sup>*</sup></td>
+                      <td>0 kg</td>
                     </tr>
                     <tr>
                       <th scope="row">Pulling a wheeled cart</th>
-                      <td>200 kg<sup>**</sup></td>
+                      <td>200 kg</td>
                       <td className="donkey-page__weight-guide-plan">70 kg</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p><sup>*</sup>No luggage planned on her back.</p>
-              <p><sup>**</sup>Flat, level ground; not a guaranteed safe load.</p>
             </div>
           </div>
           <div data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
             <p>Our donkey weighs more than 100 kilograms, while our specially designed cart has a target total weight of approximately 70 kilograms, including our luggage and equipment.</p>
             <p>Pulling a well-balanced wheeled cart is different from carrying weight directly on the back. The effort required depends on several factors, including the terrain, road surface, gradient, wheel resistance, weather conditions and the donkey's physical condition.</p>
             <p>For this reason, we will not rely solely on weight calculations. We will continually evaluate whether the workload is appropriate and comfortable for her.</p>
-            <p className="donkey-page__emphasis">We will reduce the load, adjust our route or stop walking whenever necessary.</p>
           </div>
         </div>
       </section>
 
       <section className="donkey-page__cart" aria-labelledby="donkey-cart-title">
-        <div className="donkey-page__wrap donkey-page__cart-layout editorial-split">
-          <div data-scroll-reveal>
+        <div className="donkey-page__wrap donkey-page__cart-layout">
+          <div>
             <h2 id="donkey-cart-title">Our Custom-Built Cart</h2>
             <p>Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.</p>
             <p>During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.</p>
           </div>
-          <figure className="donkey-page__cart-photo" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
+          <figure className="donkey-page__cart-photo">
             <img src={cartImage} alt="The custom-built expedition cart with storage, suspension and supporting legs" loading="lazy" decoding="async" />
           </figure>
         </div>
         <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
           <h3>The cart includes several important features:</h3>
-          <ul>{cartFeatures.map(([name, description]) => <li key={name}><strong>{name}</strong><span>{description}</span></li>)}</ul>
+          <ul>{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{name}</strong><span>{description}</span></div></li>)}</ul>
           <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
         </div>
       </section>
@@ -412,7 +416,15 @@ function Donkey() {
         </section>
       </div>
 
+      <figure className="donkey-page__visit-divider" data-scroll-reveal>
+        <img src={communityImage} alt="People gathering together in a rural Vietnamese community" loading="lazy" decoding="async" />
+        <figcaption>Time on the road is also time spent with communities.</figcaption>
+      </figure>
+
       <section className="donkey-page__stay" aria-labelledby="donkey-stay-title">
+        <figure className="donkey-page__stay-divider" data-scroll-reveal>
+          <img src={dalatLandscapeImage} alt="Highland landscape near Đà Lạt" loading="lazy" decoding="async" />
+        </figure>
         <div className="donkey-page__wrap donkey-page__stay-inner editorial-split">
           <div className="donkey-page__stay-copy" data-scroll-reveal>
             <h2 id="donkey-stay-title">Where Will Our Donkey Sleep?</h2>

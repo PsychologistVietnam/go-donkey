@@ -4,7 +4,14 @@
 }
 
 .main-layout__main > :not(#home) {
-  --editorial-content-width: 140rem;
+  --editorial-content-width: clamp(140rem, 80vw, 2200px);
+}
+
+/* Grow rem-based type, controls and spacing as the content widens. */
+@media (min-width: 1750px) {
+  html:root:has(.main-layout__main > :not(#home)):not(:has(#home)) {
+    font-size: clamp(62.5%, calc(62.5% + 0.25vw - 4.375px), 87.5%);
+  }
 }
 
 .journey-page__hero,

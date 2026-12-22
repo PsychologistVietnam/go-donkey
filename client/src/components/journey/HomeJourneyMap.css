@@ -201,66 +201,6 @@
   margin-top: 0;
 }
 
-.home-journey-map__preview-note {
-  position: absolute;
-  z-index: 500;
-  top: 1.5rem;
-  left: 1.5rem;
-  max-width: calc(100% - 3rem);
-  margin: 0;
-  padding: 0.8rem 1.2rem;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #204a31;
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.home-journey-map__actions,
-.home-journey-map__actions > div {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-
-.home-journey-map__actions {
-  justify-content: space-between;
-  margin-top: 1.7rem;
-}
-
-.home-journey-map__actions p {
-  margin: 0;
-  color: #526456;
-  font-size: 1.4rem;
-}
-
-.home-journey-map__actions button,
-.home-journey-map__actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  min-height: 4.5rem;
-  padding: 0.9rem 1.5rem;
-  border-radius: 0.6rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.home-journey-map__actions button {
-  border: 1px solid #204a31;
-  background: #204a31;
-  color: #fff;
-  cursor: pointer;
-}
-
-.home-journey-map__actions button:hover { background: #173b29; }
-.home-journey-map__actions a { color: #204a31; }
-.home-journey-map__actions a:hover { text-decoration: underline; }
-.home-journey-map__actions :is(button, a):focus-visible { outline: 3px solid #d5a92c; outline-offset: 3px; }
-
 @media (max-width: 900px) {
   .home-journey-map__layout {
     grid-template-columns: 1fr;
@@ -271,9 +211,7 @@
 }
 
 @media (max-width: 700px) {
-  .home-journey-map__heading,
-  .home-journey-map__actions,
-  .home-journey-map__actions > div {
+  .home-journey-map__heading {
     align-items: stretch;
     flex-direction: column;
   }
@@ -282,5 +220,4 @@
   .home-journey-map__overview { padding: 1.6rem; }
   .home-journey-map__overview-heading { align-items: flex-start; }
   .home-journey-map__details > div { grid-template-columns: 1fr auto; }
-  .home-journey-map__actions > div { gap: 0.4rem; }
 }

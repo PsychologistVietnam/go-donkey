@@ -93,13 +93,13 @@
   line-height: 1.6;
 }
 
-.visits-hub__header {
-  border-bottom: 1px solid var(--journey-rule);
-  background: #edf3eb;
+.journey-page.visits-hub {
+  padding-bottom: clamp(20px, 2vw, 36px);
+  background: linear-gradient(165deg, #edf3eb, var(--journey-paper) 55%, #edf3eb);
 }
 
 .visits-hub__header-inner {
-  padding-block: clamp(4.5rem, 5vw, 6.5rem);
+  padding-block: clamp(2rem, 2.6vw, 3.6rem) 1rem;
 }
 
 .visits-hub__header-heading {
@@ -107,6 +107,27 @@
   align-items: end;
   justify-content: space-between;
   gap: 2rem;
+}
+
+.visits-hub__trail {
+  flex: 1;
+  min-width: 0;
+  max-height: 8rem;
+  color: var(--journey-green);
+  opacity: 0.65;
+}
+
+.visits-hub__header h1::after,
+.visits-hub__introduction-copy h2::after {
+  content: "";
+  display: block;
+  width: 1.9em;
+  height: 0.12em;
+  margin-top: 0.08em;
+  border-top: 0.06em solid var(--journey-green);
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  opacity: 0.55;
 }
 
 .visits-hub__header h1 {
@@ -128,7 +149,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1.6rem, 2vw, 2.8rem);
-  margin-top: clamp(3rem, 3.5vw, 4.5rem);
+  margin-top: 1.8rem;
 }
 
 .visits-hub__card {
@@ -140,9 +161,9 @@
 }
 
 .visits-hub__card-image {
-  height: clamp(16rem, 16vw, 19rem);
+  aspect-ratio: 1.85;
   overflow: hidden;
-  border-radius: 0.5rem;
+  border-radius: 1.4rem;
   background: #dbe6d8;
 }
 
@@ -163,7 +184,7 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 1.6rem;
+  padding: 0.9rem 0.6rem 0;
 }
 
 .visits-hub__card h2 {
@@ -196,16 +217,18 @@
 }
 
 .visits-hub__introduction {
-  background: #fff;
+  position: relative;
+  isolation: isolate;
 }
 
 .visits-hub__introduction-inner {
-  align-items: center;
-  padding-block: clamp(6rem, 7vw, 8rem);
+  padding-block: clamp(4rem, 5vw, 7rem) clamp(3rem, 4vw, 5rem);
 }
 
+.visits-hub__introduction-copy { width: 37%; }
+
 .visits-hub__introduction-copy h2 {
-  max-width: 55rem;
+  max-width: 14ch;
   color: var(--journey-green);
   font-size: clamp(3.2rem, 3.8vw, 4.8rem);
   line-height: 1.15;
@@ -224,7 +247,7 @@
 
 .visits-hub__introduction-text {
   max-width: 52rem;
-  margin-top: 1.6rem;
+  margin-top: 0.6rem;
   color: var(--journey-muted);
   font-size: 1.7rem;
   line-height: 1.65;
@@ -236,9 +259,9 @@
   justify-content: center;
   gap: 0.8rem;
   min-height: 4.6rem;
-  margin-top: 2.6rem;
-  padding: 0.9rem 1.6rem;
-  border-radius: 0.6rem;
+  margin-top: 1.6rem;
+  padding: 0.9rem 2.4rem;
+  border-radius: 3rem;
   background: var(--journey-green);
   color: #fff;
   font-size: 1.5rem;
@@ -252,17 +275,20 @@
 }
 
 .visits-hub__introduction-image {
-  min-width: 0;
+  position: absolute;
+  inset: 0 0 0 28%;
+  z-index: -1;
   margin: 0;
+  mask-image: linear-gradient(to bottom, transparent, black 19%, black 94%, transparent);
 }
 
 .visits-hub__introduction-image img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  border-radius: 0.5rem;
+  height: 100%;
+  mask-image: linear-gradient(105deg, transparent 9%, black 28%);
   object-fit: cover;
-  object-position: 43% center;
+  object-position: 50% 62%;
 }
 
 .visit-detail-page__hero h1 {
@@ -349,9 +375,10 @@
 
 @media (max-width: 900px) {
   .visits-hub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .visits-hub__card-image { height: 20rem; }
-  .visits-hub__introduction-inner { grid-template-columns: 1fr; }
-  .visits-hub__introduction-image img { max-height: 42rem; }
+  .visits-hub__introduction-inner { padding-bottom: 0; }
+  .visits-hub__introduction-copy { width: 100%; }
+  .visits-hub__introduction-image { position: relative; inset: auto; margin-inline: calc(-1 * var(--page-gutter)); }
+  .visits-hub__introduction-image img { height: clamp(21rem, 42vw, 36rem); mask-image: none; }
   .visit-detail-page__information { grid-template-columns: 1fr; }
   .visit-detail-page__contact-inner { align-items: flex-start; flex-direction: column; }
 }
@@ -359,8 +386,7 @@
 @media (max-width: 600px) {
   .visits-hub__header-heading { align-items: start; flex-direction: column; gap: 0.8rem; }
   .visits-hub__grid { grid-template-columns: 1fr; }
-  .visits-hub__card-image { height: 22rem; }
-  .visits-hub__introduction-image img { aspect-ratio: 1; }
+  .visits-hub__trail { display: none; }
 
   .visits-page__page-links {
     flex-direction: column;
