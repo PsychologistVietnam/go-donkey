@@ -3,8 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
+import trailImage from "../../assets/images/donkey/rice-terraces-trail.png";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
-import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
 import communityImage from "../../assets/images/visits/community-gathering.webp";
@@ -384,7 +384,10 @@ function Donkey() {
         <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
           <h3>The cart includes several important features:</h3>
           <ul>{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{name}</strong><span>{description}</span></div></li>)}</ul>
-          <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
+          <div className="donkey-page__cart-note">
+            <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
+            <img src={trailImage} alt="" width="2172" height="724" loading="lazy" decoding="async" />
+          </div>
         </div>
       </section>
 
@@ -413,13 +416,12 @@ function Donkey() {
 
       <figure className="donkey-page__visit-divider" data-scroll-reveal>
         <img src={communityImage} alt="People gathering together in a rural Vietnamese community" loading="lazy" decoding="async" />
-        <figcaption>Time on the road is also time spent with communities.</figcaption>
+        <figcaption>
+          <span>Time on the road is also time spent with communities.</span>
+        </figcaption>
       </figure>
 
       <section className="donkey-page__stay" aria-labelledby="donkey-stay-title">
-        <figure className="donkey-page__stay-divider" data-scroll-reveal>
-          <img src={dalatLandscapeImage} alt="Highland landscape near Đà Lạt" loading="lazy" decoding="async" />
-        </figure>
         <div className="donkey-page__wrap donkey-page__stay-inner editorial-split">
           <div className="donkey-page__stay-copy" data-scroll-reveal>
             <h2 id="donkey-stay-title">Where Will Our Donkey Sleep?</h2>
