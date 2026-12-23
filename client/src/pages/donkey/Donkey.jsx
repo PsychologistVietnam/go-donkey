@@ -7,7 +7,6 @@ import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimize
 import dalatLandscapeImage from "../../assets/images/donkey/dalat-landscape.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
-import countrysideImage from "../../assets/images/contact/vietnam-countryside-optimized.jpg";
 import communityImage from "../../assets/images/visits/community-gathering.webp";
 import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
 import catCardImage from "../../assets/images/team/em-oi-main.png";
@@ -314,10 +313,6 @@ function Donkey() {
         <p>However, there is one principle that stands above everything else:</p>
         <strong>Their well-being is more important than completing our journey.</strong>
       </div>
-
-      <figure className="donkey-page__landscape-divider" data-scroll-reveal>
-        <img src={countrysideImage} alt="The Vietnamese countryside along the journey" loading="lazy" decoding="async" />
-      </figure>
 
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>

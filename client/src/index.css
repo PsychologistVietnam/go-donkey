@@ -43,6 +43,14 @@
   :root {
     --page-gutter: 1rem;
   }
+
+  .main-layout__main h1,
+  .main-layout__main h2,
+  .main-layout__main h3 {
+    text-align: justify;
+    text-align-last: left;
+    text-wrap: wrap;
+  }
 }
 
 @media (max-width: 360px) {
