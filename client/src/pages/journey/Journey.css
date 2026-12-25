@@ -19,40 +19,27 @@
 .journey-page h1,
 .journey-page h2 { font-family: var(--heading); }
 
-.journey-page__hero {
-  min-height: 56rem;
-  padding-block: 5rem;
+.journey-page .page-hero::before,
+.journey-page .page-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 50%;
 }
 
-.journey-page__hero-copy {
-  align-self: center;
-  min-width: 0;
+.journey-page .page-hero::before {
+  width: min(26rem, 40%);
+  height: 1px;
+  background: var(--journey-rule);
 }
 
-.journey-page__hero h1 {
-  margin-top: 0;
-  color: var(--journey-green);
-  font-size: clamp(4.8rem, 6vw, 7.2rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.05em;
-}
-
-.journey-page .journey-page__lead {
-  max-width: 49rem;
-  margin-top: 2.4rem;
-  color: var(--journey-deep);
-  font-size: clamp(2rem, 2.2vw, 2.7rem);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.journey-page .journey-page__introduction {
-  max-width: 48rem;
-  margin-top: 1.6rem;
-  color: var(--journey-muted);
-  font-size: 1.7rem;
-  line-height: 1.65;
+.journey-page .page-hero::after {
+  width: 0.8rem;
+  height: 0.8rem;
+  rotate: 45deg;
+  background: var(--journey-green);
+  box-shadow: 0 0 0 0.6rem #fff;
 }
 
 .journey-page__link {
@@ -69,35 +56,11 @@
 
 .journey-page__link:hover { color: var(--journey-deep); }
 
-.journey-page__hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.8rem;
+.journey-page #journey-map-title {
+  scroll-margin-top: 82px;
 }
 
-.journey-page__hero-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 4.4rem;
-  padding: 0.8rem 1.3rem;
-  border: 1px solid var(--journey-green);
-  border-radius: 0.6rem;
-  color: var(--journey-green);
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-}
-
-.journey-page__hero-links a:hover {
-  background: var(--journey-green);
-  color: #fff;
-}
-
-.journey-page #journey-map-title,
+.journey-page #journey-road-life-title,
 .journey-page #journey-follow-title {
   scroll-margin-top: 10rem;
 }
@@ -129,23 +92,13 @@
 
 .journey-page__button:hover { background: var(--journey-deep); }
 
-.journey-page__hero-image {
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 0.5rem;
-}
-
-.journey-page__hero-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 46rem;
-  object-fit: cover;
-}
-
 .journey-page__map-section {
   padding-block: clamp(2rem, 3vw, 3rem);
   background: #ffffff;
+}
+
+.journey-page__map-section > .journey-page__wrap {
+  width: min(100%, 1380px + 2 * var(--page-gutter));
 }
 
 .journey-page__map-heading { max-width: 65rem; }
@@ -238,21 +191,28 @@
 }
 
 .journey-page__map-layout {
+  /* Match the Home map even when the editorial pages scale their root font. */
+  --journey-inset: clamp(10px, 1.2vw, 18px);
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(28rem, 0.9fr);
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 1rem clamp(20px, 2.5vw, 36px);
+  padding-inline: var(--journey-inset);
   margin-top: 1rem;
 }
 
 .journey-page__map-column { min-width: 0; }
+
+.journey-page__map-layout .journey-planner__intro p {
+  max-width: none;
+  text-wrap: balance;
+}
 
 .journey-page__map-frame {
   position: relative;
   z-index: 0;
   isolation: isolate;
   min-width: 0;
-  height: clamp(58rem, 76svh, 76rem);
+  height: clamp(290px, 100svh - 260px - var(--journey-inset), 480px);
   overflow: hidden;
   border: 1px solid var(--journey-rule);
   border-radius: 0.9rem;
@@ -329,11 +289,11 @@
 }
 
 .journey-page__progress {
+  grid-area: 1 / 2;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: clamp(58rem, 76svh, 76rem);
-  padding: clamp(1.4rem, 2vw, 2rem);
+  padding: clamp(1rem, 1.8svh, 2rem) clamp(1.2rem, 1.5vw, 2rem);
   border: 1px solid var(--journey-rule);
   border-radius: 0.9rem;
   background: #f8f5ee;
@@ -373,14 +333,18 @@
 .journey-page__progress-ring strong { font-size: 1.7rem; line-height: 1; }
 .journey-page__progress-ring span { font-size: 1rem; white-space: nowrap; }
 
-.journey-page__progress dl { margin-top: 0.8rem; }
+.journey-page__progress dl {
+  display: grid;
+  flex: 1;
+  margin-top: 0.8rem;
+}
 
 .journey-page__progress dl div {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 0.6rem;
+  padding-block: 0.4rem;
   border-bottom: 1px solid var(--journey-rule);
 }
 
@@ -402,10 +366,11 @@
 }
 
 .journey-page__progress-note {
+  grid-column: 1 / -1;
   margin-top: 1.4rem;
 }
 
-.journey-page__progress-note h4 {
+.journey-page__progress-note h3 {
   margin: 0;
   color: var(--journey-green);
   font-size: 1.8rem;
@@ -446,17 +411,6 @@
 }
 
 .journey-page__progress-note a:hover { background: var(--journey-deep); }
-
-.journey-page .journey-page__empty-state {
-  min-height: 10rem;
-  margin-top: 1.8rem;
-  padding: 1.6rem;
-  border: 1px dashed var(--journey-rule);
-  background: #ffffff;
-  color: var(--journey-muted);
-  font-size: 1.5rem;
-  line-height: 1.6;
-}
 
 .journey-page__road-life {
   padding-block: clamp(3rem, 4vw, 5rem);
@@ -528,12 +482,6 @@
   border-left: 2px solid var(--journey-green);
 }
 
-.journey-page__school-statuses h3 {
-  color: var(--journey-green);
-  font-size: 2rem;
-  font-weight: 700;
-}
-
 .journey-page__road-life-note p {
   margin-top: 0.8rem;
   color: var(--journey-muted);
@@ -542,64 +490,55 @@
 }
 
 .journey-page__schools {
-  padding-block: clamp(6rem, 8vw, 10rem);
+  padding-block: clamp(3rem, 4vw, 6rem);
 }
 
 .journey-page__school-feature {
-  align-items: start;
+  --editorial-grid-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
 }
 
-.journey-page__school-feature-photo {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  min-height: 0;
+.journey-page__school-feature-photo,
+.journey-page__topics-photo {
   margin: 0;
   overflow: hidden;
   border-radius: 0.8rem;
 }
 
-.journey-page__school-feature-photo img {
-  position: absolute;
-  inset: 0;
+.journey-page__school-feature-photo img,
+.journey-page__topics-photo img {
   width: 100%;
-  height: 100%;
   object-fit: cover;
+}
+
+.journey-page__school-feature-photo img {
+  aspect-ratio: 8 / 7;
   object-position: center 45%;
 }
 
-.journey-page__school-feature-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding: 0;
-  text-align: left;
-}
-
-.journey-page__school-feature h2 {
+.journey-page__school-feature h2,
+.journey-page__topics h3,
+.journey-page__visits-heading h2 {
   margin: 0;
   color: var(--journey-green);
-  font-size: clamp(2.8rem, 3vw, 3.8rem);
+  font-size: clamp(3rem, 3.4vw, 4.6rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-wrap: balance;
 }
 
-.journey-page__school-feature-intro {
-  margin-top: 1.3rem;
-  color: var(--journey-muted);
-  font-size: 1.5rem;
-  line-height: 1.55;
+.journey-page__school-feature-copy .journey-page__school-feature-intro {
+  margin-top: 1.6rem;
+  font-size: 1.7rem;
+  line-height: 1.5;
 }
 
 .journey-page__school-feature-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 1rem;
-  width: 100%;
-  margin: 1.8rem 0;
-  padding: 0;
-  border-block: 1px solid var(--journey-rule);
+  margin-block: clamp(2rem, 2.4vw, 3.6rem);
   list-style: none;
 }
 
@@ -607,14 +546,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  min-width: 0;
-  padding: 1.2rem 1rem;
+  gap: 1rem;
+  padding-inline: 1.2rem;
   color: var(--journey-green);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.35;
   text-align: center;
+  text-wrap: balance;
 }
 
 .journey-page__school-feature-highlights li + li {
@@ -622,180 +561,87 @@
 }
 
 .journey-page__school-feature-highlights i {
-  font-size: 2.2rem;
+  font-size: 3.2rem;
 }
 
 .journey-page__school-feature-availability {
-  margin: 0;
-  padding: 1.1rem 1.3rem;
-  border-left: 0.4rem solid var(--journey-green);
-  background: #edf2eb;
+  padding-left: 1.6rem;
+  border-left: 3px solid var(--editorial-hero-accent);
   color: var(--journey-muted);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-style: italic;
   line-height: 1.5;
 }
 
 .journey-page__school-feature .journey-page__button {
-  align-self: flex-start;
-  width: fit-content;
-  margin-top: 1.8rem;
+  margin-top: 2.4rem;
+  padding-inline: 2.6rem;
+}
+
+.journey-page__school-feature .journey-page__button span {
+  color: #f1d87b;
+  font-size: 2rem;
+  line-height: 1;
 }
 
 .journey-page__topics {
-  margin-top: clamp(4rem, 6vw, 7rem);
-  padding: clamp(2.5rem, 4vw, 4rem);
-  border: 1px solid var(--journey-rule);
-  border-radius: 0.6rem;
-  background: var(--journey-paper);
+  --editorial-grid-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  margin-top: clamp(3.6rem, 5vw, 7rem);
 }
 
 .journey-page__topics h3 {
-  margin: 0;
-  color: var(--journey-green);
-  font-size: clamp(2.2rem, 2.5vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: clamp(2.6rem, 3vw, 4rem);
 }
 
 .journey-page__topics ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(3rem, 6vw, 7rem);
-  row-gap: 1.2rem;
-  margin: 2rem 0 0;
-  padding-left: 2.2rem;
-  color: var(--journey-muted);
+  column-count: 2;
+  column-gap: clamp(2.8rem, 3vw, 4.4rem);
+  margin-top: 2rem;
+  padding-left: 1.8rem;
   font-size: 1.6rem;
-  line-height: 1.6;
+  line-height: 1.45;
 }
 
-.journey-page__topics li { padding-left: 0.3rem; }
-
-.school-visit-page .journey-page__schools {
-  padding-top: clamp(4rem, 6vw, 6rem);
-  padding-bottom: 2rem;
+.journey-page__topics li {
+  break-inside: avoid;
+  margin-bottom: 0.8rem;
 }
 
-.school-visit-page .journey-page__topics {
-  margin-top: clamp(2rem, 3vw, 3rem);
-  padding: clamp(2rem, 3vw, 3rem);
-  border: 0;
-  border-radius: 0.8rem;
-  background: #edf2eb;
+.journey-page__topics li::marker {
+  color: var(--editorial-hero-accent);
 }
 
-.school-visit-page .journey-page__topics ul {
-  margin-top: 1.4rem;
-  row-gap: 0.6rem;
+.journey-page__topics-photo img {
+  aspect-ratio: 1.8;
 }
 
-.school-visit-page .journey-page__school-invite-section {
-  padding-top: 0;
-  padding-bottom: clamp(3rem, 4vw, 4rem);
-}
-
-.school-visit-page .journey-page__school-visits {
-  padding-block: clamp(4rem, 6vw, 6rem);
-}
-
-.school-visit-page .journey-page__school-statuses {
-  margin-top: clamp(2rem, 3vw, 3rem);
-}
-
-.school-visit-page .journey-page__school-statuses > section {
-  padding: clamp(2rem, 3vw, 3rem);
-}
-
-.school-visit-page .journey-page__school-invite {
-  max-width: none;
-  border-radius: 0.8rem;
-  overflow: hidden;
-  background: #edf2eb;
-}
-
-.school-visit-page .journey-page__school-invite-photo {
-  min-height: 36rem;
-}
-
-.school-visit-page .journey-page__school-invite-copy {
-  padding: clamp(2rem, 3vw, 3rem);
+.journey-page__school-visits {
+  padding-bottom: clamp(3.6rem, 5vw, 7rem);
 }
 
 .journey-page__school-statuses {
   display: grid;
   grid-template-columns: var(--editorial-grid-columns);
-  gap: var(--editorial-grid-gap);
+  gap: 2.4rem var(--editorial-grid-gap);
+  margin-top: 2.4rem;
 }
 
-.journey-page__school-visits {
-  padding-block: clamp(6rem, 8vw, 9rem);
-  background: #edf2eb;
-}
-
-.journey-page__visits-heading h2 {
-  margin-top: 0;
+.journey-page__school-statuses h3 {
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--journey-green);
   color: var(--journey-green);
-  font-size: clamp(3.2rem, 3.8vw, 5rem);
+  font-size: clamp(2rem, 2vw, 2.6rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.04em;
-}
-
-.journey-page__school-statuses {
-  margin-top: clamp(3rem, 5vw, 5rem);
-}
-
-.journey-page__school-statuses > section {
-  min-width: 0;
-  padding: clamp(2.5rem, 4vw, 4rem);
-  border-top: 3px solid var(--journey-green);
-  background: #ffffff;
 }
 
 .journey-page__school-statuses .journey-page__empty-state {
-  min-height: 0;
-  margin-top: 2rem;
-  padding: 1.6rem 0 0;
-  border: 0;
-  border-top: 1px solid var(--journey-rule);
-  background: transparent;
+  margin-top: 1rem;
+  color: var(--journey-muted);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.5;
 }
-
-.journey-page__school-invite-section { padding-block: clamp(6rem, 8vw, 9rem); }
-
-.journey-page__school-invite {
-  align-items: stretch;
-  background: var(--journey-paper);
-}
-
-.journey-page__school-invite-photo {
-  position: relative;
-  min-height: 44rem;
-  margin: 0;
-  overflow: hidden;
-}
-
-.journey-page__school-invite-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
-.journey-page__school-invite-copy {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(3rem, 5vw, 5rem);
-}
-
-.journey-page__school-invite h2 { color: var(--journey-green); font-size: clamp(2.8rem, 3vw, 3.8rem); line-height: 1.2; }
-.journey-page__school-invite p { margin-top: 1.4rem; color: var(--journey-muted); font-size: 1.6rem; line-height: 1.65; }
-.journey-page__school-invite .journey-page__availability { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--journey-rule); }
-.journey-page__school-invite .journey-page__button { align-self: center; width: fit-content; margin-top: 3rem; }
 
 .journey-page__visit-teaser {
   padding-block: clamp(2.4rem, 3vw, 4rem);
@@ -1038,28 +884,27 @@
 }
 
 @media (max-width: 900px) {
-  .journey-page__hero,
   .journey-page__map-layout { grid-template-columns: 1fr; }
 
-  .journey-page__planner { grid-template-columns: 1fr; gap: 1.5rem; }
-  .journey-page__progress { min-height: 0; }
+  .journey-page #journey-map-title { scroll-margin-top: 76px; }
+  .journey-page__map-layout .journey-planner { gap: 0.6rem; }
+  .journey-page__progress { grid-area: auto; }
 
   .journey-page__community-intro,
   .journey-page__community-bottom,
   .journey-page__school-statuses { grid-template-columns: 1fr; }
 
-  .journey-page__school-invite-photo { min-height: 34rem; }
+  .journey-page__school-feature,
+  .journey-page__topics { row-gap: 2.4rem; }
 
-  .journey-page__hero-copy {
-    align-self: start;
+  .journey-page__school-feature-photo img {
+    aspect-ratio: 16 / 9;
+    object-position: center 38%;
   }
-
-  .journey-page__hero { min-height: 0; gap: 3rem; }
 
   .journey-page__visit-teaser-inner { grid-template-columns: 1fr; }
 
-  .journey-page__hero-image img { height: 42rem; min-height: 0; }
-  .journey-page__map-frame { height: 52rem; }
+  .journey-page__map-frame { height: clamp(210px, min(44svh, 100svh - 350px), 400px); }
   .journey-page__road-life-image img { aspect-ratio: 2; }
   .journey-page__community-intro > p { max-width: 65rem; }
   .journey-page__road-life-note { padding-left: 0; padding-top: 2.5rem; border-left: 0; border-top: 2px solid var(--journey-green); }
@@ -1067,24 +912,19 @@
   .journey-page__follow-links a { width: 100%; }
 }
 
-@media (max-width: 760px) {
-  .journey-page__school-feature { grid-template-columns: 1fr; }
-  .journey-page__school-feature-photo { aspect-ratio: 4 / 3; }
-}
-
 @media (max-width: 600px) {
-  .school-visit-page .journey-page__school-invite-photo { min-height: 26rem; }
-  .journey-page__planner { order: 1; }
-  .journey-page__progress { order: 2; }
-  .journey-page__hero { padding-block: 4rem; }
-  .journey-page__hero-links a { flex: 1 1 13rem; }
-  .journey-page__hero-image img { height: 30rem; }
+  .journey-page__map-label {
+    top: 1rem;
+    right: 1rem;
+    max-width: 38%;
+    padding: 0.5rem 0.7rem;
+    text-wrap: balance;
+  }
   .journey-page__road-life-image img,
   .journey-page__visit-image,
   .journey-page__follow-links img { aspect-ratio: 1.5; }
-  .journey-page__map-frame { height: 46rem; }
   .journey-page__community-intro > p { font-size: 1.6rem; }
-  .journey-page__school-invite-photo { min-height: 28rem; }
+  .journey-page__school-feature-photo img { aspect-ratio: 4 / 3; }
   .journey-page__school-feature-highlights { grid-template-columns: 1fr; }
   .journey-page__school-feature-highlights li {
     flex-direction: row;
@@ -1097,8 +937,8 @@
     border-top: 1px solid var(--journey-rule);
     border-left: 0;
   }
-  .journey-page__school-feature-highlights i { width: 2.5rem; flex: none; text-align: center; }
-  .journey-page__topics ul { grid-template-columns: 1fr; }
+  .journey-page__school-feature-highlights i { width: 3.2rem; flex: none; text-align: center; font-size: 2.4rem; }
+  .journey-page__topics ul { column-count: 1; }
   .journey-page__follow-list { grid-template-columns: 1fr; }
   .journey-page__form-grid { grid-template-columns: 1fr; }
 }

@@ -5,6 +5,8 @@
   --hope-muted: #536254;
   --hope-paper: #f7f8f4;
   --hope-rule: #cbd6c9;
+  --hope-spacing: clamp(3.6rem, 4vw, 6.4rem);
+  --hope-gap: clamp(2.4rem, 3.5vw, 5.6rem);
   width: 100%;
   overflow: clip;
   background: #fff;
@@ -53,11 +55,14 @@
 }
 
 .hope-page__hero {
-  min-height: 56rem;
-  padding-block: 5rem;
+  --editorial-grid-columns: minmax(0, min(41vw, calc(var(--editorial-content-width) * 0.41))) minmax(0, 1fr);
+  column-gap: 0;
 }
 
 .hope-page__hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2.8rem, 3vw, 5rem);
   min-width: 0;
   align-self: center;
 }
@@ -82,7 +87,7 @@
 }
 
 .hope-page .hope-page__hero-lead {
-  margin: 2.2rem 0;
+  margin: 1.2rem 0;
   color: var(--hope-forest);
   font-size: clamp(2rem, 1.8vw, 2.5rem);
   font-weight: 600;
@@ -92,16 +97,18 @@
 
 .hope-page__hero-copy > p:not(.hope-page__hero-lead) {
   color: var(--hope-muted);
+  text-wrap: balance;
 }
 
 .hope-page__hero-close {
   display: block;
-  margin-top: 2rem;
+  margin-top: 1rem;
   color: var(--hope-forest);
   font-size: 1.8rem;
 }
 
 .hope-page__hero-photo,
+.hope-page__intro-photo,
 .hope-page__portrait,
 .hope-page__schools-photo {
   position: relative;
@@ -111,6 +118,7 @@
 }
 
 .hope-page__hero-photo img,
+.hope-page__intro-photo img,
 .hope-page__portrait img,
 .hope-page__schools-photo img {
   display: block;
@@ -119,13 +127,22 @@
   object-fit: cover;
 }
 
-.hope-page__hero-photo img {
-  min-height: 46rem;
-  object-position: center;
+.hope-page__hero-photo > img,
+.hope-page__intro-photo img,
+.hope-page__portrait img {
+  position: absolute;
+  inset: 0;
 }
 
-.hope-page__hero-photo > img:first-child {
-  position: relative;
+@media (min-width: 901px) {
+  .hope-page__hero.editorial-split--bleed {
+    padding-right: 0;
+  }
+
+  .hope-page__hero-photo {
+    margin-left: -3rem;
+    mask-image: linear-gradient(to right, transparent 3rem, #000 25%);
+  }
 }
 
 .hope-page__hero-photo .hope-page__hero-logo {
@@ -151,12 +168,6 @@
   max-width: none;
   object-fit: contain;
   transform: translate(-9%, -37%);
-}
-
-.hope-page__hero-photo {
-  width: 100%;
-  height: 100%;
-  border-radius: 0.5rem;
 }
 
 .hope-page figcaption {
@@ -211,28 +222,58 @@
   outline-offset: 4px;
 }
 
-.hope-page__impact-layout {
-  padding-top: clamp(6rem, 8vw, 10rem);
-  padding-bottom: clamp(6rem, 8vw, 10rem);
+.hope-page__intro-layout,
+.hope-page__reach,
+.hope-page__schools-intro {
+  --editorial-grid-columns: minmax(0, 48fr) minmax(0, 52fr);
+  --editorial-grid-gap: var(--hope-gap);
 }
 
-.hope-page__intro { width: 100%; background: #fff; }
-
-.hope-page__intro-layout {
-  row-gap: 3rem;
-  padding-top: clamp(5rem, 7vw, 8rem);
-  padding-bottom: clamp(5rem, 7vw, 8rem);
+.hope-page__hero,
+.hope-page__intro,
+.hope-page__dream,
+.hope-page__reach,
+.hope-page__schools {
+  background: var(--hope-paper);
 }
 
-.hope-page__intro-heading,
-.hope-page__intro-copy { min-width: 0; }
+.hope-page__intro,
+.hope-page__schools-inner {
+  padding-top: var(--hope-spacing);
+}
+
+.hope-page :is(.hope-page__intro-copy, .hope-page__dream-copy, .hope-page__reach, .hope-page__schools-intro) p + p {
+  margin-top: 1rem;
+}
+
+.hope-page__hero .hope-page__actions,
+.hope-page__intro-copy .hope-page__actions {
+  margin-top: 2rem;
+}
+
+@media (min-width: 901px) {
+  .hope-page__intro-layout { row-gap: 0; }
+  .hope-page__intro-heading { margin-bottom: 1rem; }
+
+  .hope-page__intro-photo {
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+
+  .hope-page__objectives { margin-top: var(--hope-gap); }
+}
 
 .hope-page__intro-heading h2 {
   margin-bottom: 1.6rem;
   font-size: clamp(3.6rem, 4vw, 5.2rem);
 }
 
-.hope-page__intro-heading h2::after {
+.hope-page__hero-subtitle::before,
+.hope-page__intro-heading h2::after,
+.hope-page__objectives h3::after,
+.hope-page__dream-vision strong::after,
+.hope-page__reach h2::after,
+.hope-page__schools-intro h2::after {
   display: block;
   width: 5rem;
   height: 0.3rem;
@@ -241,30 +282,19 @@
   content: "";
 }
 
+.hope-page__hero-subtitle::before { margin: 0 0 1.4rem; }
+
 .hope-page__intro-heading > p {
-  max-width: 45rem;
   color: var(--hope-forest);
   font-size: 2.2rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.hope-page__intro-photo {
-  max-width: 48rem;
-  margin: 2rem 0 0;
-}
-
-.hope-page__intro-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 1rem;
-  object-fit: cover;
-}
-
-.hope-page__intro-copy {
-  padding-left: 2rem;
-  border-left: 1px solid var(--hope-rule);
+.hope-page__intro-photo,
+.hope-page__portrait {
+  min-height: 34rem;
+  border-radius: 0.5rem;
 }
 
 .hope-page__intro-copy strong { color: var(--hope-forest); }
@@ -272,11 +302,8 @@
 .hope-page__hotline-note {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
-  margin-top: 2.2rem;
-  padding: 1.6rem 2rem;
-  border-radius: 1.2rem;
-  background: #eaf0e6;
+  gap: 1.2rem;
+  flex: 1 1 26rem;
 }
 
 .hope-page__hotline-note > i {
@@ -298,39 +325,29 @@
 .hope-page__objectives { grid-column: 1 / -1; }
 
 .hope-page__objectives > h3 {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin: 0 0 1.6rem;
+  margin: 0 0 2rem;
   font-size: 2.6rem;
-}
-
-.hope-page__objectives > h3::after {
-  flex: 1;
-  height: 1px;
-  background: var(--hope-rule);
-  content: "";
 }
 
 .hope-page__objective-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: clamp(1.6rem, 2vw, 3.2rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .hope-page__objective-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
   min-width: 0;
-  padding: 1.6rem;
-  border-radius: 1rem;
-  background: #eaf0e6;
 }
 
 .hope-page__objective-list i {
-  display: block;
-  margin-bottom: 1.2rem;
+  flex: 0 0 3.6rem;
+  margin-top: 0.3rem;
   color: var(--hope-forest);
   font-size: 3rem;
   text-align: center;
@@ -342,11 +359,8 @@
 }
 
 .hope-page__objective-list strong {
-  display: block;
   color: var(--hope-forest);
 }
-
-.hope-page__intro-link { margin-top: 2rem; }
 
 .hope-page__rule-list {
   margin: 1.8rem 0 2.5rem;
@@ -373,37 +387,38 @@
 }
 
 .hope-page__dream {
-  padding-top: clamp(5rem, 7vw, 9rem);
-  padding-bottom: clamp(4rem, 6vw, 7rem);
-  background: var(--hope-forest);
-  color: #eef4eb;
+  padding-block: clamp(2.4rem, 2.5vw, 4rem);
 }
 
 .hope-page__dream-layout {
-  align-items: start;
-}
-
-.hope-page__dream h2 {
-  color: #fff;
+  --editorial-grid-columns: minmax(min-content, 28fr) minmax(0, 72fr);
+  --editorial-grid-gap: var(--hope-gap);
+  width: calc(min(100%, var(--editorial-content-width)) - 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-block: clamp(2.4rem, 2.5vw, 4rem);
+  border-block: 1px solid var(--hope-rule);
 }
 
 .hope-page__dream-vision {
-  padding-top: 1.2rem;
-  border-top: 3px solid #e6cb74;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: clamp(2rem, 2.5vw, 4rem);
+  border-right: 2px solid #e6cb74;
+  color: var(--hope-forest);
 }
 
 .hope-page__dream-vision span {
   display: block;
-  color: #dbe8d9;
+  color: var(--hope-muted);
   font-size: 1.6rem;
   font-weight: 600;
 }
 
 .hope-page__dream-vision strong {
   display: block;
-  text-align: center;
-  margin-top: calc(0.8rem + 70px);
-  color: #f1d87b;
+  white-space: nowrap;
+  margin-top: 0.8rem;
   font-size: clamp(8rem, 10vw, 15rem);
   font-weight: 700;
   line-height: 1;
@@ -411,22 +426,16 @@
 }
 
 .hope-page .hope-page__dream-vision p {
-  margin-top: 2rem;
-  text-align: center;
-  color: #f1d87b;
+  margin-top: 1.4rem;
   font-size: clamp(2rem, 2vw, 2.7rem);
   font-weight: 600;
   line-height: 1.4;
 }
 
-.hope-page__dream-copy {
-  max-width: 70rem;
-}
-
 .hope-page__service-note {
-  margin-top: clamp(4rem, 6vw, 7rem);
-  padding-top: 2.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #e6cb74;
 }
 
 .hope-page__service-note p {
@@ -435,53 +444,45 @@
 }
 
 .hope-page__service-note a {
-  color: #f1d87b;
-}
-
-.hope-page__reach {
-  align-items: center;
-  padding-top: clamp(6rem, 8vw, 10rem);
-  padding-bottom: clamp(6rem, 8vw, 10rem);
+  color: var(--hope-forest);
 }
 
 .hope-page__portrait img {
-  aspect-ratio: 4 / 5;
-  border-radius: 1.2rem;
-  object-position: 51% center;
+  object-position: 51% 24%;
 }
 
-.hope-page__emphasis {
-  margin-top: 2.5rem !important;
+.hope-page .hope-page__reach p.hope-page__emphasis {
+  margin-top: 1.8rem;
   padding-left: 1.7rem;
   border-left: 3px solid #d6ad37;
   color: var(--hope-forest);
   font-weight: 600;
 }
 
-.hope-page__schools {
-  background: var(--hope-paper);
-}
-
 .hope-page__schools-inner {
-  padding-top: clamp(6rem, 8vw, 10rem);
   padding-bottom: clamp(6rem, 8vw, 10rem);
 }
 
 .hope-page__schools-intro {
   align-items: start;
+  row-gap: 0;
 }
 
-.hope-page__schools-photo {
-  width: 100%;
-  margin-top: 4rem;
+.hope-page__schools-intro h2 {
+  align-self: end;
+}
+
+@media (min-width: 901px) {
+  .hope-page__schools-photo {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
 }
 
 .hope-page__schools-photo img {
-  height: min(60vw, 68rem);
-  min-height: 35rem;
-  border-radius: 1.2rem;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
+  border-radius: 0.5rem;
 }
 
 .hope-page .hope-page__schools-photo figcaption {
@@ -562,15 +563,32 @@
   background: #eaf0e6;
 }
 
+.hope-page__impact-layout {
+  padding-block: clamp(2.8rem, 3.2vw, 5rem);
+  row-gap: 2rem;
+}
+
+.hope-page .hope-page__impact h2 { margin-bottom: 1.4rem; }
+
+.hope-page .hope-page__impact p + p { margin-top: 1rem; }
+
 .hope-page__impact-layout > div > strong {
   display: block;
-  margin-top: 2rem;
+  margin-top: 1.4rem;
   color: var(--hope-forest);
   font-size: 2.1rem;
 }
 
 .hope-page__impact .hope-page__rule-list {
-  margin-top: 0;
+  margin: 0;
+}
+
+.hope-page__impact .hope-page__rule-list li {
+  padding-block: 0.6rem;
+}
+
+.hope-page__impact .hope-page__rule-list li::before {
+  top: calc(0.6rem + 0.85em - 0.35rem);
 }
 
 .hope-page__ways {
@@ -736,6 +754,10 @@
   margin-top: 0;
 }
 
+@media (max-width: 1100px) {
+  .hope-page__objective-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   .hope-page__hero,
   .hope-page__intro-layout,
@@ -750,46 +772,49 @@
   }
 
   .hope-page__hero-copy {
-    align-self: start;
+    padding-bottom: 0;
   }
 
-  .hope-page__hero { min-height: 0; gap: 3rem; }
-
-  .hope-page__hero-photo {
-    height: 42rem;
+  .hope-page__hero,
+  .hope-page__intro-layout,
+  .hope-page__dream-layout,
+  .hope-page__reach {
+    gap: 2.4rem;
   }
 
-  .hope-page__hero-photo img {
-    height: 42rem;
+  .hope-page__hero-photo,
+  .hope-page__intro-photo,
+  .hope-page__portrait {
     min-height: 0;
-    object-position: center 55%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.5rem;
   }
 
-  .hope-page__hero-photo .hope-page__hero-logo img {
-    height: auto;
+  .hope-page__dream-vision {
+    padding: 0 0 2rem;
+    border-right: 0;
+    border-bottom: 2px solid #e6cb74;
   }
 
-  .hope-page__portrait img {
-    max-height: 50rem;
-    aspect-ratio: 16 / 10;
+  .hope-page__schools-photo {
+    margin-bottom: 2rem;
   }
 
   .hope-page__closing-invitation {
     grid-column: auto;
   }
 
-  .hope-page__intro-copy {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .hope-page__objective-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hope-page__objective-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .hope-page__ways-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
-  .hope-page__hero { padding-block: 4rem; }
+  .hope-page :is(.hope-page__intro-heading, .hope-page__dream-copy, .hope-page__reach, .hope-page__schools-intro) h2 {
+    text-align: left;
+    text-wrap: balance;
+  }
+
   .hope-page p,
   .hope-page li {
     font-size: 1.6rem;
@@ -800,20 +825,12 @@
   }
 
   .hope-page__hero-photo,
-  .hope-page__hero-photo img { height: 30rem; }
+  .hope-page__portrait { aspect-ratio: 4 / 3; }
 
   .hope-page__hero-photo .hope-page__hero-logo {
-    right: 20px;
-    bottom: 20px;
-    width: min(48%, 18rem);
-  }
-
-  .hope-page__hero-photo .hope-page__hero-logo img {
-    height: auto;
-  }
-
-  .hope-page__ways-list {
-    grid-template-columns: 1fr;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    width: min(34%, 13rem);
   }
 
   .hope-page__ways-card {
@@ -829,8 +846,6 @@
   }
 
   .hope-page__ways-card > div { padding-left: 1rem; }
-
-  .hope-page__intro-layout { gap: 2.4rem; padding-block: 4rem; }
 
   .hope-page__intro-heading > p { font-size: 2rem; }
 

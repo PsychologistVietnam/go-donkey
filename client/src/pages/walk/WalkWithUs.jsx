@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import expeditionImage from "../../assets/images/home/hero.jpg";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import companionsImage from "../../assets/images/walk/walking-companions.jpg";
 import responsibilityImage from "../../assets/images/walk/responsibility-hikers.webp";
 import valuesImage from "../../assets/images/walk/value-optimized.jpg";
 import unexpectedImage from "../../assets/images/walk/unexpected-journey.jpg";
+import PageHero from "../../components/hero/PageHero";
+import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "../journey/useJourneyReveal";
 import "./WalkWithUs.css";
 
@@ -129,37 +132,34 @@ function CountUpDays({ days }) {
 
 function WalkWithUs() {
   const pageRef = useJourneyReveal();
+  const { pathname } = useLocation();
+  const language = getLanguageFromPath(pathname);
+  const [showSponsorTip, setShowSponsorTip] = useState(false);
 
   return (
     <article ref={pageRef} className="walk-page" aria-labelledby="walk-page-title">
-      <header className="walk-page__hero editorial-split editorial-split--bleed">
-        <div className="walk-page__hero-copy">
-          <div className="walk-page__hero-content">
-            <h1 id="walk-page-title">Walk With Us</h1>
-            <p className="walk-page__opening">
-              <span>One donkey. One mission. Thousands of kilometres.</span>
-              <span>And perhaps a few days with you.</span>
-            </p>
-            <p className="walk-page__hero-description">
-              Our journey through Vietnam is about more than walking. It is
-              about human connections, raising awareness of mental health,
-              supporting suicide prevention and discovering the beauty of
-              Vietnam and its people.
-            </p>
-            <nav className="walk-page__hero-actions" aria-label="Explore walking with us">
-              <a className="walk-page__primary-link" href="#walk-invitation-title">Choose your walk</a>
-              <a className="walk-page__text-link" href="#walk-unexpected-title">What to expect</a>
-            </nav>
-          </div>
-        </div>
-        <figure className="walk-page__hero-figure">
-          <img
-            src={expeditionImage}
-            alt="Two walkers with a donkey in a green mountain landscape"
-            fetchPriority="high"
-          />
-        </figure>
-      </header>
+      <PageHero
+        titleId="walk-page-title"
+        title="Walk With Us"
+        lead={(
+          <>
+            <span>One donkey. One mission. Thousands of kilometres.</span>
+            <span>And perhaps a few days with you.</span>
+          </>
+        )}
+        imageSrc={expeditionImage}
+        imageAlt="Two walkers with a donkey in a green mountain landscape"
+        navLabel="Explore walking with us"
+        links={[
+          { href: "#walk-invitation-title", label: "Choose your walk" },
+          { href: "#walk-unexpected-title", label: "What to expect" },
+        ]}
+      >
+        Our journey through Vietnam is about more than walking. It is
+        about human connections, raising awareness of mental health,
+        supporting suicide prevention and discovering the beauty of
+        Vietnam and its people.
+      </PageHero>
 
       <section className="walk-page__invitation walk-page__wrap editorial-split editorial-split--bleed" aria-labelledby="walk-invitation-title">
         <div className="walk-page__intro-copy journey-page__reveal">
@@ -360,7 +360,7 @@ function WalkWithUs() {
       </div>
 
       <section className="walk-page__limits-band" aria-labelledby="walk-not-title">
-        <div className="walk-page__wrap walk-page__limits-layout editorial-split walk-page__limits-layout--open">
+        <div className="walk-page__wrap">
           <div className="walk-page__limits-heading journey-page__reveal">
             <h2 id="walk-not-title">What This Journey Is Not</h2>
             <p className="walk-page__limits-intro">
@@ -395,66 +395,46 @@ function WalkWithUs() {
       </section>
 
       <section className="walk-page__purpose" aria-labelledby="walk-purpose-title">
-        <div className="walk-page__purpose-layout editorial-container editorial-split">
+        <div className="walk-page__purpose-layout editorial-container">
+          <h2 id="walk-purpose-title">Walk for a Purpose</h2>
           <div className="walk-page__purpose-intro">
-            <p className="walk-page__purpose-eyebrow">Every step makes a difference</p>
-            <h2 id="walk-purpose-title">Walk for a Purpose</h2>
             <p className="walk-page__purpose-lead">Your adventure. A greater cause.</p>
             <p className="walk-page__purpose-description">
               Walking with us is free. By joining our journey, you can help raise
               awareness and support suicide prevention in Vietnam.
             </p>
-            <div className="walk-page__purpose-highlight">
+          </div>
+          <div className="walk-page__purpose-actions">
+            <a href="#walk-interest-title">
+              <i className="fa-solid fa-person-walking" aria-hidden="true" />
+              Join the Walk
+            </a>
+            <Link to={getLocalizedPath("donate", language)}>
               <i className="fa-regular fa-heart" aria-hidden="true" />
-              <div>
-                <h3>Every contribution matters.</h3>
-                <p>Big or small, your support can help make a difference.</p>
-              </div>
-            </div>
+              Make a Donation
+            </Link>
+            <button
+              type="button"
+              aria-expanded={showSponsorTip}
+              aria-controls="walk-sponsor-tip"
+              onClick={() => setShowSponsorTip((visible) => !visible)}
+            >
+              <i className="fa-solid fa-users" aria-hidden="true" />
+              Find a Sponsor
+            </button>
           </div>
-          <ul className="walk-page__purpose-steps">
-            <li>
-              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--walk" aria-hidden="true">
-                <i className="fa-solid fa-person-walking" />
-              </span>
-              <div>
-                <h3>Join the Walk</h3>
-                <p>No participation fee.<br />Simply become part of the journey.</p>
-              </div>
-            </li>
-            <li>
-              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--donate" aria-hidden="true">
-                <i className="fa-regular fa-heart" />
-              </span>
-              <div>
-                <h3>Make a Donation</h3>
-                <p>Voluntarily support our suicide prevention mission.</p>
-              </div>
-            </li>
-            <li>
-              <span className="walk-page__purpose-step-icon walk-page__purpose-step-icon--sponsor" aria-hidden="true">
-                <i className="fa-solid fa-users" />
-              </span>
-              <div>
-                <h3>Find a Sponsor</h3>
-                <p>Invite friends, family, colleagues or your employer to support you.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <figure className="walk-page__community-photo">
-          <img
-            src={communityImage}
-            alt="Hikers on a mountain trail in Lào Cai, Vietnam"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <div className="walk-page__purpose-footer">
-          <div className="walk-page__purpose-footer-inner">
-            <h3>Together, we walk for HOPE.</h3>
-            <p>Every step. Every conversation. Every contribution.</p>
-          </div>
+          <p id="walk-sponsor-tip" hidden={!showSponsorTip}>
+            Invite friends, family, colleagues or your employer to support you.
+          </p>
+          <figure className="walk-page__community-photo">
+            <img
+              src={communityImage}
+              alt="Hikers on a mountain trail in Lào Cai, Vietnam"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Together, we walk for HOPE.</figcaption>
+          </figure>
         </div>
       </section>
 

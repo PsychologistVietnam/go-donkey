@@ -1,9 +1,7 @@
-import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../map/JourneyMap";
 import JourneyPlanner from "./JourneyPlanner";
 import useJourneyPlanner from "./useJourneyPlanner";
 import { fullPlannedRoute, planStart, totalPlannedRouteKm } from "../../pages/journey/plannedRoute";
-import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import "./HomeJourneyMap.css";
 
 const plannedStepsPerDay = 1700;
@@ -15,8 +13,6 @@ const routeActivity = {
 };
 
 function HomeJourneyMap() {
-  const { pathname } = useLocation();
-  const language = getLanguageFromPath(pathname);
   const planner = useJourneyPlanner();
   const { selectedDistanceKm, planDay, planLocation, planPath, planProgress, planDate } = planner;
   const plannedDistanceKm = Math.round(Math.min(selectedDistanceKm, totalPlannedRouteKm));
@@ -26,10 +22,7 @@ function HomeJourneyMap() {
     <section className="home-journey-map" aria-labelledby="home-journey-map-title">
       <div className="home-journey-map__inner">
         <div className="home-journey-map__heading">
-          <div>
-            <p className="home-journey-map__eyebrow">Follow our footsteps</p>
-            <h2 id="home-journey-map-title">Follow the Journey</h2>
-          </div>
+          <h2 id="home-journey-map-title">Follow the Journey</h2>
           <p>Explore the planned route through Vietnam. Public live updates will appear here when the walk begins.</p>
         </div>
 
@@ -47,6 +40,8 @@ function HomeJourneyMap() {
               showLocationPopup={false}
             />
           </div>
+
+          <JourneyPlanner id="home-journey-plan-day" planner={planner} />
 
           <aside className="home-journey-map__overview" aria-labelledby="home-journey-overview-title">
             <div className="home-journey-map__overview-heading">
@@ -87,21 +82,8 @@ function HomeJourneyMap() {
                 <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
               </div>
             </dl>
-
-            <div className="home-journey-map__along-way">
-              <h4>Along the way</h4>
-              <ul>
-                <li>Walk through villages and meet local communities.</li>
-                <li>Visit schools and make space for mental health conversations.</li>
-                <li>Share stories from the road with permission.</li>
-              </ul>
-              <Link to={getLocalizedPath("visits", language)}>Explore visits <span aria-hidden="true">→</span></Link>
-            </div>
           </aside>
-
-          <JourneyPlanner id="home-journey-plan-day" planner={planner} />
         </div>
-
       </div>
     </section>
   );

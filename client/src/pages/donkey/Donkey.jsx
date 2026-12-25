@@ -7,7 +7,6 @@ import trailImage from "../../assets/images/donkey/rice-terraces-trail.png";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
-import communityImage from "../../assets/images/visits/community-gathering.webp";
 import dogCardImage from "../../assets/images/team/jean-louis-card.webp";
 import catCardImage from "../../assets/images/team/em-oi-main.png";
 import { getLocalizedPath } from "../../routing/paths";
@@ -309,11 +308,6 @@ function Donkey() {
 
       <AnimalStories />
 
-      <div className="donkey-page__principle" data-scroll-reveal>
-        <p>However, there is one principle that stands above everything else:</p>
-        <strong>Their well-being is more important than completing our journey.</strong>
-      </div>
-
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
           <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
@@ -370,26 +364,24 @@ function Donkey() {
         </div>
       </section>
 
-      <section className="donkey-page__cart" aria-labelledby="donkey-cart-title">
-        <div className="donkey-page__wrap donkey-page__cart-layout">
-          <div>
-            <h2 id="donkey-cart-title">Our Custom-Built Cart</h2>
-            <p>Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.</p>
-            <p>During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.</p>
-          </div>
-          <figure className="donkey-page__cart-photo">
-            <img src={cartImage} alt="The custom-built expedition cart with storage, suspension and supporting legs" loading="lazy" decoding="async" />
-          </figure>
+      <section className="donkey-page__cart-layout editorial-split editorial-split--bleed" aria-labelledby="donkey-cart-title">
+        <div>
+          <h2 id="donkey-cart-title">Our Custom-Built Cart</h2>
+          <p>Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.</p>
+          <p>During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.</p>
         </div>
-        <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
-          <h3>The cart includes several important features:</h3>
-          <ul>{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{name}</strong><span>{description}</span></div></li>)}</ul>
-          <div className="donkey-page__cart-note">
-            <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
-            <img src={trailImage} alt="" width="2172" height="724" loading="lazy" decoding="async" />
-          </div>
-        </div>
+        <figure className="donkey-page__cart-photo">
+          <img src={cartImage} alt="The custom-built expedition cart with storage, suspension and supporting legs" loading="lazy" decoding="async" />
+        </figure>
       </section>
+
+      <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
+        <ul aria-label="Cart features">{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{name}</strong><span>{description}</span></div></li>)}</ul>
+        <div className="donkey-page__cart-note">
+          <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
+          <img src={trailImage} alt="" width="2172" height="724" loading="lazy" decoding="async" />
+        </div>
+      </div>
 
       <div className="donkey-page__wrap donkey-page__practical">
         <section aria-labelledby="donkey-break-title" data-scroll-reveal>
@@ -413,13 +405,6 @@ function Donkey() {
           <p className="donkey-page__emphasis">We would rather take a longer route than expose her to unnecessary risks.</p>
         </section>
       </div>
-
-      <figure className="donkey-page__visit-divider" data-scroll-reveal>
-        <img src={communityImage} alt="People gathering together in a rural Vietnamese community" loading="lazy" decoding="async" />
-        <figcaption>
-          <span>Time on the road is also time spent with communities.</span>
-        </figcaption>
-      </figure>
 
       <section className="donkey-page__stay" aria-labelledby="donkey-stay-title">
         <div className="donkey-page__wrap donkey-page__stay-inner editorial-split">

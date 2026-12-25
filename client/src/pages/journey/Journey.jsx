@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
+import PageHero from "../../components/hero/PageHero";
 import JourneyPlanner from "../../components/journey/JourneyPlanner";
 import useJourneyPlanner from "../../components/journey/useJourneyPlanner";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
@@ -32,30 +33,22 @@ function Journey() {
 
   return (
     <article className="journey-page" aria-labelledby="journey-title">
-      <header className="journey-page__hero editorial-split editorial-split--bleed">
-        <div className="journey-page__hero-copy journey-page__reveal">
-          <h1 id="journey-title">Our Journey</h1>
-          <p className="journey-page__lead">
-            3,450 kilometres. One donkey. Countless encounters. One meaningful mission.
-          </p>
-          <p className="journey-page__introduction">
-            From southernmost to northernmost Vietnam, we plan to walk for mental
-            health awareness, suicide prevention and human connection.
-          </p>
-          <nav className="journey-page__hero-links" aria-label="Explore The Journey">
-            <a href="#journey-map-title">Map &amp; progress</a>
-            <a href="#journey-road-life-title">Communities</a>
-            <a href="#journey-follow-title">Follow along</a>
-          </nav>
-        </div>
-        <div className="journey-page__hero-image">
-          <img
-            src={roadImage}
-            alt="Houses lining a rural road in Mai Chau, Vietnam"
-            fetchPriority="high"
-          />
-        </div>
-      </header>
+      <PageHero
+        titleId="journey-title"
+        title="Our Journey"
+        lead="3,450 kilometres. One donkey. Countless encounters. One meaningful mission."
+        imageSrc={roadImage}
+        imageAlt="Houses lining a rural road in Mai Chau, Vietnam"
+        navLabel="Explore The Journey"
+        links={[
+          { href: "#journey-map-title", label: "Map & progress" },
+          { href: "#journey-road-life-title", label: "Communities" },
+          { href: "#journey-follow-title", label: "Follow along" },
+        ]}
+      >
+        From southernmost to northernmost Vietnam, we plan to walk for mental
+        health awareness, suicide prevention and human connection.
+      </PageHero>
 
       <section className="journey-page__map-section" aria-labelledby="journey-map-title">
         <div className="journey-page__wrap">
@@ -80,6 +73,7 @@ function Journey() {
                 <span className="journey-page__map-label">Planned route · Đất Mũi → Lũng Cú</span>
               </div>
             </div>
+            <JourneyPlanner id="journey-plan-day" planner={planner} />
             <aside className="journey-page__progress" aria-labelledby="journey-progress-title">
               <div className="journey-page__progress-heading">
                 <h3 id="journey-progress-title">Journey Overview</h3>
@@ -111,22 +105,21 @@ function Journey() {
                   <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
                 </div>
               </dl>
-              <div className="journey-page__progress-note">
-                <h4>Along the way</h4>
-                <ul>
-                  <li>Walk through villages and meet local communities.</li>
-                  <li>Visit schools when invited and make space for conversations about mental health.</li>
-                  <li>Share stories and moments from the road with permission.</li>
-                </ul>
-                <p>
-                  Our route may change with the weather, road conditions and our donkey&apos;s needs.
-                </p>
-                <Link to={getLocalizedPath("visits", language)}>
-                  Explore visits <span aria-hidden="true">→</span>
-                </Link>
-              </div>
             </aside>
-          <JourneyPlanner id="journey-plan-day" planner={planner} />
+            <div className="journey-page__progress-note">
+              <h3>Along the way</h3>
+              <ul>
+                <li>Walk through villages and meet local communities.</li>
+                <li>Visit schools when invited and make space for conversations about mental health.</li>
+                <li>Share stories and moments from the road with permission.</li>
+              </ul>
+              <p>
+                Our route may change with the weather, road conditions and our donkey&apos;s needs.
+              </p>
+              <Link to={getLocalizedPath("visits", language)}>
+                Explore visits <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

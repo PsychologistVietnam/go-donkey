@@ -14,17 +14,6 @@
   }
 }
 
-.journey-page__hero,
-.walk-page__hero,
-.hope-page__hero {
-  position: relative;
-  border-bottom: 1px solid var(--editorial-hero-rule);
-  background: var(--editorial-hero-surface);
-}
-
-
-
-
 .page {
   display: flex;
   align-items: center;

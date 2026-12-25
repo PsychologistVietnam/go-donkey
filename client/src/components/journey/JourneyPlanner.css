@@ -89,13 +89,13 @@
   border-radius: 999px;
   background: linear-gradient(to right,
     var(--journey-green) var(--journey-slider-progress),
-    #d7e2d5 var(--journey-slider-progress));
+    var(--journey-track, #d7e2d5) var(--journey-slider-progress));
 }
 
 .journey-planner__slider::-moz-range-track {
   height: 0.5rem;
   border-radius: 999px;
-  background: #d7e2d5;
+  background: var(--journey-track, #d7e2d5);
 }
 
 .journey-planner__slider::-moz-range-progress {

@@ -65,12 +65,27 @@ function ResizeMapOnOpen({ isVisible, bounds, verticalFocusOffset = 0 }) {
   return null;
 }
 
-function FollowPlanLocation({ position, zoom }) {
+function FollowPlanLocation({ position, zoom, start }) {
   const map = useMap();
 
   useEffect(() => {
-    map.setView(position, zoom, { animate: false });
-  }, [map, position, zoom]);
+    const follow = () => {
+      const center = map.project(position, zoom);
+      if (start) {
+        // Show the Mekong Delta above Đất Mũi, then ease back to the marker inland.
+        const size = map.getSize();
+        const northOfStart = map.project(start, zoom).y - center.y;
+        const offset = Math.max(0, size.y * 0.39 - northOfStart);
+        center.y -= offset;
+        center.x += Math.min(size.x * 0.12, offset * 0.8);
+      }
+      map.setView(map.unproject(center, zoom), zoom, { animate: false });
+    };
+
+    follow();
+    map.on("resize", follow);
+    return () => map.off("resize", follow);
+  }, [map, position, zoom, start]);
 
   return null;
 }
@@ -132,14 +147,20 @@ function JourneyMap({
           <VectorBaseLayer onReady={onVectorReady} onFailure={onVectorFailure} />
         )}
         {followLocationZoom != null && (
-          <FollowPlanLocation position={location.position} zoom={followLocationZoom} />
+          <FollowPlanLocation position={location.position} zoom={followLocationZoom} start={routeStart?.position} />
         )}
 
         {routePoints ? (
           <>
             {fullRoutePath?.length > 1 && <Polyline
               positions={fullRoutePath}
-              pathOptions={{ color: "#d5a92c", weight: 2.5, opacity: 0.9, dashArray: "7 7", lineCap: "butt" }}
+              pathOptions={{
+                color: followLocationZoom == null ? "#d5a92c" : "#a16b11",
+                weight: 2.5,
+                opacity: 0.9,
+                dashArray: "7 7",
+                lineCap: "butt",
+              }}
             />}
             {routePoints.length > 1 && <Polyline
               positions={routePoints}

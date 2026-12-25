@@ -6,6 +6,7 @@ import venueImage from "../../assets/images/visits/venue-house.webp";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import useJourneyReveal from "./useJourneyReveal";
+import "../../components/hero/PageHero.css";
 import "./Journey.css";
 import "./Visits.css";
 
@@ -82,33 +83,33 @@ function VisitInvitation({ type }) {
 
   return (
     <article ref={pageRef} className="journey-page visits-page visit-detail-page" aria-labelledby="visit-detail-title">
-      <header className="journey-page__hero visit-detail-page__hero editorial-split editorial-split--bleed">
-        <div className="journey-page__hero-copy">
-          <Link className="visits-page__breadcrumb" to={getLocalizedPath("visits", language)}>← All visits</Link>
-          <p className="visits-page__eyebrow">{invitation.eyebrow}</p>
+      <header className="page-hero visit-detail-page__hero editorial-split editorial-split--bleed">
+        <div className="page-hero__copy">
+          <div className="visit-detail-page__trail">
+            <Link className="visits-page__breadcrumb" to={getLocalizedPath("visits", language)}>← All visits</Link>
+            <p className="visits-page__eyebrow">{invitation.eyebrow}</p>
+          </div>
           <h1 id="visit-detail-title">{invitation.title}</h1>
-          <p className="journey-page__lead">{invitation.lead}</p>
-          <p className="journey-page__introduction">{invitation.introduction}</p>
+          <p className="page-hero__lead">{invitation.lead}</p>
+          <p className="page-hero__introduction">{invitation.introduction}</p>
           <a className="visit-detail-page__email" href={emailHref}>
             godonkey@gmail.com <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div className="journey-page__hero-image visit-detail-page__hero-image">
+        <div className="page-hero__image visit-detail-page__hero-image">
           <img src={invitation.image} alt={invitation.imageAlt} fetchPriority="high" />
         </div>
       </header>
 
-      <section className="visit-detail-page__information journey-page__wrap editorial-split" aria-labelledby="visit-detail-information-title">
-        <div className="journey-page__reveal">
+      <section className="visit-detail-page__information journey-page__wrap editorial-split journey-page__reveal" aria-labelledby="visit-detail-information-title">
+        <div>
           <p className="visits-page__section-label">Before you write</p>
           <h2 id="visit-detail-information-title">{invitation.heading}</h2>
         </div>
-        <div className="journey-page__reveal">
-          <ul>
-            {invitation.details.map((detail) => <li key={detail}>{detail}</li>)}
-          </ul>
-          <p className="visit-detail-page__note">{invitation.note}</p>
-        </div>
+        <ul>
+          {invitation.details.map((detail) => <li key={detail}>{detail}</li>)}
+        </ul>
+        <p className="visit-detail-page__note">{invitation.note}</p>
       </section>
 
       <section className="visit-detail-page__contact" aria-labelledby="visit-detail-contact-title">
@@ -116,8 +117,8 @@ function VisitInvitation({ type }) {
           <div>
             <p className="visits-page__section-label">Get in touch</p>
             <h2 id="visit-detail-contact-title">{invitation.contactTitle}</h2>
-            <p>{invitation.contactText}</p>
           </div>
+          <p>{invitation.contactText}</p>
           {type === "venue" ? (
             <button className="journey-page__button" type="button" onClick={() => dialogRef.current?.showModal()}>
               {invitation.action} <span aria-hidden="true">→</span>

@@ -110,7 +110,6 @@ function Donate() {
               </div>
               <span>{progress.toFixed(1)}% of goal</span>
             </div>
-            {isPreviewData && <p className="donate-page__preview-caption">The sample entries below are excluded from this total.</p>}
           </div>
         </div>
       </header>
@@ -170,11 +169,13 @@ function Donate() {
               <label><input type="checkbox" name="anonymous-publicly" /> Keep my name anonymous publicly</label>
             </fieldset>
             <button className="donate-page__submit" type="submit">Continue to donation <span aria-hidden="true">→</span></button>
-            <p className="donate-page__form-note">Checkout is not active yet. This form does not collect or charge payments.</p>
             {donationFeedback && <p className="donate-page__form-feedback" role="status">{donationFeedback}</p>}
           </form>
           <aside className="donate-page__hope-messages" aria-labelledby="donate-messages-title">
-            <h3 id="donate-messages-title">Messages of HOPE</h3>
+            <div className="donate-page__messages-heading">
+              <h2 id="donate-messages-title">Messages of HOPE</h2>
+              <span className="donate-page__preview-label">Preview messages</span>
+            </div>
             {hopeMessages.slice(0, 4).map((message) => <HopeMessageCard key={message.id} message={message} />)}
             <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>View all messages <span aria-hidden="true">→</span></button>
           </aside>
@@ -195,43 +196,43 @@ function Donate() {
       </dialog>
 
       <section className="donate-page__footsteps" aria-labelledby="donate-footsteps-title">
-        <div className="donate-page__wrap">
-            <header className="donate-page__footsteps-heading">
-              <i className="fa-solid fa-shoe-prints" aria-hidden="true" />
-              <h2 id="donate-footsteps-title">Every Kilometre Counts</h2>
-              <p>{formatNumber(journeyDistanceKm)} kilometres. One meaningful mission.</p>
-              <p>Sponsor our footsteps and help support suicide prevention in Vietnam.</p>
-            </header>
-            <fieldset className="donate-page__sponsorship-rates">
-              <legend>How much would you like to sponsor per kilometre?</legend>
-              <div className="donate-page__sponsorship-rate-grid">
-                {sponsorshipRates.map((rate) => (
-                  <label key={rate} className={sponsorshipRate === rate ? "is-selected" : ""}>
-                    <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSponsorshipRate(rate)} />
-                    <strong>{formatNumber(rate)}</strong><span>{fundraising.currency} / km</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <div className="donate-page__sponsorship-distance">
-              <div className="donate-page__sponsorship-distance-heading">
-                <label htmlFor="sponsorship-km">How many kilometres?</label>
-                <output htmlFor="sponsorship-km">{formatNumber(sponsorshipKm)} km</output>
-              </div>
-              <input id="sponsorship-km" type="range" min="50" max={journeyDistanceKm} step="50" value={sponsorshipKm} style={{ "--sponsorship-progress": `${((sponsorshipKm - 50) / (journeyDistanceKm - 50)) * 100}%` }} onChange={(event) => setSponsorshipKm(Number(event.target.value))} />
-              <div className="donate-page__sponsorship-presets">
-                {sponsorshipDistances.map((distance) => (
-                  <button key={distance} type="button" aria-pressed={sponsorshipKm === distance} onClick={() => setSponsorshipKm(distance)}>{formatNumber(distance)} km</button>
-                ))}
-              </div>
+        <div className="donate-page__wrap donate-page__footsteps-layout">
+          <header className="donate-page__footsteps-heading">
+            <h2 id="donate-footsteps-title">Every Kilometre Counts</h2>
+            <p>{formatNumber(journeyDistanceKm)} kilometres. One meaningful mission.</p>
+            <p>Sponsor our footsteps and help support suicide prevention in Vietnam.</p>
+          </header>
+          <fieldset className="donate-page__sponsorship-rates">
+            <legend>How much would you like to sponsor per kilometre?</legend>
+            <div className="donate-page__sponsorship-rate-grid">
+              {sponsorshipRates.map((rate) => (
+                <label key={rate} className={sponsorshipRate === rate ? "is-selected" : ""}>
+                  <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSponsorshipRate(rate)} />
+                  <strong>{formatNumber(rate)}</strong><span>{fundraising.currency} / km</span>
+                </label>
+              ))}
             </div>
+          </fieldset>
+          <div className="donate-page__sponsorship-distance">
+            <div className="donate-page__sponsorship-distance-heading">
+              <label htmlFor="sponsorship-km">How many kilometres?</label>
+              <output htmlFor="sponsorship-km">{formatNumber(sponsorshipKm)} km</output>
+            </div>
+            <input id="sponsorship-km" type="range" min="50" max={journeyDistanceKm} step="50" value={sponsorshipKm} style={{ "--sponsorship-progress": `${((sponsorshipKm - 50) / (journeyDistanceKm - 50)) * 100}%` }} onChange={(event) => setSponsorshipKm(Number(event.target.value))} />
+            <div className="donate-page__sponsorship-presets">
+              {sponsorshipDistances.map((distance) => (
+                <button key={distance} type="button" aria-pressed={sponsorshipKm === distance} onClick={() => setSponsorshipKm(distance)}>{formatNumber(distance)} km</button>
+              ))}
+            </div>
+          </div>
+          <div className="donate-page__sponsorship-result">
             <div className="donate-page__sponsorship-total">
               <span>Total sponsorship</span>
               <strong>{formatNumber(sponsorshipTotal)} {fundraising.currency}</strong>
               <small>{formatNumber(sponsorshipRate)} {fundraising.currency} × {formatNumber(sponsorshipKm)} km</small>
             </div>
             <button className="donate-page__sponsorship-apply" type="button" onClick={useSponsorshipAmount}>Use this amount in the donation form <span aria-hidden="true">→</span></button>
-            <p className="donate-page__sponsorship-note">This calculator estimates an amount only. No payment is processed here.</p>
+          </div>
         </div>
       </section>
 
@@ -269,7 +270,15 @@ function Donate() {
         {visibleDonations.length > 0 ? (
           <div className="donate-page__table-scroll" role="region" aria-label={isPreviewData ? "Preview donations" : "Published donations"} tabIndex={0}>
             <table className="donate-page__table">
-              <thead><tr><th scope="col">Supporter</th><th scope="col">Type</th><th scope="col">Date</th><th scope="col">Amount</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Supporter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Date</th>
+                  <th scope="col" className="donate-page__table-amount">Amount</th>
+                  {isPreviewData && <th scope="col">Status</th>}
+                </tr>
+              </thead>
               <tbody>
                 {visibleDonations.map((donation) => (
                   <tr key={donation.id}>
@@ -277,6 +286,7 @@ function Donate() {
                     <td>{donation.type === "organization" ? "Organization" : "Individual"}</td>
                     <td><time dateTime={donation.date}>{formatDate(donation.date)}</time></td>
                     <td className="donate-page__table-amount">{formatNumber(donation.amount)} {fundraising.currency}</td>
+                    {isPreviewData && <td><span className="donate-page__preview-label">Preview entry</span></td>}
                   </tr>
                 ))}
               </tbody>

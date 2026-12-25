@@ -62,7 +62,7 @@ function Hope() {
             <span className="hope-page__hero-subtitle">A Free Crisis Hotline for Locals.</span>
           </h1>
           <p className="hope-page__hero-lead">Because everyone deserves to be heard. Every life matters.</p>
-          <p>GoDonkey is more than a walking expedition through Vietnam. Behind every kilometre we walk is a meaningful mission: supporting HOPE, a suicide prevention hotline dedicated to making mental health support more accessible throughout Vietnam.</p>
+          <p>GoDonkey is more than a walking expedition through Vietnam. Behind every kilometre we walk is a meaningful mission: supporting&nbsp;HOPE, a suicide prevention hotline dedicated to making mental health support more accessible throughout&nbsp;Vietnam.</p>
           <strong className="hope-page__hero-close">Together, we want to change that.</strong>
           <div className="hope-page__actions">
             <ExternalLink className="hope-page__button" href={hopeDonations}>Donate to HOPE</ExternalLink>
@@ -82,22 +82,24 @@ function Hope() {
           <div className="hope-page__intro-heading">
             <h2 id="hope-about-title">What Is HOPE?</h2>
             <p>Sometimes, having someone who truly listens can make an important difference.</p>
-            <figure className="hope-page__intro-photo">
-              <img src={listeningPhoto} alt="Asian woman wearing a headset in an office" loading="lazy" decoding="async" />
-            </figure>
           </div>
+          <figure className="hope-page__intro-photo">
+            <img src={listeningPhoto} alt="Asian woman wearing a headset in an office" loading="lazy" decoding="async" />
+          </figure>
           <div className="hope-page__intro-copy">
             <p>Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.</p>
             <p><strong>HOPE</strong> is a suicide prevention initiative in Vietnam, offering a listening ear to people experiencing emotional distress, loneliness, overwhelming difficulties or suicidal thoughts.</p>
             <p>Through its hotline and dedicated volunteers, HOPE aims to provide a safe, compassionate and non-judgmental space where people can talk about what they are going through.</p>
-            <div className="hope-page__hotline-note">
-              <i className="fa-solid fa-headset" aria-hidden="true" />
-              <div>
-                <h3>HOPE Hotline</h3>
-                <p>A safe space to talk, listen and find support.</p>
+            <div className="hope-page__actions">
+              <div className="hope-page__hotline-note">
+                <i className="fa-solid fa-headset" aria-hidden="true" />
+                <div>
+                  <h3>HOPE Hotline</h3>
+                  <p>A safe space to talk, listen and find support.</p>
+                </div>
               </div>
+              <ExternalLink className="hope-page__button" href={hopeWebsite}>Learn more about HOPE</ExternalLink>
             </div>
-            <ExternalLink className="hope-page__button hope-page__intro-link" href={hopeWebsite}>Learn more about HOPE</ExternalLink>
           </div>
           <div className="hope-page__objectives">
             <h3>Five Core Objectives</h3>
@@ -114,7 +116,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__dream" aria-labelledby="hope-dream-title">
-        <div className="hope-page__wrap hope-page__dream-layout editorial-split">
+        <div className="hope-page__dream-layout editorial-split">
           <div className="hope-page__dream-vision">
             <span>Our ambition</span>
             <strong>24/7</strong>
@@ -125,14 +127,14 @@ function Hope() {
             <p>Emotional distress does not follow office hours. For some people, the most difficult moments happen in the middle of the night, when friends and family are asleep and professional services may not be available.</p>
             <p>Our ambition is to make the HOPE suicide prevention hotline available around the clock, every single day of the year. To achieve this, we need more trained volunteers, appropriate supervision, reliable technology, financial resources and long-term support.</p>
             <p>We believe that financial circumstances should never be the reason someone has nobody to talk to.</p>
+            <div className="hope-page__service-note" role="note">
+              <p><strong>Need support now?</strong> The 24/7 service is a goal, not the current operating schedule. Check <ExternalLink href={hopeWebsite}>HOPE’s official website</ExternalLink> for current hours and contact options. If someone is in immediate danger, contact local emergency services or the nearest hospital.</p>
+            </div>
           </div>
-        </div>
-        <div className="hope-page__wrap hope-page__service-note" role="note">
-          <p><strong>Need support now?</strong> The 24/7 service is a goal, not the current operating schedule. Check <ExternalLink href={hopeWebsite}>HOPE’s official website</ExternalLink> for current hours and contact options. If someone is in immediate danger, contact local emergency services or the nearest hospital.</p>
         </div>
       </section>
 
-      <section className="hope-page__reach hope-page__wrap editorial-split" aria-labelledby="hope-reach-title">
+      <section className="hope-page__reach editorial-split editorial-split--bleed" aria-labelledby="hope-reach-title">
         <figure className="hope-page__portrait">
           <img src={communityPhoto} alt="A HOPE team member spending time with a child at a community activity" loading="lazy" decoding="async" />
           <figcaption>Photo: HOPE Vietnam</figcaption>
@@ -151,15 +153,22 @@ function Hope() {
         <div className="hope-page__wrap hope-page__schools-inner">
           <div className="hope-page__schools-intro editorial-split">
             <h2 id="hope-schools-title">Bringing Mental Health Into Schools</h2>
+            <figure className="hope-page__schools-photo">
+              <img
+                src={educationPhoto}
+                width="1254"
+                height="956"
+                alt="HOPE Vietnam representatives in front of an event screen naming the Psychology Science Club at the University of Da Nang"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>HOPE Vietnam with the Psychology Science Club, School of Medicine and Pharmacy, University of Da Nang.</figcaption>
+            </figure>
             <div>
               <p>Young people are at the heart of our mission. Academic pressure, family expectations, social isolation, bullying, relationship difficulties and uncertainty about the future can all affect students’ emotional well-being.</p>
               <p>Throughout our expedition, we aim to visit schools across Vietnam, particularly those in rural and underserved areas. We offer free educational presentations of approximately one hour for students in Year 10 and above.</p>
             </div>
           </div>
-          <figure className="hope-page__schools-photo">
-            <img src={educationPhoto} alt="HOPE Vietnam representatives in front of an event screen naming the Psychology Science Club at the University of Da Nang" loading="lazy" decoding="async" />
-            <figcaption>HOPE Vietnam with the Psychology Science Club, School of Medicine and Pharmacy, University of Da Nang.</figcaption>
-          </figure>
           <div className="hope-page__schools-details editorial-split">
             <div>
               <h3>Our school presentations focus on</h3>
