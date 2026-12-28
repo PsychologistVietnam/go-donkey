@@ -882,5 +882,9 @@
   "Organization 03": "Organisatie 03",
   "Supporter 01": "Donateur 01",
   "Supporter 02": "Donateur 02",
-  "Supporter 03": "Donateur 03"
+  "Supporter 03": "Donateur 03",
+  "World Wide": "Wereldwijd",
+  "Where are you donating from?": "Vanwaar doneer je?",
+  "Close region picker": "Regiokeuze sluiten",
+  "Donation region: {region}": "Donatieregio: {region}"
 }

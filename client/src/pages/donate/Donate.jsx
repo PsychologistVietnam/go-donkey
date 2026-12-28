@@ -8,6 +8,11 @@ const amountOptions = [100_000, 250_000, 500_000];
 const sponsorshipRates = [500, 1_000, 2_000, 5_000, 10_000, 20_000];
 const sponsorshipDistances = [50, 100, 500, 3_450];
 const journeyDistanceKm = 3_450;
+const donationRegions = [
+  { id: "vietnam", label: "Vietnam", icon: "fa-location-dot" },
+  { id: "worldwide", label: "World Wide", icon: "fa-globe" },
+];
+const paymentUnavailable = "Online giving is not available yet. No payment was made.";
 const hopeMessages = [
   { id: "message-1", text: "For everyone who is struggling. You are not alone.", author: "Duc Anh 1", createdAt: "2026-12-01T09:30:00+07:00" },
   { id: "message-2", text: "Wishing you a safe journey. Keep making a difference.", author: "Anonymous", createdAt: "2026-12-02T14:15:00+07:00" },
@@ -37,6 +42,7 @@ function Donate() {
   const formatDate = (value) => dateFormatter.format(new Date(value));
   const { hash, search } = useLocation();
   const givingFormRef = useRef(null);
+  const regionDialogRef = useRef(null);
   const messagesDialogRef = useRef(null);
   const messagesTriggerRef = useRef(null);
   const donations = fundraising.publishedDonations;
@@ -50,6 +56,7 @@ function Donate() {
   const [sponsorshipKm, setSponsorshipKm] = useState(2_850);
   const [isOrganisation, setIsOrganisation] = useState(false);
   const [donationFeedback, setDonationFeedback] = useState("");
+  const [donationRegion, setDonationRegion] = useState(null);
   const hasPublishedDonations = donations.length > 0;
   const isPreviewData = !hasPublishedDonations;
   const ledgerDonations = isPreviewData ? previewDonations : donations;
@@ -85,20 +92,31 @@ function Donate() {
       return second.date.localeCompare(first.date);
     });
 
+  function scrollToGivingForm() {
+    givingFormRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+  }
+
+  function selectDonationRegion(region) {
+    setDonationRegion(region);
+    regionDialogRef.current?.close();
+    setDonationFeedback(paymentUnavailable);
+  }
+
   function handleDonationSubmit(event) {
     event.preventDefault();
     if (amountChoice === "custom" && Number(customAmount) < 1_000) {
       setDonationFeedback("Enter an amount of at least 1.000 VND.");
       return;
     }
-    setDonationFeedback("Online giving is not available yet. No payment was made.");
+    setDonationFeedback("");
+    regionDialogRef.current?.showModal();
   }
 
   function useSponsorshipAmount() {
     setAmountChoice("custom");
     setCustomAmount(String(sponsorshipTotal));
     setDonationFeedback("");
-    givingFormRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    scrollToGivingForm();
   }
 
   return (
@@ -109,7 +127,9 @@ function Donate() {
             <span className="donate-page__eyebrow">{t("Support HOPE")}</span>
             <h1 id="donate-title">{t("Every gift helps hope go further.")}</h1>
             <p>{t("Your support helps Go Donkey raise awareness for mental health and support the HOPE Suicide Prevention Hotline in Vietnam.")}</p>
-            <a className="donate-page__hero-button" href="#donate-form">{t("Donate now") + " "}<span aria-hidden="true">↓</span></a>
+            <a className="donate-page__hero-button" href="#donate-form">
+              {t("Donate now")} <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
           <div className="donate-page__total" aria-label={t("Public fundraising summary")}>
@@ -153,6 +173,9 @@ function Donate() {
           <form className="donate-page__giving-form" ref={givingFormRef} onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
             <h2 id="donate-giving-title">{t("Make a Donation")}</h2>
             <p>{t("Every gift helps HOPE go further.")}</p>
+            {donationRegion && (
+              <p className="donate-page__region-summary">{t("Donation region: {region}", { region: t(donationRegion.label) })}</p>
+            )}
             <fieldset>
               <legend>{t("Donation amount (")}{fundraising.currency})</legend>
               <div className="donate-page__amount-options">
@@ -183,7 +206,7 @@ function Donate() {
               <label><input type="radio" name="message-visibility" value="public" />{" " + t("Publish my message on the website")}</label>
               <label><input type="checkbox" name="anonymous-publicly" />{" " + t("Keep my name anonymous publicly")}</label>
             </fieldset>
-            <button className="donate-page__submit" type="submit">{t("Continue to donation") + " "}<span aria-hidden="true">→</span></button>
+            <button className="donate-page__submit" type="submit" aria-haspopup="dialog">{t("Continue to donation") + " "}<span aria-hidden="true">→</span></button>
             {donationFeedback && <p className="donate-page__form-feedback" role="status">{t(donationFeedback)}</p>}
           </form>
           <aside className="donate-page__hope-messages" aria-labelledby="donate-messages-title">
@@ -197,8 +220,24 @@ function Donate() {
         </div>
       </section>
 
-      <dialog className="donate-page__messages-dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
-        <div className="donate-page__messages-dialog-heading">
+      <dialog className="donate-page__dialog donate-page__region-dialog" ref={regionDialogRef} aria-labelledby="donate-region-title">
+        <div className="donate-page__dialog-heading">
+          <h2 id="donate-region-title">{t("Where are you donating from?")}</h2>
+          <button type="button" aria-label={t("Close region picker")} onClick={() => regionDialogRef.current?.close()}>×</button>
+        </div>
+        <div className="donate-page__region-options">
+          {donationRegions.map((region) => (
+            <button key={region.id} className="donate-page__region-option" type="button" onClick={() => selectDonationRegion(region)}>
+              <i className={`fa-solid ${region.icon}`} aria-hidden="true" />
+              <span>{t(region.label)}</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </dialog>
+
+      <dialog className="donate-page__dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
+        <div className="donate-page__dialog-heading">
           <div>
             <h2 id="donate-all-messages-title">{t("Messages of HOPE")}</h2>
             <p>{t("Example messages. Public messages will appear here when submissions are available.")}</p>

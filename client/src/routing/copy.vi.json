@@ -882,5 +882,9 @@
   "Organization 03": "Tổ chức 03",
   "Supporter 01": "Nhà tài trợ 01",
   "Supporter 02": "Nhà tài trợ 02",
-  "Supporter 03": "Nhà tài trợ 03"
+  "Supporter 03": "Nhà tài trợ 03",
+  "World Wide": "Quốc tế",
+  "Where are you donating from?": "Bạn quyên góp từ đâu?",
+  "Close region picker": "Đóng phần chọn khu vực",
+  "Donation region: {region}": "Khu vực quyên góp: {region}"
 }
