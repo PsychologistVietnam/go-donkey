@@ -178,7 +178,9 @@ function YouTubePlayer({ videoId, videoUrl }) {
 function VideoArchive() {
   const { locale } = useParams();
   const [searchParams] = useSearchParams();
-  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(
+    () => videoPosts.find((video) => !video.isDemo && video.id === searchParams.get("video")) ?? null,
+  );
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);

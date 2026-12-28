@@ -20,12 +20,44 @@
   min-width: 0;
 }
 
+.inquiry-fields {
+  display: contents;
+}
+
+.inquiry-feedback:empty {
+  display: none;
+}
+
 .editorial-split--bleed {
   width: 100%;
   padding-inline: max(
     var(--page-gutter),
     calc((100% - var(--editorial-content-width)) / 2 + var(--page-gutter))
   );
+}
+
+.editorial-trail-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #284e32;
+}
+
+.editorial-trail-divider img {
+  display: block;
+  width: clamp(13rem, 20vw, 24rem);
+  max-width: 50%;
+  height: auto;
+}
+
+.editorial-trail-divider::before,
+.editorial-trail-divider::after {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform: translateY(0.35rem);
+  content: "";
 }
 
 @media (max-width: 900px) {

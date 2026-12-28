@@ -3,7 +3,7 @@
   --contact-deep: #173b29;
   --contact-ink: #273b2d;
   --contact-muted: #526357;
-  --contact-soft: #e8eee6;
+  --contact-soft: #f7f8ed;
   --contact-rule: #cbd7c8;
   --contact-accent: #b58a37;
   --contact-highlight: #f2d875;
@@ -48,10 +48,6 @@
 .contact-page__hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 24% at 0 94%, rgba(218, 231, 206, 0.68) 0 68%, transparent 69%),
-    radial-gradient(ellipse 78% 30% at 100% 100%, rgba(224, 234, 211, 0.76) 0 68%, transparent 69%),
-    linear-gradient(180deg, #f8f9ef 0%, #f6f7eb 65%, #eef2e2 100%);
 }
 
 .contact-page__hero-layout {
@@ -60,33 +56,11 @@
   row-gap: 2.8rem;
   align-items: start;
   padding-top: clamp(4rem, 5vw, 6rem);
-  padding-bottom: clamp(4rem, 5vw, 6rem);
+  padding-bottom: clamp(1.2rem, 2vw, 2.4rem);
 }
 
 .contact-page__hero-copy {
   min-width: 0;
-}
-
-.contact-page .contact-page__eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
-  width: 100%;
-  margin-bottom: 1.4rem;
-  color: var(--contact-deep);
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.contact-page__eyebrow::before,
-.contact-page__eyebrow::after {
-  flex: 1;
-  height: 1px;
-  background: var(--contact-forest);
-  content: "";
 }
 
 .contact-page__hero h1 {
@@ -118,7 +92,7 @@
   text-wrap: balance;
 }
 
-.contact-page__hero-copy > p:not(.contact-page__hero-lead):not(.contact-page__eyebrow) {
+.contact-page__hero-copy > p:not(.contact-page__hero-lead) {
   color: var(--contact-muted);
   font-size: 1.6rem;
   line-height: 1.6;
@@ -250,18 +224,11 @@
   transform: translateX(3px);
 }
 
-.contact-page__invitations-area {
-  background:
-    radial-gradient(ellipse 75% 35% at 0 0, rgba(222, 232, 209, 0.65), transparent 75%),
-    radial-gradient(ellipse 85% 40% at 100% 100%, rgba(227, 235, 213, 0.72), transparent 75%),
-    #f7f8ed;
-}
-
 .contact-page__invitations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 3vw, 3.2rem);
-  padding-top: clamp(3rem, 5vw, 6rem);
+  padding-top: clamp(1.2rem, 2vw, 2.4rem);
   padding-bottom: clamp(4rem, 6vw, 7rem);
   scroll-margin-top: 8rem;
 }
@@ -378,11 +345,6 @@
 
 .contact-page__message h2 {
   font-size: clamp(2.6rem, 2.6vw, 3.6rem);
-}
-
-.contact-page__message > p {
-  margin-top: 0.8rem;
-  color: var(--contact-muted);
 }
 
 .contact-page__form {

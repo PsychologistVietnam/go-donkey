@@ -26,7 +26,8 @@
     "express-rate-limit": "^8.7.5",
     "jose": "^6.2.18",
     "multer": "^2.5.0",
-    "mysql2": "^3.26.6"
+    "mysql2": "^3.26.6",
+    "nodemailer": "^11.4.1"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",

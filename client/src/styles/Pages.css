@@ -92,24 +92,196 @@
   display: block;
   min-height: 0;
   padding: 0;
+  background: #faf7ef;
 }
 
 .stories-page__content {
   padding: clamp(2.8rem, 3.4vw, 4.4rem) var(--page-gutter) 8rem;
 }
 
-.stories-page__content > .stories-page__collection:first-child {
-  margin-top: 0;
-}
-
-.stories-page__collection {
-  margin-top: 7rem;
+.stories-page__landing-heading {
+  margin-bottom: 3.6rem;
   text-align: left;
 }
 
-.stories-page__collection + .stories-page__collection {
-  padding-top: 7rem;
+.stories-page__landing-heading h1 {
+  margin: 0;
+  color: #1f2a20;
+  font-size: clamp(4rem, 4.6vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+
+.stories-page__landing-heading h1::after {
+  display: block;
+  width: 5rem;
+  height: 2px;
+  margin-top: 1rem;
+  background: #a85d24;
+  content: "";
+}
+
+.stories-page__landing-heading p {
+  margin: 0.8rem 0 0;
+  color: #647166;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.stories-page__landing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(3rem, 4vw, 6rem);
+}
+
+.stories-page__landing-grid > .stories-page__collection {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  min-width: 0;
+  text-align: left;
+}
+
+.stories-page__landing-grid .stories-page__collection-heading {
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #cad4c8;
+}
+
+.stories-page__landing-grid .stories-page__collection-heading h2 {
+  margin-bottom: 0.2rem;
+  font-size: clamp(2.6rem, 2.3vw, 3.2rem);
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.stories-page__landing-grid .stories-page__collection-heading p {
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.stories-page__landing-grid .stories-page__view-all {
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.stories-page__landing-grid .stories-page__collection-grid {
+  display: block;
+}
+
+.stories-page__landing-grid .stories-page__card--featured .stories-page__image-wrap {
+  aspect-ratio: 2.65;
+  max-height: 28rem;
+}
+
+.stories-page__landing-grid .stories-page__card--featured .stories-page__card-copy {
+  padding-top: 1.2rem;
+}
+
+.stories-page__landing-grid .stories-page__card--featured h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.3rem, 2.1vw, 3rem);
+  line-height: 1.15;
+}
+
+.stories-page__landing-grid .stories-page__card--featured p {
+  font-size: 1.45rem;
+  line-height: 1.45;
+}
+
+.stories-page__card-action {
+  display: block;
+  margin-top: 0.6rem;
+  color: #8b481b;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.stories-page__landing-grid .stories-page__image-wrap {
+  position: relative;
+}
+
+.stories-page__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  translate: -50% -50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(28, 43, 31, 0.48);
+  color: #fff;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.stories-page__play i {
+  margin-left: 0.25rem;
+  font-size: 1.8rem;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__play {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__play i {
+  font-size: 1.2rem;
+}
+
+.stories-page__landing-grid .stories-page__small-list {
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
   border-top: 1px solid #cad4c8;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__card {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #cad4c8;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__card-link {
+  display: grid;
+  grid-template-columns: minmax(0, min(32%, 18rem)) minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__card-copy {
+  padding-top: 0;
+}
+
+.stories-page__small-list .stories-page__card-copy:only-child {
+  grid-column: 1 / -1;
+}
+
+.stories-page__landing-grid .stories-page__small-list .stories-page__image-wrap {
+  aspect-ratio: 16 / 9;
+}
+
+.stories-page__landing-grid .stories-page__small-list h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.85rem;
+  line-height: 1.18;
+  text-align: left;
+}
+
+.stories-page__landing-grid .stories-page__small-list p {
+  font-size: 1.35rem;
+  line-height: 1.45;
 }
 
 .stories-page__collection-heading {
@@ -1107,6 +1279,24 @@ a.stories-page__card-link:hover h3 {
   text-underline-offset: 0.3rem;
 }
 
+@media (max-width: 900px),
+       (900px < width <= 1400px) and (any-pointer: coarse) {
+  .stories-page__landing-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(3.2rem, 4vw, 5.6rem);
+  }
+
+  .stories-page__landing-grid > .stories-page__collection {
+    display: block;
+    grid-row: auto;
+  }
+
+  .stories-page__landing-grid .stories-page__small-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
 @media (max-width: 900px) {
   .stories-page__collection-grid {
     grid-template-columns: 1fr;
@@ -1175,14 +1365,6 @@ a.stories-page__card-link:hover h3 {
 
   .page__description {
     font-size: 1.5rem;
-  }
-
-  .stories-page__collection {
-    margin-top: 5.6rem;
-  }
-
-  .stories-page__collection + .stories-page__collection {
-    padding-top: 5.6rem;
   }
 
   .stories-page__collection-heading,

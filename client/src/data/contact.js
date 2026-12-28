@@ -1,1 +1,1 @@
-export const contactEmail = "info@godonkey.org";
+export { contactEmail, contactTopics } from "../../../shared/contact.js";

@@ -3,18 +3,27 @@ import { getLocalizedPath } from "../../routing/paths";
 import { usePosts } from "./usePosts";
 import { videoPosts } from "./videoPosts";
 
-function StoryCard({ item, featured = false, priority = false, to }) {
+function StoryCard({ item, featured = false, priority = false, to, video = false }) {
   const content = (
     <>
       {item.image && (
         <div className="stories-page__image-wrap">
           <img src={item.image} alt={item.imageAlt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
+          {video && (
+            <span className="stories-page__play" aria-hidden="true">
+              <i className="fa-solid fa-play" />
+            </span>
+          )}
         </div>
       )}
       <div className="stories-page__card-copy">
-        <span className="stories-page__category">{item.category}</span>
         <h3>{item.title}</h3>
         <p>{item.excerpt}</p>
+        {to && (
+          <span className="stories-page__card-action">
+            {video ? (item.youtubeUrl ? "Watch video" : "View preview") : "Read story"} <span aria-hidden="true">›</span>
+          </span>
+        )}
       </div>
     </>
   );
@@ -49,14 +58,14 @@ function StoryCollectionLoading() {
       <div className="stories-page__collection-grid" aria-hidden="true">
         {placeholderCard(true)}
         <div className="stories-page__small-list">
-          {[0, 1, 2].map((index) => <div key={index}>{placeholderCard()}</div>)}
+          {placeholderCard()}
         </div>
       </div>
     </div>
   );
 }
 
-function StoryCollection({ id, title, description, items, viewAllLabel, viewAllPath, getItemPath, priority = false, loading = false, error = null }) {
+function StoryCollection({ id, title, description, items, viewAllPath, getItemPath, priority = false, loading = false, error = null, video = false }) {
   return (
     <section className="stories-page__collection" aria-labelledby={`${id}-heading`}>
       <div className="stories-page__collection-heading">
@@ -64,67 +73,58 @@ function StoryCollection({ id, title, description, items, viewAllLabel, viewAllP
           <h2 id={`${id}-heading`}>{title}</h2>
           <p>{description}</p>
         </div>
-        {viewAllPath ? (
-          <Link className="stories-page__view-all" to={viewAllPath}>
-            {viewAllLabel} <span aria-hidden="true">↗</span>
-          </Link>
-        ) : (
-          <a className="stories-page__view-all" href={`#${id}-items`}>
-            {viewAllLabel} <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <Link className="stories-page__view-all" to={viewAllPath} aria-label={`View all ${title.toLowerCase()}`}>
+          View all <span aria-hidden="true">›</span>
+        </Link>
       </div>
       {loading ? <StoryCollectionLoading /> : error ? <p role="alert">{error}</p> : items.length > 0 ? <div className="stories-page__collection-grid" id={`${id}-items`}>
-        <StoryCard item={items[0]} featured priority={priority} to={getItemPath?.(items[0])} />
+        <StoryCard item={items[0]} featured priority={priority} to={getItemPath(items[0])} video={video} />
         <div className="stories-page__small-list">
           {items.slice(1).map((item) => (
-            <StoryCard item={item} key={item.id} to={getItemPath?.(item)} />
+            <StoryCard item={item} key={item.id} to={getItemPath(item)} video={video} />
           ))}
         </div>
-      </div> : <p>No stories have been published yet.</p>}
+      </div> : <p>{video ? "No video diaries are available yet." : "No stories have been published yet."}</p>}
     </section>
   );
 }
 
 function Blog() {
   const { locale } = useParams();
-  const { posts, loading, error } = usePosts(1, 4);
+  const { posts, loading, error } = usePosts(1, 2);
+  const videoArchivePath = getLocalizedPath("stories/videos", locale);
 
   return (
-    <section className="page stories-page stories-page--landing" aria-label="Blog & Video">
+    <section className="page stories-page stories-page--landing" aria-labelledby="blog-landing-title">
       <div className="page__container stories-page__content">
-        <StoryCollection
-          id="latest-posts"
-          priority
-          title="Latest Blog Posts"
-          description="Notes on the road ahead and the connections that make it meaningful."
-          items={posts}
-          loading={loading}
-          error={error}
-          viewAllLabel="View All Posts"
-          viewAllPath={getLocalizedPath("stories/blog", locale)}
-          getItemPath={(item) => getLocalizedPath(`stories/blog/${item.slug}`, locale)}
-        />
+        <header className="stories-page__landing-heading">
+          <h1 id="blog-landing-title">Blog &amp; Video</h1>
+          <p>Stories from the road, and the moments that make it meaningful.</p>
+        </header>
 
-        <StoryCollection
-          id="video-diaries"
-          title="Video Diaries"
-          description="Short visual stories from the Go Donkey journey."
-          items={videoPosts.filter((item) => !item.isDemo)}
-          viewAllLabel="View All Videos"
-          viewAllPath={getLocalizedPath("stories/videos", locale)}
-          getItemPath={() => getLocalizedPath("stories/videos", locale)}
-        />
+        <div className="stories-page__landing-grid">
+          <StoryCollection
+            id="latest-posts"
+            priority
+            title="Latest blog posts"
+            description="Notes on the road ahead and the connections that make it meaningful."
+            items={posts}
+            loading={loading}
+            error={error}
+            viewAllPath={getLocalizedPath("stories/blog", locale)}
+            getItemPath={(item) => getLocalizedPath(`stories/blog/${item.slug}`, locale)}
+          />
 
-        <section className="stories-page__cta" aria-labelledby="stories-journey-heading">
-          <div>
-            <h2 id="stories-journey-heading">Follow the journey behind the stories</h2>
-            <p>See where we plan to walk and why we are taking this path.</p>
-          </div>
-          <Link className="page__button" to={getLocalizedPath("journey", locale)}>
-            Our Journey
-          </Link>
-        </section>
+          <StoryCollection
+            id="video-diaries"
+            title="Video diaries"
+            video
+            description="Short visual stories from the Go Donkey journey."
+            items={videoPosts.filter((item) => !item.isDemo)}
+            viewAllPath={videoArchivePath}
+            getItemPath={(item) => `${videoArchivePath}?video=${encodeURIComponent(item.id)}`}
+          />
+        </div>
       </div>
     </section>
   );

@@ -5,13 +5,12 @@ import heroLogo from "../../assets/images/hope/logo1.png";
 import educationPhoto from "../../assets/images/hope/education.jpg";
 import communityPhoto from "../../assets/images/hope/team.jpg";
 import villageDonkeyPhoto from "../../assets/images/hope/village-donkey.jpg";
+import TrailDivider from "../../components/TrailDivider";
 import "./Hope.css";
 
 const hopeWebsite = "https://hyvongsong.com/en/";
 const hopeDonations = "https://hyvongsong.com/en/donate-2/";
-const hopeVolunteers = "https://hyvongsong.com/en/career-opportunities/";
 const listeningPhoto = "https://images.pexels.com/photos/7709191/pexels-photo-7709191.jpeg?auto=compress&cs=tinysrgb&w=1200";
-const supportLandscapePhoto = "https://images.pexels.com/photos/6713508/pexels-photo-6713508.jpeg?auto=compress&cs=tinysrgb&w=1800";
 
 const objectives = [
   { icon: "fa-users", title: "Making emotional support accessible", detail: "to everyone." },
@@ -151,8 +150,14 @@ function Hope() {
 
       <section className="hope-page__schools" aria-labelledby="hope-schools-title">
         <div className="hope-page__wrap hope-page__schools-inner">
-          <div className="hope-page__schools-intro editorial-split">
+          <div className="hope-page__schools-intro">
             <h2 id="hope-schools-title">Bringing Mental Health Into Schools</h2>
+            <p>Young people are at the heart of our mission. Academic pressure, family expectations, social isolation, bullying, relationship difficulties and uncertainty about the future can all affect students’ emotional well-being.</p>
+            <p>Throughout our expedition, we aim to visit schools across Vietnam, particularly those in rural and underserved areas. We offer free educational presentations of approximately one hour for students in Year 10 and above.</p>
+            <h3>Our school presentations focus on</h3>
+            <ul className="hope-page__rule-list hope-page__schools-topics">{schoolTopics.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div>
             <figure className="hope-page__schools-photo">
               <img
                 src={educationPhoto}
@@ -164,16 +169,6 @@ function Hope() {
               />
               <figcaption>HOPE Vietnam with the Psychology Science Club, School of Medicine and Pharmacy, University of Da Nang.</figcaption>
             </figure>
-            <div>
-              <p>Young people are at the heart of our mission. Academic pressure, family expectations, social isolation, bullying, relationship difficulties and uncertainty about the future can all affect students’ emotional well-being.</p>
-              <p>Throughout our expedition, we aim to visit schools across Vietnam, particularly those in rural and underserved areas. We offer free educational presentations of approximately one hour for students in Year 10 and above.</p>
-            </div>
-          </div>
-          <div className="hope-page__schools-details editorial-split">
-            <div>
-              <h3>Our school presentations focus on</h3>
-              <ul className="hope-page__rule-list">{schoolTopics.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
             <div className="hope-page__schools-outcome">
               <p>Where possible and appropriate, individual supportive conversations may also be offered in coordination with the school and its safeguarding procedures.</p>
               <p>By reaching young people early, we hope to encourage a generation that feels more comfortable discussing mental health, supporting one another and seeking help when needed.</p>
@@ -202,48 +197,14 @@ function Hope() {
       <section className="hope-page__impact" aria-labelledby="hope-impact-title">
         <div className="hope-page__wrap hope-page__impact-layout editorial-split">
           <div>
-            <h2 id="hope-impact-title">Where Your Support Makes a Difference</h2>
+            <h2 id="hope-impact-title">Where your support makes a difference</h2>
             <p>Financial contributions to HOPE help support the development and sustainability of its suicide prevention initiative. Your support can contribute towards:</p>
             <p>We are committed to transparency and aim to keep supporters informed about fundraising progress, the allocation of donations and the impact of their contributions.</p>
             <strong>No contribution is too small.</strong>
           </div>
           <ul className="hope-page__rule-list">{supportUses.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
-      </section>
-
-      <section className="hope-page__ways" aria-labelledby="hope-ways-title">
-        <div className="hope-page__wrap hope-page__ways-inner">
-          <header className="hope-page__ways-heading">
-            <p className="hope-page__ways-eyebrow">Support our mission</p>
-            <h2 id="hope-ways-title">How Can You Support HOPE?</h2>
-            <p>There are many ways to get involved and help make mental health support more accessible in Vietnam.</p>
-          </header>
-          <div className="hope-page__ways-list">
-            <section className="hope-page__ways-card">
-              <i className="fa-solid fa-hand-holding-heart" aria-hidden="true" />
-              <div><h3>Make a Donation</h3><p>A one-time or recurring donation can help develop a more accessible and sustainable suicide prevention hotline.</p><ExternalLink href={hopeDonations}>Donate to HOPE →</ExternalLink></div>
-            </section>
-            <section className="hope-page__ways-card">
-              <i className="fa-solid fa-building" aria-hidden="true" />
-              <div><h3>Become a Corporate Sponsor</h3><p>Companies and organisations can contribute through financial sponsorship, technology, professional expertise or educational resources.</p><ExternalLink href={hopeDonations}>Explore HOPE sponsorship →</ExternalLink></div>
-            </section>
-            <section className="hope-page__ways-card">
-              <i className="fa-solid fa-people-group" aria-hidden="true" />
-              <div><h3>Become a Volunteer</h3><p>HOPE welcomes people who want to contribute their time, skills and experience, subject to selection and training requirements.</p><ExternalLink href={hopeVolunteers}>Volunteer with HOPE →</ExternalLink></div>
-            </section>
-            <section className="hope-page__ways-card">
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
-              <div><h3>Connect Us With Schools</h3><p>Teachers, principals and counsellors can help us bring mental health awareness to more young people along our journey.</p><Link to={contactPath}>Connect us with a school →</Link></div>
-            </section>
-            <section className="hope-page__ways-card hope-page__ways-card--wide">
-              <i className="fa-solid fa-bullhorn" aria-hidden="true" />
-              <div><h3>Spread Our Message</h3><p>Share our journey, introduce someone to HOPE or start an open conversation about mental health. Sometimes the most valuable thing we can give is our time and attention.</p><ExternalLink href={hopeWebsite}>Share HOPE’s website →</ExternalLink></div>
-            </section>
-          </div>
-        </div>
-        <figure className="hope-page__ways-photo">
-          <img src={supportLandscapePhoto} alt="Rice terraces and mountains at sunrise in Sa Pa, Vietnam" loading="lazy" decoding="async" />
-        </figure>
+        <TrailDivider />
       </section>
 
       <section className="hope-page__closing" aria-labelledby="hope-closing-title">

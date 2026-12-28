@@ -1,18 +1,8 @@
 import { useRef, useState } from "react";
-import { contactEmail } from "../../data/contact";
+import { contactEmail, contactTopics } from "../../data/contact";
 import "./Contact.css";
-
-const contactTopics = [
-  "Walk With Us",
-  "Host Us",
-  "School Visits",
-  "Community Visits",
-  "Corporate Sponsorship",
-  "Donations",
-  "Media and Press",
-  "Animal Welfare",
-  "Other",
-];
+import TrailDivider from "../../components/TrailDivider";
+import { useInquirySubmission } from "../../components/useInquirySubmission";
 
 const socialIcons = ["fa-youtube", "fa-facebook-f", "fa-instagram", "fa-tiktok", "fa-linkedin-in"];
 
@@ -21,10 +11,12 @@ function Contact() {
   const messageRef = useRef(null);
   const invitationsRef = useRef(null);
   const [selectedTopic, setSelectedTopic] = useState("");
-  const [formFeedback, setFormFeedback] = useState("");
+  const { submit, feedback, isSubmitting, clearFeedback } = useInquirySubmission("contact");
 
   function openForm(topic) {
+    if (isSubmitting) return;
     setSelectedTopic(topic);
+    clearFeedback();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     formRef.current?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
     window.setTimeout(() => messageRef.current?.focus(), reducedMotion ? 0 : 350);
@@ -36,17 +28,11 @@ function Contact() {
     invitationsRef.current?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    setFormFeedback("Online submission is not available yet. The message has not been sent; please email us directly.");
-  }
-
   return (
     <article className="contact-page" aria-labelledby="contact-title">
       <header className="contact-page__hero">
         <div className="contact-page__wrap contact-page__hero-layout editorial-split">
           <div className="contact-page__hero-copy">
-            <p className="contact-page__eyebrow">Get in touch</p>
             <h1 id="contact-title">Contact Us</h1>
             <p className="contact-page__hero-lead">Every connection begins with a conversation.</p>
             <p>Have a question about our journey, an invitation or an idea to share? We would love to hear from you.</p>
@@ -76,27 +62,29 @@ function Contact() {
               <span aria-hidden="true"><i className="fa-regular fa-paper-plane" /></span>
               <h2 id="contact-message-title">Send Us a Message</h2>
             </div>
-            <p>Tell us what you have in mind. We will get back to you when possible.</p>
-            <form className="contact-page__form" onSubmit={handleSubmit} onChange={() => setFormFeedback("")}>
-              <div className="contact-page__form-row">
-                <label htmlFor="contact-name">Name *<input id="contact-name" name="name" type="text" autoComplete="name" placeholder="e.g. Nguyen Van A" required /></label>
-                <label htmlFor="contact-email">Email *<input id="contact-email" name="email" type="email" autoComplete="email" placeholder="e.g. you@example.com" required /></label>
-              </div>
-              <label htmlFor="contact-topic">Message topic *
-                <select id="contact-topic" name="topic" value={selectedTopic} onChange={(event) => setSelectedTopic(event.target.value)} required>
-                  <option value="" disabled>Select an option...</option>
-                  {contactTopics.map((title) => <option key={title} value={title}>{title}</option>)}
-                </select>
-              </label>
-              <label htmlFor="contact-body">Message *<textarea id="contact-body" name="message" ref={messageRef} rows="5" placeholder="Share a question, idea or message here..." required /></label>
-              <button className="contact-page__button" type="submit"><i className="fa-regular fa-paper-plane" aria-hidden="true" />Submit message</button>
-              {formFeedback && <p className="contact-page__form-feedback" role="status">{formFeedback}</p>}
+            <form className="contact-page__form" onSubmit={(event) => submit(event, () => setSelectedTopic(""))} onChange={clearFeedback} aria-busy={isSubmitting}>
+              <fieldset className="inquiry-fields" disabled={isSubmitting}>
+                <div className="contact-page__form-row">
+                  <label htmlFor="contact-name">Name *<input id="contact-name" name="name" type="text" autoComplete="name" placeholder="e.g. Nguyen Van A" maxLength="100" required /></label>
+                  <label htmlFor="contact-email">Email *<input id="contact-email" name="email" type="email" autoComplete="email" placeholder="e.g. you@example.com" maxLength="254" required /></label>
+                </div>
+                <label htmlFor="contact-topic">Message topic *
+                  <select id="contact-topic" name="topic" value={selectedTopic} onChange={(event) => setSelectedTopic(event.target.value)} required>
+                    <option value="" disabled>Select an option...</option>
+                    {contactTopics.map((title) => <option key={title} value={title}>{title}</option>)}
+                  </select>
+                </label>
+                <label htmlFor="contact-body">Message *<textarea id="contact-body" name="message" ref={messageRef} rows="5" placeholder="Share a question, idea or message here..." maxLength="2000" required /></label>
+                <button className="contact-page__button" type="submit"><i className="fa-regular fa-paper-plane" aria-hidden="true" />{isSubmitting ? "Sending…" : "Submit message"}</button>
+              </fieldset>
+              <p className="contact-page__form-feedback inquiry-feedback" role="status">{feedback}</p>
             </form>
           </section>
         </div>
       </header>
 
       <div className="contact-page__invitations-area">
+        <TrailDivider />
         <div className="contact-page__wrap contact-page__invitations" id="contact-invitations" ref={invitationsRef}>
           <section aria-labelledby="contact-media-title">
             <div className="contact-page__invitation-heading">
