@@ -17,7 +17,11 @@ const transport = SMTP_HOST && SMTP_USER && SMTP_PASS && Number.isInteger(port) 
   : null;
 
 export async function sendInquiry({ subject, replyTo, text }) {
-  if (!transport) return false;
+  if (!transport) {
+    throw Object.assign(new Error("SMTP configuration is incomplete or invalid."), {
+      code: "SMTP_CONFIG_INVALID",
+    });
+  }
 
   const delivery = await transport.sendMail({
     from: { name: "Go Donkey website", address: SMTP_USER },
@@ -26,5 +30,9 @@ export async function sendInquiry({ subject, replyTo, text }) {
     subject,
     text,
   });
-  return delivery.accepted.length > 0;
+  if (!delivery.accepted.length) {
+    throw Object.assign(new Error("SMTP did not accept the recipient."), {
+      code: "SMTP_RECIPIENT_REJECTED",
+    });
+  }
 }

@@ -15,6 +15,17 @@ const PORT = process.env.PORT || 3000;
 
 const isProduction = process.env.NODE_ENV === "production";
 
+// Set the hop count only when all ingress paths are known and use trusted proxies.
+const proxyHopsSetting = process.env.TRUST_PROXY_HOPS;
+if (proxyHopsSetting !== undefined) {
+  const proxyHops = Number(proxyHopsSetting);
+  if (/^[1-9]\d*$/.test(proxyHopsSetting) && Number.isSafeInteger(proxyHops)) {
+    app.set("trust proxy", proxyHops);
+  } else {
+    warn("Invalid TRUST_PROXY_HOPS. Express will use its default proxy setting.");
+  }
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 

@@ -2,6 +2,10 @@ import { prepareInquiry } from "../services/inquiry.service.js";
 import { sendInquiry } from "../services/inquiry-mail.service.js";
 import { warn } from "../utils/logger.js";
 
+function diagnosticCode(value) {
+  return typeof value === "string" && /^[A-Z][A-Z0-9_]{1,39}$/.test(value) ? value : undefined;
+}
+
 export async function submitInquiry(req, res) {
   if (!req.is("application/json")) {
     return res.status(415).json({ success: false, message: "Please send the form as JSON." });
@@ -13,11 +17,16 @@ export async function submitInquiry(req, res) {
   }
 
   try {
-    if (await sendInquiry(inquiry)) {
-      return res.json({ success: true });
-    }
-  } catch {
-    warn("Contact form delivery failed.");
+    await sendInquiry(inquiry);
+    return res.json({ success: true });
+  } catch (error) {
+    const status = error?.responseCode;
+    warn("Contact form delivery failed.", {
+      code: diagnosticCode(error?.code) ?? "UNKNOWN",
+      networkCode: diagnosticCode(error?.originalCode),
+      timeoutType: diagnosticCode(error?.timeoutType),
+      smtpStatus: Number.isInteger(status) && status >= 400 && status <= 599 ? status : undefined,
+    });
   }
 
   return res.status(503).json({
