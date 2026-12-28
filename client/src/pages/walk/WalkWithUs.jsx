@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import expeditionImage from "../../assets/images/home/hero.jpg";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import companionsImage from "../../assets/images/walk/walking-companions.jpg";
@@ -7,14 +6,9 @@ import responsibilityImage from "../../assets/images/walk/responsibility-hikers.
 import valuesImage from "../../assets/images/walk/value-optimized.jpg";
 import unexpectedImage from "../../assets/images/walk/unexpected-journey.jpg";
 import PageHero from "../../components/hero/PageHero";
-import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
+import { contactEmail } from "../../data/contact";
 import useJourneyReveal from "../journey/useJourneyReveal";
 import "./WalkWithUs.css";
-
-const communityImage =
-  "https://images.pexels.com/photos/29635424/pexels-photo-29635424.jpeg?auto=compress&cs=tinysrgb&w=1600";
-const journeyLimitsImage =
-  "https://images.pexels.com/photos/14025634/pexels-photo-14025634.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 const walkLengths = [
   { days: 2, description: "A first glimpse of life on the road." },
@@ -35,32 +29,32 @@ const companionQualities = [
 
 const values = [
   {
-    title: "Politically neutral:",
+    title: "Politically neutral",
     description:
       "We consider ourselves neither left-wing nor right-wing. Our journey is not a platform for political campaigns or ideological activism.",
   },
   {
-    title: "Respect for different lifestyles:",
-    description:
-      "We respect vegetarians and vegans, but we are not vegan ourselves. We expect mutual respect without imposing personal lifestyle choices on others.",
-  },
-  {
-    title: "Respect for different beliefs:",
-    description:
-      "Everyone is welcome, regardless of religious beliefs or personal background as long if you keep it for yourself. Discrimination and intolerance have no place on our journey. We both do not have any religion.",
-  },
-  {
-    title: "Authenticity over publicity:",
+    title: "Authenticity over publicity",
     description:
       "You are welcome to take pictures and share your experience, but we are not looking for influencers whose primary motivation is fame, followers or commercial exposure.",
   },
   {
-    title: "Privacy and dignity:",
+    title: "Respect for different lifestyles",
+    description:
+      "We respect vegetarians and vegans, but we are not vegan ourselves. We expect mutual respect without imposing personal lifestyle choices on others.",
+  },
+  {
+    title: "Privacy and dignity",
     description:
       "Please respect the privacy of local people, fellow walkers and anyone who shares personal mental health experiences.",
   },
   {
-    title: "Kindness and teamwork:",
+    title: "Respect for different beliefs",
+    description:
+      "Everyone is welcome, regardless of religious beliefs or personal background as long if you keep it for yourself. Discrimination and intolerance have no place on our journey. We both do not have any religion.",
+  },
+  {
+    title: "Kindness and teamwork",
     description:
       "We value people who are considerate, helpful and willing to contribute to the daily challenges of life on the road.",
   },
@@ -73,14 +67,6 @@ const responsibilities = [
   "Travel and medical insurance.",
   "Physical health, personal safety and fitness.",
   "Transportation to and from our meeting and departure locations.",
-];
-
-const journeyIsNot = [
-  { text: "Psychological therapy or counselling.", icon: "fa-comments" },
-  { text: "Mental health treatment.", icon: "fa-kit-medical" },
-  { text: "Physical or psychological rehabilitation.", icon: "fa-dumbbell" },
-  { text: "A therapeutic retreat.", icon: "fa-spa" },
-  { text: "A supervised recovery programme.", icon: "fa-arrows-rotate" },
 ];
 
 function CountUpDays({ days }) {
@@ -132,10 +118,6 @@ function CountUpDays({ days }) {
 
 function WalkWithUs() {
   const pageRef = useJourneyReveal();
-  const { pathname } = useLocation();
-  const language = getLanguageFromPath(pathname);
-  const [showSponsorTip, setShowSponsorTip] = useState(false);
-
   return (
     <article ref={pageRef} className="walk-page" aria-labelledby="walk-page-title">
       <PageHero
@@ -242,7 +224,7 @@ function WalkWithUs() {
         </ul>
       </section>
 
-      <section className="walk-page__section walk-page__section--soft" aria-labelledby="walk-values-title">
+      <section className="walk-page__values" aria-labelledby="walk-values-title">
         <div className="walk-page__wrap walk-page__values-layout">
           <div className="walk-page__values-heading">
             <h2 id="walk-values-title">Our Values</h2>
@@ -252,14 +234,6 @@ function WalkWithUs() {
               life.
             </p>
           </div>
-          <ul className="walk-page__values-list">
-            {values.map(({ title, description }) => (
-              <li key={title}>
-                <h3>{title.replace(/:$/, "")}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
           <figure className="walk-page__values-outlook">
             <img
               src={valuesImage}
@@ -267,11 +241,19 @@ function WalkWithUs() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="walk-page__values-close">
-              <span>You do not have to agree with us on everything.</span>
-              <strong>Mutual respect is what matters.</strong>
-            </figcaption>
           </figure>
+          <ul className="walk-page__values-list">
+            {values.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="walk-page__values-close">
+            <span>You do not have to agree with us on everything.</span>
+            <strong>Mutual respect is what matters.</strong>
+          </div>
         </div>
       </section>
 
@@ -359,93 +341,13 @@ function WalkWithUs() {
         </div>
       </div>
 
-      <section className="walk-page__limits-band" aria-labelledby="walk-not-title">
-        <div className="walk-page__wrap">
-          <div className="walk-page__limits-heading journey-page__reveal">
-            <h2 id="walk-not-title">What This Journey Is Not</h2>
-            <p className="walk-page__limits-intro">
-              Although mental health awareness and suicide prevention are at
-              the heart of our mission, joining our walk is not a form of:
-            </p>
-            <figure className="walk-page__limits-photo">
-              <img src={journeyLimitsImage} alt="Sunrise over misty mountains near Đà Nẵng, Vietnam" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-          <div className="walk-page__limits-detail journey-page__reveal">
-            <ul className="walk-page__simple-list walk-page__limits-list">
-              {journeyIsNot.map(({ text, icon }) => (
-                <li key={text}>
-                  <span className="walk-page__limits-icon" aria-hidden="true">
-                    <i className={`fa-solid ${icon}`} />
-                  </span>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="walk-page__limits-close">
-              <i className="fa-solid fa-people-group" aria-hidden="true" />
-              <p>
-                <strong>You are welcome to share your story,</strong> but you are never expected
-                or pressured to do so. We are simply people walking together for
-                a meaningful cause.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="walk-page__purpose" aria-labelledby="walk-purpose-title">
-        <div className="walk-page__purpose-layout editorial-container">
-          <h2 id="walk-purpose-title">Walk for a Purpose</h2>
-          <div className="walk-page__purpose-intro">
-            <p className="walk-page__purpose-lead">Your adventure. A greater cause.</p>
-            <p className="walk-page__purpose-description">
-              Walking with us is free. By joining our journey, you can help raise
-              awareness and support suicide prevention in Vietnam.
-            </p>
-          </div>
-          <div className="walk-page__purpose-actions">
-            <a href="#walk-interest-title">
-              <i className="fa-solid fa-person-walking" aria-hidden="true" />
-              Join the Walk
-            </a>
-            <Link to={getLocalizedPath("donate", language)}>
-              <i className="fa-regular fa-heart" aria-hidden="true" />
-              Make a Donation
-            </Link>
-            <button
-              type="button"
-              aria-expanded={showSponsorTip}
-              aria-controls="walk-sponsor-tip"
-              onClick={() => setShowSponsorTip((visible) => !visible)}
-            >
-              <i className="fa-solid fa-users" aria-hidden="true" />
-              Find a Sponsor
-            </button>
-          </div>
-          <p id="walk-sponsor-tip" hidden={!showSponsorTip}>
-            Invite friends, family, colleagues or your employer to support you.
-          </p>
-          <figure className="walk-page__community-photo">
-            <img
-              src={communityImage}
-              alt="Hikers on a mountain trail in Lào Cai, Vietnam"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Together, we walk for HOPE.</figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section className="walk-page__closing" aria-labelledby="walk-interest-title">
         <div className="walk-page__wrap walk-page__closing-layout">
           <div className="walk-page__closing-intro">
             <p className="walk-page__closing-eyebrow">Your adventure starts here</p>
             <h2 id="walk-interest-title">Ready to Walk With Us?</h2>
             <p>
-              If everything you have read makes you even more excited about joining us,
-              <br />we would love to hear from you!
+              Come as a stranger. Walk as a friend. Leave with a story.
             </p>
           </div>
           <ul className="walk-page__closing-durations" aria-label="Walking options">
@@ -462,13 +364,13 @@ function WalkWithUs() {
               </p>
               <a
                 className="walk-page__contact-link"
-                href="mailto:godonkey@gmail.com?subject=Walk%20With%20Us"
+                href={`mailto:${contactEmail}?subject=Walk%20With%20Us`}
               >
                 <i className="fa-regular fa-envelope" aria-hidden="true" />
                 Email us to join
               </a>
-              <a className="walk-page__contact-address" href="mailto:godonkey@gmail.com">
-                godonkey@gmail.com
+              <a className="walk-page__contact-address" href={`mailto:${contactEmail}`}>
+                {contactEmail}
               </a>
             </div>
             <div className="walk-page__closing-note">
@@ -485,10 +387,6 @@ function WalkWithUs() {
                 </p>
               </div>
             </div>
-          </div>
-          <div className="walk-page__closing-farewell">
-            <p>Come as a stranger. Walk as a friend. Leave with a story.</p>
-            <p>One journey. Many connections.</p>
           </div>
         </div>
       </section>

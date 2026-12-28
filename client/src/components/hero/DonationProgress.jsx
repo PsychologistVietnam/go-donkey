@@ -1,7 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
+import { fundraising, previewDonations } from "../../data/fundraising";
 
-const formatMoney = (value) => new Intl.NumberFormat("en-US").format(value);
+const moneyFormatter = new Intl.NumberFormat("en-US");
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export default function DonationProgress({
   raised = 0,
@@ -12,6 +19,12 @@ export default function DonationProgress({
   const progress = Math.min(100, Math.max(0, percentage));
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
+  const donatePath = getLocalizedPath("donate", language);
+  const isPreview = fundraising.publishedDonations.length === 0;
+  const donations = isPreview ? previewDonations : fundraising.publishedDonations;
+  const latestDonations = [...donations]
+    .sort((first, second) => second.date.localeCompare(first.date))
+    .slice(0, 3);
 
   return (
     <article className="donation-progress">
@@ -23,11 +36,11 @@ export default function DonationProgress({
       </div>
 
       <div className="donation-progress__amount">
-        {formatMoney(raised)} {currency}
+        {moneyFormatter.format(raised)} {currency}
       </div>
 
       <p className="donation-progress__goal">
-        Goal: {formatMoney(goal)} {currency}
+        Goal: {moneyFormatter.format(goal)} {currency}
       </p>
 
       <div className="donation-progress__progress">
@@ -49,23 +62,35 @@ export default function DonationProgress({
         </span>
       </div>
 
-      <Link className="donation-progress__donate-link" to={getLocalizedPath("donate", language)}>
+      <Link className="donation-progress__donate-link" to={donatePath}>
         <span>Donate now</span>
         <i className="fa-solid fa-heart" aria-hidden="true" />
       </Link>
 
+      <div className="donation-progress__latest">
+        <ul aria-label={isPreview ? "Donation preview" : "Recent donations"}>
+          {latestDonations.map((donation) => (
+            <li className="donation-progress__latest-item" key={donation.id}>
+              <Link to={`${donatePath}?sort=newest#donation-${encodeURIComponent(donation.id)}`}>
+                <span>
+                  <strong>{donation.displayName || "Anonymous supporter"}</strong>
+                  <time dateTime={donation.date}>{dateFormatter.format(new Date(donation.date))}</time>
+                </span>
+                <strong>{moneyFormatter.format(donation.amount)} {currency}</strong>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <Link
         className="donation-progress__all-link"
-        to={getLocalizedPath("donate", language)}
+        to={`${donatePath}?sort=newest#donate-ledger`}
       >
         <span>View all donations</span>
         <i className="fa-solid fa-arrow-right" aria-hidden="true" />
       </Link>
 
-      <p className="donation-progress__note">
-        Support the HOPE Suicide Prevention Hotline
-        <span>(hyvongsong.com)</span>
-      </p>
     </article>
   );
 }

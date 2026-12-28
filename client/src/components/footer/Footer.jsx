@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { contactEmail } from "../../data/contact";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import footerBackground from "../../assets/images/home/footer-bg.jpg";
 import footerLogo from "../../assets/images/home/logo-footer-small.png";
-import journeyArt from "../../assets/images/home/journey-optimized.png";
 import hopeLogo from "../../assets/images/home/hope-logo-optimized.png";
 import "./Footer.css";
 
@@ -113,65 +113,18 @@ function Footer() {
             </nav>
           ))}
 
-          <div className="footer__journey">
-            <img
-              className="footer__journey-art"
-              src={journeyArt}
-              alt=""
-              aria-hidden="true"
-              width="700"
-              height="525"
-              loading="lazy"
-              decoding="async"
-            />
-            <p className="footer__copyright">
-              <span>© {new Date().getFullYear()} GoDonkey.org</span>
-              <span aria-hidden="true">|</span>
-              <strong>Walk for Hope</strong>
-            </p>
-          </div>
-        </div>
-
-        <div className="footer__facts">
-          <div className="footer__facts-container">
-            <div className="footer__fact footer__fact--hope">
-              <span className="footer__support-label">In support of</span>
+          <div className="footer__support">
+            <a className="footer__hope-link" href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">
               <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" width="600" height="300" loading="lazy" decoding="async" />
-              <p>
-                <strong>Suicide Prevention Hotline</strong>
-                <a href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">hyvongsong.com</a>
-              </p>
-            </div>
-
-            <div className="footer__fact footer__fact--start">
-              <i className="fa-regular fa-calendar-days" aria-hidden="true" />
-              <p>
-                <span>Journey Starts</span>
-                <strong>September 4, 2027</strong>
-              </p>
-            </div>
-
-            <div className="footer__fact footer__fact--distance">
-              <span className="footer__fact-icon" aria-hidden="true">
-                <i className="fa-solid fa-person-walking" />
-              </span>
-              <p>
-                <span>Total Distance</span>
-                <strong>3,450 km</strong>
-              </p>
-            </div>
-
-            <div className="footer__fact footer__fact--goal">
-              <span className="footer__fact-icon" aria-hidden="true">
-                <i className="fa-solid fa-mountain-sun" />
-              </span>
-              <p>
-                <span>Goal</span>
-                <strong>Raise awareness for mental health and suicide prevention</strong>
-              </p>
-            </div>
+            </a>
+            <p className="footer__hotline">Suicide Prevention Hotline</p>
+            <a className="footer__email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
           </div>
         </div>
+        <p className="footer__copyright">
+          <span>© {new Date().getFullYear()} GoDonkey.org. All rights reserved.</span>
+          <strong>Walk for Hope</strong>
+        </p>
       </div>
     </footer>
   );

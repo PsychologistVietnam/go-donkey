@@ -97,26 +97,34 @@
   background: #ffffff;
 }
 
-.journey-page__map-section > .journey-page__wrap {
-  width: min(100%, 1380px + 2 * var(--page-gutter));
+.journey-page__map-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 1.6vw, 2.4rem);
 }
 
-.journey-page__map-heading { max-width: 65rem; }
-
-.journey-page__map-heading h2 {
-  margin-top: 0;
+.journey-page__map-heading h1 {
   color: var(--journey-green);
-  font-size: clamp(3.2rem, 3.8vw, 5rem);
+  font-size: clamp(4.8rem, 6vw, 7.2rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-align: left;
 }
 
-.journey-page__map-heading > p:last-child {
-  margin-top: 0.4rem;
-  color: var(--journey-muted);
-  font-size: 1.7rem;
-  line-height: 1.65;
+.journey-page__map-illustration {
+  display: block;
+  width: clamp(14rem, 22vw, 29rem);
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .journey-page__map-heading h1 {
+    font-size: clamp(3.2rem, 7vw, 4.8rem);
+  }
+
+  .journey-page__map-illustration { width: clamp(9rem, 25vw, 18rem); }
 }
 
 .journey-page__planner {
@@ -191,12 +199,9 @@
 }
 
 .journey-page__map-layout {
-  /* Match the Home map even when the editorial pages scale their root font. */
-  --journey-inset: clamp(10px, 1.2vw, 18px);
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
   gap: 1rem clamp(20px, 2.5vw, 36px);
-  padding-inline: var(--journey-inset);
   margin-top: 1rem;
 }
 
@@ -212,7 +217,7 @@
   z-index: 0;
   isolation: isolate;
   min-width: 0;
-  height: clamp(290px, 100svh - 260px - var(--journey-inset), 480px);
+  height: clamp(290px, 100svh - 260px - clamp(10px, 1.2vw, 18px), 480px);
   overflow: hidden;
   border: 1px solid var(--journey-rule);
   border-radius: 0.9rem;
@@ -307,7 +312,7 @@
   align-items: center;
 }
 
-.journey-page__progress h3 {
+.journey-page__progress h2 {
   margin-top: 0;
   color: var(--journey-green);
   font-size: clamp(2rem, 2.2vw, 2.6rem);
@@ -652,11 +657,23 @@
   display: grid;
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   gap: clamp(2rem, 4vw, 5rem);
-  align-items: center;
+}
+
+.journey-page__visit-photo,
+.journey-page__follow-photo {
+  position: relative;
+  margin: 0;
 }
 
 .journey-page__visit-image,
-.journey-page__follow-links img {
+.journey-page__follow-image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.journey-page__visit-image,
+.journey-page__follow-image {
   display: block;
   width: 100%;
   aspect-ratio: 1.95;
@@ -691,15 +708,23 @@
 }
 
 .journey-page__follow-inner {
+  --journey-follow-gap: clamp(2rem, 4vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
-  gap: clamp(2rem, 4vw, 5rem);
-  align-items: start;
+  gap: var(--journey-follow-gap);
+}
+
+.journey-page__follow-photo::before {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--journey-follow-gap) / -2);
+  width: 1px;
+  background: var(--journey-rule);
+  content: "";
 }
 
 @media (min-width: 901px) {
-  .journey-page__community-intro > p,
-  .journey-page__follow-links {
+  .journey-page__community-intro > p {
     border-left: 1px solid var(--journey-rule);
     padding-left: clamp(2rem, 3vw, 4rem);
   }
@@ -731,25 +756,6 @@
 }
 
 .journey-page__follow-list li { padding-left: 0.4rem; }
-
-.journey-page__follow-links {
-  display: grid;
-  min-width: 0;
-  gap: 1.2rem;
-}
-
-.journey-page__follow-links a {
-  width: min(100%, 26rem);
-  font-size: 1.9rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--journey-rule);
-  color: var(--journey-green);
-  font-weight: 700;
-  text-decoration: none;
-}
 
 .journey-page .journey-page__closing-quote {
   margin: 2.4rem auto 0;
@@ -902,14 +908,59 @@
     object-position: center 38%;
   }
 
-  .journey-page__visit-teaser-inner { grid-template-columns: 1fr; }
-
   .journey-page__map-frame { height: clamp(210px, min(44svh, 100svh - 350px), 400px); }
   .journey-page__road-life-image img { aspect-ratio: 2; }
   .journey-page__community-intro > p { max-width: 65rem; }
   .journey-page__road-life-note { padding-left: 0; padding-top: 2.5rem; border-left: 0; border-top: 2px solid var(--journey-green); }
-  .journey-page__follow-inner { grid-template-columns: 1fr; }
-  .journey-page__follow-links a { width: 100%; }
+}
+
+@media (max-width: 900px),
+       (900px < width <= 1400px) and (any-pointer: coarse) {
+  .journey-page__visit-teaser-inner,
+  .journey-page__follow-inner { grid-template-columns: minmax(0, 1fr); }
+
+  .journey-page__visit-image,
+  .journey-page__follow-image {
+    position: static;
+    height: auto;
+  }
+
+  .journey-page__follow-photo::before { display: none; }
+}
+
+@media (600px < width <= 900px),
+       (900px < width <= 1400px) and (any-pointer: coarse) {
+  .journey-page__community-intro,
+  .journey-page__community-bottom,
+  .journey-page__follow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-page__community-intro { gap: 1rem; }
+
+  .journey-page__community-intro > p,
+  .journey-page__community-story p,
+  .journey-page__follow-inner > div:first-child > p,
+  .journey-page__follow-list {
+    max-width: none;
+  }
+
+  .journey-page__community-intro > p,
+  .journey-page__road-life-note {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .journey-page__road-life-note {
+    padding-top: 2rem;
+    border-top: 2px solid var(--journey-green);
+  }
+
+  .journey-page__visit-teaser h2,
+  .journey-page__map-layout .journey-planner__intro p {
+    text-wrap: wrap;
+  }
+
 }
 
 @media (max-width: 600px) {
@@ -922,7 +973,7 @@
   }
   .journey-page__road-life-image img,
   .journey-page__visit-image,
-  .journey-page__follow-links img { aspect-ratio: 1.5; }
+  .journey-page__follow-image { aspect-ratio: 1.5; }
   .journey-page__community-intro > p { font-size: 1.6rem; }
   .journey-page__school-feature-photo img { aspect-ratio: 4 / 3; }
   .journey-page__school-feature-highlights { grid-template-columns: 1fr; }

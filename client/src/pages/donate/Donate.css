@@ -839,6 +839,7 @@
 
 .donate-page__ledger {
   padding-block: var(--donate-section-space);
+  scroll-margin-top: 8rem;
 }
 
 .donate-page__ledger-heading {
@@ -966,6 +967,11 @@
   padding: 0.85rem 1rem;
   border-top: 1px solid var(--donate-rule);
   font-size: 1.6rem;
+}
+
+.donate-page__linked-row {
+  scroll-margin-top: 9rem;
+  background: #f0f1e5;
 }
 
 .donate-page__table th:first-child,

@@ -1,9 +1,8 @@
 import { useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
 import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
 import classroomInteractionImage from "../../assets/images/visits/classroom-interaction.jpg";
 import classroomSpaceImage from "../../assets/images/visits/classroom-space-optimized.jpg";
-import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
+import { contactEmail } from "../../data/contact";
 import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import useJourneyReveal from "./useJourneyReveal";
 import "../../components/hero/PageHero.css";
@@ -11,8 +10,6 @@ import "./Journey.css";
 import "./Visits.css";
 
 function SchoolVisit() {
-  const { pathname } = useLocation();
-  const language = getLanguageFromPath(pathname);
   const pageRef = useJourneyReveal();
   const dialogRef = useRef(null);
 
@@ -20,8 +17,6 @@ function SchoolVisit() {
     <article ref={pageRef} className="journey-page visits-page school-visit-page" aria-labelledby="visits-title">
       <header className="page-hero visits-page__hero editorial-split editorial-split--bleed">
         <div className="page-hero__copy visits-page__hero-copy">
-          <Link className="visits-page__breadcrumb" to={getLocalizedPath("visits", language)}>← All visits</Link>
-          <p className="visits-page__eyebrow">Schools along the route</p>
           <h1 id="visits-title">School visits</h1>
           <p className="page-hero__lead">
             Meaningful conversations, one school at a time.
@@ -31,9 +26,9 @@ function SchoolVisit() {
             space for young people to talk about mental well-being.
           </p>
           <div className="visits-page__email">
-            <span>Invite your school or ask us a question</span>
-            <a href="mailto:godonkey@gmail.com?subject=School%20visit%20enquiry">
-              godonkey@gmail.com <span aria-hidden="true">↗</span>
+            <span>Invite us or ask a question</span>
+            <a href={`mailto:${contactEmail}?subject=School%20visit%20enquiry`}>
+              {contactEmail} <span aria-hidden="true">↗</span>
             </a>
           </div>
           <nav className="visits-page__page-links" aria-label="Explore visits">

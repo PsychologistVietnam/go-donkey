@@ -1,3 +1,5 @@
+import { contactEmail } from "../../data/contact";
+
 function JourneyInquiryDialog({ dialogRef, formType }) {
   function handleInquirySubmit(event) {
     event.preventDefault();
@@ -30,7 +32,7 @@ function JourneyInquiryDialog({ dialogRef, formType }) {
       ? "Go Donkey hosting offer"
       : "Go Donkey school visit invitation";
 
-    window.location.href = `mailto:godonkey@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (

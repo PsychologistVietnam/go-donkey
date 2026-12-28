@@ -1,15 +1,7 @@
-import { useRef, useState } from "react";
-import { fundraising } from "../../data/fundraising";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { fundraising, previewDonations } from "../../data/fundraising";
 import "./Donate.css";
-
-const previewDonations = [
-  { id: "preview-1", displayName: "Organization 01", type: "organization", amount: 8_000_000, date: "2026-11-18" },
-  { id: "preview-2", displayName: "Supporter 01", type: "individual", amount: 500_000, date: "2026-11-22" },
-  { id: "preview-3", displayName: "Organization 02", type: "organization", amount: 3_000_000, date: "2026-11-26" },
-  { id: "preview-4", displayName: "Supporter 02", type: "individual", amount: 1_000_000, date: "2026-12-01" },
-  { id: "preview-5", displayName: "Supporter 03", type: "individual", amount: 250_000, date: "2026-12-03" },
-  { id: "preview-6", displayName: "Organization 03", type: "organization", amount: 2_500_000, date: "2026-12-05" },
-];
 const amountOptions = [100_000, 250_000, 500_000];
 const sponsorshipRates = [500, 1_000, 2_000, 5_000, 10_000, 20_000];
 const sponsorshipDistances = [50, 100, 500, 3_450];
@@ -38,12 +30,15 @@ function HopeMessageCard({ message }) {
 }
 
 function Donate() {
+  const { hash, search } = useLocation();
   const givingFormRef = useRef(null);
   const messagesDialogRef = useRef(null);
   const messagesTriggerRef = useRef(null);
   const donations = fundraising.publishedDonations;
   const [supporterType, setSupporterType] = useState("all");
-  const [sortOrder, setSortOrder] = useState("amount-desc");
+  const [sortOrder, setSortOrder] = useState(
+    () => new URLSearchParams(search).get("sort") === "newest" ? "date-desc" : "amount-desc",
+  );
   const [amountChoice, setAmountChoice] = useState("250000");
   const [customAmount, setCustomAmount] = useState("");
   const [sponsorshipRate, setSponsorshipRate] = useState(1_000);
@@ -53,11 +48,28 @@ function Donate() {
   const hasPublishedDonations = donations.length > 0;
   const isPreviewData = !hasPublishedDonations;
   const ledgerDonations = isPreviewData ? previewDonations : donations;
+  const linkedDonation = ledgerDonations.find(
+    (donation) => hash === `#donation-${encodeURIComponent(donation.id)}`,
+  );
+  const linkedRowId = linkedDonation ? `donation-${linkedDonation.id}` : "";
   const totalAmount = fundraising.raised;
   const organizationAmount = donations.reduce((sum, donation) => sum + (donation.type === "organization" ? donation.amount : 0), 0);
   const individualAmount = donations.reduce((sum, donation) => sum + (donation.type === "individual" ? donation.amount : 0), 0);
   const progress = fundraising.goal > 0 ? Math.min(100, (totalAmount / fundraising.goal) * 100) : 0;
   const sponsorshipTotal = sponsorshipRate * sponsorshipKm;
+
+  useEffect(() => {
+    if (hash !== "#donate-ledger" && !hash.startsWith("#donation-")) return;
+    const frame = window.requestAnimationFrame(() => {
+      const row = linkedRowId && document.getElementById(linkedRowId);
+      const target = row || document.getElementById("donate-ledger");
+      target?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, linkedRowId]);
 
   const visibleDonations = ledgerDonations
     .filter((donation) => supporterType === "all" || donation.type === supporterType)
@@ -236,7 +248,7 @@ function Donate() {
         </div>
       </section>
 
-      <section className="donate-page__ledger donate-page__wrap" aria-labelledby="donate-ledger-title">
+      <section id="donate-ledger" className="donate-page__ledger donate-page__wrap" aria-labelledby="donate-ledger-title">
         <div className="donate-page__ledger-heading">
           <div>
             <span className="donate-page__eyebrow">Open giving record</span>
@@ -281,7 +293,11 @@ function Donate() {
               </thead>
               <tbody>
                 {visibleDonations.map((donation) => (
-                  <tr key={donation.id}>
+                  <tr
+                    key={donation.id}
+                    id={`donation-${donation.id}`}
+                    className={`donation-${donation.id}` === linkedRowId ? "donate-page__linked-row" : undefined}
+                  >
                     <td>{donation.displayName || "Anonymous supporter"}</td>
                     <td>{donation.type === "organization" ? "Organization" : "Individual"}</td>
                     <td><time dateTime={donation.date}>{formatDate(donation.date)}</time></td>

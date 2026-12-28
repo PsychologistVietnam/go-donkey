@@ -1,18 +1,14 @@
-import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
-import PageHero from "../../components/hero/PageHero";
 import JourneyPlanner from "../../components/journey/JourneyPlanner";
 import useJourneyPlanner from "../../components/journey/useJourneyPlanner";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
-import JourneyInquiryDialog from "./JourneyInquiryDialog";
 import { fullPlannedRoute, plannedRouteBounds, planStart, totalPlannedRouteKm } from "./plannedRoute";
 import "./Journey.css";
 import schoolImage from "../../assets/images/visits/classroom-interaction.jpg";
 import footstepsImage from "../../assets/images/walk/unexpected-journey.jpg";
+import coastalTrailIllustration from "../../assets/images/journey/coastal-trail-illustration.png";
 
-const roadImage =
-  "https://images.unsplash.com/photo-1745676540962-ed5b0f2514c2?auto=format&fit=crop&w=1600&q=80";
 const communityImage =
   "https://images.pexels.com/photos/35315268/pexels-photo-35315268.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const plannedStepsPerDay = 1700;
@@ -25,37 +21,26 @@ const previewActivity = {
 function Journey() {
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
-  const dialogRef = useRef(null);
   const planner = useJourneyPlanner();
   const { selectedDistanceKm, planDay, planPath, planLocation, planProgress, planDate } = planner;
   const plannedDistanceKm = Math.round(Math.min(selectedDistanceKm, totalPlannedRouteKm));
   const plannedSteps = planDay * plannedStepsPerDay;
 
   return (
-    <article className="journey-page" aria-labelledby="journey-title">
-      <PageHero
-        titleId="journey-title"
-        title="Our Journey"
-        lead="3,450 kilometres. One donkey. Countless encounters. One meaningful mission."
-        imageSrc={roadImage}
-        imageAlt="Houses lining a rural road in Mai Chau, Vietnam"
-        navLabel="Explore The Journey"
-        links={[
-          { href: "#journey-map-title", label: "Map & progress" },
-          { href: "#journey-road-life-title", label: "Communities" },
-          { href: "#journey-follow-title", label: "Follow along" },
-        ]}
-      >
-        From southernmost to northernmost Vietnam, we plan to walk for mental
-        health awareness, suicide prevention and human connection.
-      </PageHero>
-
+    <article className="journey-page" aria-labelledby="journey-map-title">
       <section className="journey-page__map-section" aria-labelledby="journey-map-title">
         <div className="journey-page__wrap">
-          <div className="journey-page__map-heading journey-page__reveal">
-            <h2 id="journey-map-title">From south to north.</h2>
-            <p>Explore an illustrative route from Đất Mũi to Lũng Cú over 350 days.</p>
-          </div>
+          <header className="journey-page__map-heading journey-page__reveal">
+            <h1 id="journey-map-title">Our Journey</h1>
+            <img
+              className="journey-page__map-illustration"
+              src={coastalTrailIllustration}
+              alt=""
+              width="900"
+              height="300"
+              decoding="async"
+            />
+          </header>
           <div className="journey-page__map-layout journey-page__reveal">
             <div className="journey-page__map-column">
               <div className="journey-page__map-frame" role="group" aria-label={`Illustrative route through Vietnam, day ${planDay}`}>
@@ -76,7 +61,7 @@ function Journey() {
             <JourneyPlanner id="journey-plan-day" planner={planner} />
             <aside className="journey-page__progress" aria-labelledby="journey-progress-title">
               <div className="journey-page__progress-heading">
-                <h3 id="journey-progress-title">Journey Overview</h3>
+                <h2 id="journey-progress-title">Journey Overview</h2>
                 <div className="journey-page__progress-ring" style={{ "--journey-progress": `${planProgress}%` }} aria-label={`${planProgress}% of illustrated route`}><strong>{planProgress}%</strong><span>of route</span></div>
               </div>
               <dl>
@@ -106,20 +91,6 @@ function Journey() {
                 </div>
               </dl>
             </aside>
-            <div className="journey-page__progress-note">
-              <h3>Along the way</h3>
-              <ul>
-                <li>Walk through villages and meet local communities.</li>
-                <li>Visit schools when invited and make space for conversations about mental health.</li>
-                <li>Share stories and moments from the road with permission.</li>
-              </ul>
-              <p>
-                Our route may change with the weather, road conditions and our donkey&apos;s needs.
-              </p>
-              <Link to={getLocalizedPath("visits", language)}>
-                Explore visits <span aria-hidden="true">→</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -163,9 +134,11 @@ function Journey() {
                 Safe rest and shelter for our donkey come first. Local
                 recommendations are welcome.
               </p>
-              <button className="journey-page__button" type="button" onClick={() => dialogRef.current?.showModal()}>
-                Offer a place to stay <span aria-hidden="true">→</span>
-              </button>
+              <p>
+                We often set out early in the morning without knowing where we
+                will sleep that night. As the day unfolds, the people we meet
+                and the places we pass help us decide where to stop and rest.
+              </p>
             </div>
           </div>
         </div>
@@ -176,15 +149,31 @@ function Journey() {
           <div>
             <h2 id="journey-visit-teaser-title">Making space for mental health conversations at school.</h2>
             <p>
-              We hope to visit schools along our route, especially in rural and
-              underserved communities. Explore the presentation, planned visits
-              and how your school can invite us.
+              As part of our journey across Vietnam, we hope to visit schools
+              along our route, particularly in rural and underserved
+              communities, where access to mental health education and support
+              may be limited.
+            </p>
+            <p>
+              We offer an interactive, one-hour presentation designed for
+              students aged 10 and above, adapted to their age and level of
+              understanding. Through storytelling, open discussions and
+              engaging activities, we explore emotional well-being, everyday
+              challenges, resilience, stigma and the importance of reaching
+              out for support.
+            </p>
+            <p>
+              Explore our school presentation, discover our planned visits
+              and find out how your school can invite us to bring this
+              meaningful conversation into your community.
             </p>
             <Link className="journey-page__button" to={getLocalizedPath("visits/school", language)}>
               Explore school visits <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <img className="journey-page__visit-image" src={schoolImage} alt="A teacher speaking with students in a Vietnamese classroom" loading="lazy" decoding="async" />
+          <figure className="journey-page__visit-photo">
+            <img className="journey-page__visit-image" src={schoolImage} alt="A teacher speaking with students in a Vietnamese classroom" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
 
@@ -211,11 +200,9 @@ function Journey() {
               </ul>
             </div>
           </div>
-          <div className="journey-page__follow-links journey-page__reveal">
-            <Link to={getLocalizedPath("blog", language)}>Explore stories <span aria-hidden="true">↗</span></Link>
-            <Link to={getLocalizedPath("walk-with-us", language)}>Walk with us <span aria-hidden="true">↗</span></Link>
-            <img src={footstepsImage} alt="A walker and donkey following a path through rice fields" loading="lazy" decoding="async" />
-          </div>
+          <figure className="journey-page__follow-photo journey-page__reveal">
+            <img className="journey-page__follow-image" src={footstepsImage} alt="A walker and donkey following a path through rice fields" loading="lazy" decoding="async" />
+          </figure>
         </div>
         <div className="journey-page__wrap">
           <p className="journey-page__closing-quote journey-page__reveal">
@@ -224,7 +211,6 @@ function Journey() {
           </p>
         </div>
       </section>
-      <JourneyInquiryDialog dialogRef={dialogRef} formType="host" />
     </article>
   );
 }

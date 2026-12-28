@@ -26,7 +26,6 @@
   transform: translate3d(0, 0, 0);
 }
 
-.donkey-page h1,
 .donkey-page h2,
 .donkey-page h3,
 .donkey-page p {
@@ -55,20 +54,9 @@
 
 .donkey-page__team {
   position: relative;
-  padding: clamp(5rem, 6vw, 8rem) var(--page-gutter) clamp(6rem, 7vw, 9rem);
+  padding: clamp(2rem, 3vw, 4rem) var(--page-gutter) clamp(6rem, 7vw, 9rem);
   border-bottom: 1px solid var(--donkey-rule);
   background-color: var(--donkey-paper);
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(247, 248, 244, 0.88) 0%,
-      rgba(247, 248, 244, 0.95) 38%,
-      #f7f8f4 100%
-    ),
-    url("../../assets/images/donkey/dalat-landscape.jpg");
-  background-position: center 34%;
-  background-size: cover;
-  text-align: center;
 }
 
 .donkey-page__team::after {
@@ -87,61 +75,15 @@
   margin-inline: auto;
 }
 
-.donkey-page__team-mark {
-  display: block;
-  width: 18rem;
-  height: 4.2rem;
-  margin: 0 auto 1rem;
-}
-
-.donkey-page__team h1 {
+.donkey-page .donkey-page__title {
+  margin: 0 0 clamp(1.6rem, 2vw, 2.4rem);
   color: var(--donkey-forest);
-  font-size: clamp(4.8rem, 5.2vw, 7rem);
+  font-family: inherit;
+  font-size: clamp(3.2rem, 3.8vw, 4.8rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.donkey-page .donkey-page__team-lead {
-  margin: 1.7rem 0 0;
-  color: var(--donkey-forest);
-  font-size: clamp(1.9rem, 1.5vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.donkey-page__page-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.8rem;
-}
-
-.donkey-page__page-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 4.4rem;
-  padding: 0.8rem 1.6rem;
-  border: 1px solid var(--donkey-forest);
-  border-radius: 0.7rem;
-  color: var(--donkey-forest);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-decoration: none;
-}
-
-.donkey-page__page-links a:hover {
-  background: var(--donkey-forest);
-  color: #fff;
-}
-
-.donkey-page__page-links a:focus-visible {
-  outline: 3px solid var(--donkey-forest);
-  outline-offset: 3px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: left;
 }
 
 .donkey-page__team-grid,
@@ -154,7 +96,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.4rem;
-  margin: clamp(3rem, 4vw, 5rem) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -381,10 +323,28 @@
   color: var(--donkey-muted);
 }
 
+.donkey-page__story-name {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+}
+
+.donkey-page__story-name:hover,
+.donkey-page__story:has(.donkey-page__story-media:hover) .donkey-page__story-name {
+  text-decoration: underline;
+}
+
+.donkey-page__story-name:focus-visible,
+.donkey-page__story-media:focus-visible {
+  outline: 2px solid var(--donkey-forest);
+  outline-offset: 3px;
+}
+
 .donkey-page__story-media {
   position: relative;
   min-width: 0;
   min-height: 44rem;
+  border-radius: 1.6rem;
 }
 
 .donkey-page__story-media img {
@@ -393,7 +353,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 1.6rem;
+  border-radius: inherit;
   object-fit: cover;
 }
 
@@ -784,29 +744,6 @@
   object-position: center 62%;
 }
 
-.donkey-page__contact {
-  display: inline-flex;
-  align-items: center;
-  min-height: 4.8rem;
-  margin-top: 1.6rem;
-  padding: 1rem 2rem;
-  border-radius: 0.7rem;
-  background: var(--donkey-forest);
-  color: #fff;
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.donkey-page__contact:hover {
-  background: var(--donkey-deep);
-}
-
-.donkey-page__contact:focus-visible {
-  outline: 3px solid var(--donkey-forest);
-  outline-offset: 4px;
-}
-
 .donkey-page__future .donkey-page__emphasis {
   padding-left: 0;
   border-left: 0;
@@ -822,18 +759,6 @@
   align-self: start;
   color: var(--donkey-forest);
   font-weight: 600;
-}
-
-.donkey-page .donkey-page__promise-quote {
-  margin-top: 2rem;
-  border-top: 2px solid var(--donkey-forest);
-  padding-top: 1.6rem;
-  color: var(--donkey-forest);
-  font-size: clamp(3.1rem, 4vw, 5.3rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
 }
 
 @media (max-width: 900px) {
@@ -959,12 +884,7 @@
   }
 
   .donkey-page__team {
-    padding-top: 4rem;
     padding-bottom: 5rem;
-  }
-
-  .donkey-page__page-links a {
-    flex: 1 1 14rem;
   }
 
   .donkey-page__team-grid {
@@ -985,11 +905,6 @@
     aspect-ratio: 4 / 3;
   }
 
-  .donkey-page__contact {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
 }
 
 @media (min-width: 901px) and (max-width: 1450px) {

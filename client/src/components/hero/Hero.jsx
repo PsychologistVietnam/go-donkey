@@ -64,8 +64,6 @@ export default function Hero() {
     >
       <div className="hero__container">
         <div className="hero__content">
-          <span className="hero__label">GoDonkey.org</span>
-
           <h1 className="hero__title" id="hero-title">
             Walk for Hope
           </h1>

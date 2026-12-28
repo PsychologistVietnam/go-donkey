@@ -4,6 +4,7 @@ import hopeEventImage from "../../assets/images/visits/hope-event.webp";
 import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
 import venueImage from "../../assets/images/visits/venue-house.webp";
 import heroImage from "../../assets/images/visits/visits-hero-optimized.jpg";
+import { contactEmail } from "../../data/contact";
 import { getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import useJourneyReveal from "./useJourneyReveal";
 import "./Journey.css";
@@ -18,8 +19,8 @@ const invitations = [
     action: "Explore school visits",
   },
   {
-    title: "Venue",
-    path: "visits/venue",
+    title: "A place to stay",
+    path: "visits/place-to-rest",
     image: venueImage,
     description: "Offer a safe place where the team and Go can rest overnight.",
     action: "Offer a place to stay",
@@ -91,7 +92,7 @@ function Visits() {
               A school, a place to rest, a community project or a new idea: tell us
               how our paths could cross during the journey.
             </p>
-            <a className="visits-hub__email-link" href="mailto:godonkey@gmail.com?subject=Go%20Donkey%20invitation">
+            <a className="visits-hub__email-link" href={`mailto:${contactEmail}?subject=Go%20Donkey%20invitation`}>
               Email us <span aria-hidden="true">↗</span>
             </a>
           </div>

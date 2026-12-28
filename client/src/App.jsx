@@ -38,6 +38,11 @@ function LegacyDonkeyRedirect() {
   return <Navigate to={getLocalizedPath("who-are-we", locale)} replace />;
 }
 
+function LegacyVenueRedirect() {
+  const { locale } = useParams();
+  return <Navigate to={getLocalizedPath("visits/place-to-rest", locale)} replace />;
+}
+
 function App() {
   return (
     <BrowserRouter useTransitions={false}>
@@ -60,7 +65,8 @@ function App() {
             <Route path="journey" element={<Journey />} />
             <Route path="visits" element={<Visits />} />
             <Route path="visits/school" element={<SchoolVisit />} />
-            <Route path="visits/venue" element={<VisitInvitation type="venue" />} />
+            <Route path="visits/place-to-rest" element={<VisitInvitation type="venue" />} />
+            <Route path="visits/venue" element={<LegacyVenueRedirect />} />
             <Route path="visits/project" element={<VisitInvitation type="project" />} />
             <Route path="visits/others" element={<VisitInvitation type="others" />} />
             <Route path="who-are-we" element={<Donkey />} />

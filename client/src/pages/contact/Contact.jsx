@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { contactEmail } from "../../data/contact";
 import "./Contact.css";
 
 const contactTopics = [
@@ -52,7 +53,7 @@ function Contact() {
             <div className="contact-page__contact-links">
               <div className="contact-page__contact-item">
                 <span className="contact-page__contact-icon" aria-hidden="true"><i className="fa-regular fa-envelope" /></span>
-                <div><strong>Email us</strong><a className="contact-page__hero-email" href="mailto:godonkey@gmail.com">godonkey@gmail.com</a></div>
+                <div><strong>Email us</strong><a className="contact-page__hero-email" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
               </div>
               <div className="contact-page__contact-item">
                 <span className="contact-page__contact-icon" aria-hidden="true"><i className="fa-solid fa-share-nodes" /></span>

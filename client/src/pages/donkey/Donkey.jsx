@@ -15,19 +15,12 @@ import "./Donkey.css";
 
 const mobileTeamMembers = [...teamMembers].sort((first, second) => first.mobileOrder - second.mobileOrder);
 
-const pageLinks = [
-  { label: "Meet the team", target: "team-members" },
-  { label: "Their stories", target: "animal-stories" },
-  { label: "Meet Go", target: "story-go" },
-  { label: "Animal welfare", target: "donkey-welfare-title" },
-  { label: "Our promise", target: "donkey-promise-title" },
-];
-
 const scrollMotionQuery = "(min-width: 601px) and (prefers-reduced-motion: no-preference)";
 
 const animalStories = [
   {
     id: "story-go",
+    slug: "go",
     name: "Go",
     label: "At the heart of the journey",
     image: donkeyImage,
@@ -42,6 +35,7 @@ const animalStories = [
   },
   {
     id: "story-jean-louis",
+    slug: "jean-louis",
     name: "Jean-Louis",
     label: "The curious companion",
     image: dogCardImage,
@@ -53,6 +47,7 @@ const animalStories = [
   },
   {
     id: "story-em-oi",
+    slug: "em-oi",
     name: "Em Oi",
     label: "A chance meeting in Đà Nẵng",
     image: catCardImage,
@@ -94,7 +89,7 @@ const cartFeatures = [
   ["Weather-resistant storage", "To protect our equipment, supplies and personal belongings.", "fa-box-archive"],
 ];
 
-function AnimalStories() {
+function AnimalStories({ locale }) {
   const timelineRef = useRef(null);
 
   useEffect(() => {
@@ -177,24 +172,34 @@ function AnimalStories() {
         </div>
         <div className="donkey-page__stories-layout" ref={timelineRef}>
           <div className="donkey-page__story-panels">
-            {animalStories.map(({ id, name, label, image, imageAlt, lead, paragraphs }, index) => (
-              <article className="donkey-page__story" id={id} key={id} aria-labelledby={`${id}-title`}>
-                <span className="donkey-page__story-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <div className="donkey-page__story-copy">
-                  <p className="donkey-page__story-label">{label}</p>
-                  <h3 id={`${id}-title`}>{name}</h3>
-                  {lead && (
-                    <p className="donkey-page__story-lead">
-                      {lead.map((line) => <span key={line}>{line}</span>)}
-                    </p>
-                  )}
-                  {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                </div>
-                <div className="donkey-page__story-media">
-                  <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
-                </div>
-              </article>
-            ))}
+            {animalStories.map(({ id, slug, name, label, image, imageAlt, lead, paragraphs }, index) => {
+              const profilePath = getLocalizedPath(`who-are-we/${slug}`, locale);
+
+              return (
+                <article className="donkey-page__story" id={id} key={id} aria-labelledby={`${id}-title`}>
+                  <span className="donkey-page__story-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="donkey-page__story-copy">
+                    <p className="donkey-page__story-label">{label}</p>
+                    <h3 id={`${id}-title`}>
+                      <Link className="donkey-page__story-name" to={profilePath}>{name}</Link>
+                    </h3>
+                    {lead && (
+                      <p className="donkey-page__story-lead">
+                        {lead.map((line) => <span key={line}>{line}</span>)}
+                      </p>
+                    )}
+                    {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                  <Link
+                    className="donkey-page__story-media"
+                    to={profilePath}
+                    aria-label={`View ${name}'s profile`}
+                  >
+                    <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -254,26 +259,9 @@ function Donkey() {
 
   return (
     <article className="donkey-page" aria-labelledby="who-are-we-title" ref={pageRef}>
-      <section className="donkey-page__team" aria-labelledby="who-are-we-title">
+      <section className="donkey-page__team" aria-label="Team members">
         <div className="donkey-page__team-inner">
-          <svg
-            className="donkey-page__team-mark"
-            viewBox="0 0 180 42"
-            aria-hidden="true"
-          >
-            <path d="M2 32h34m108 0h34" stroke="#6b984d" strokeWidth="3" strokeLinecap="round" />
-            <path d="m51 35 21-18 10 8L99 5l30 30m-47-10 7-7 8 9" fill="none" stroke="#284e32" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <h1 id="who-are-we-title" data-scroll-reveal>Our Donkey</h1>
-          <p className="donkey-page__team-lead" data-scroll-reveal>
-            Meet Go and the companions sharing this journey across Vietnam.
-          </p>
-          <nav className="donkey-page__page-links" aria-label="Explore this page" data-scroll-reveal>
-            {pageLinks.map(({ label, target }) => (
-              <a href={`#${target}`} key={target}>{label}</a>
-            ))}
-          </nav>
-
+          <h1 className="donkey-page__title" id="who-are-we-title">Who are we</h1>
           <ul className="donkey-page__team-grid" id="team-members">
             {(isPhone ? mobileTeamMembers : teamMembers).map((member) => (
               <li className="donkey-page__team-card" key={member.name}>
@@ -306,7 +294,7 @@ function Donkey() {
         </div>
       </section>
 
-      <AnimalStories />
+      <AnimalStories locale={locale} />
 
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
@@ -414,7 +402,6 @@ function Donkey() {
             <p>We will look for places where she can rest comfortably, with sufficient space, fresh water, appropriate food and protection from unsuitable weather conditions.</p>
             <p>If you own a farm, homestay, guesthouse or another property with suitable space for a donkey, we would love to hear from you.</p>
             <p>Your hospitality could make a meaningful contribution to our journey.</p>
-            <a className="donkey-page__contact" href="mailto:godonkey@gmail.com?subject=Offer%20Our%20Donkey%20a%20Place%20to%20Stay">Offer Our Donkey a Place to Stay</a>
           </div>
           <figure className="donkey-page__stay-photo" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
             <img src={donkeyRestImage} alt="Go resting beneath a shelter in a green rural setting" loading="lazy" decoding="async" />
@@ -451,7 +438,6 @@ function Donkey() {
               <p>We can change our plans. We can change our route. But we will never compromise the well-being of our animals.</p>
             </div>
           </div>
-          <p className="donkey-page__promise-quote" data-scroll-reveal>She is not carrying our mission. She is sharing it with us.</p>
         </div>
       </section>
     </article>
