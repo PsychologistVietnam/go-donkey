@@ -24,3 +24,9 @@ export function getLocalizedPath(page, language) {
 
   return `${languagePrefix}${pagePath}` || "/";
 }
+
+export function getDisplayLocale(language, english = "en-GB") {
+  if (language === "vi") return "vi-VN";
+  if (language === "nl") return "nl-NL";
+  return english;
+}

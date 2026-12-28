@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useRef } from "react";
 import communityGatheringImage from "../../assets/images/visits/community-gathering.webp";
 import hopeEventImage from "../../assets/images/visits/hope-event.webp";
@@ -65,11 +66,12 @@ const invitationPages = {
 };
 
 function VisitInvitation({ type }) {
+  const t = useSiteCopy();
   const invitation = invitationPages[type];
   const isVenue = type === "venue";
   const pageRef = useJourneyReveal();
   const dialogRef = useRef(null);
-  const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent(invitation.subject)}`;
+  const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent(t(invitation.subject))}`;
 
   return (
     <article
@@ -79,35 +81,35 @@ function VisitInvitation({ type }) {
     >
       <header className="page-hero visit-detail-page__hero editorial-split editorial-split--bleed">
         <div className="page-hero__copy">
-          <h1 id="visit-detail-title">{invitation.title}</h1>
-          <p className="page-hero__lead">{invitation.lead}</p>
-          <p className="page-hero__introduction">{invitation.introduction}</p>
+          <h1 id="visit-detail-title">{t(invitation.title)}</h1>
+          <p className="page-hero__lead">{t(invitation.lead)}</p>
+          <p className="page-hero__introduction">{t(invitation.introduction)}</p>
           <div className="visit-detail-page__hero-actions">
             <a className="visit-detail-page__email" href={emailHref}>
               {contactEmail} <span aria-hidden="true">↗</span>
             </a>
             {isVenue ? (
               <button className="journey-page__button" type="button" onClick={() => dialogRef.current?.showModal()}>
-                {invitation.action} <span aria-hidden="true">→</span>
+                {t(invitation.action)} <span aria-hidden="true">→</span>
               </button>
             ) : (
               <a className="journey-page__button" href={emailHref}>
-                {invitation.action} <span aria-hidden="true">→</span>
+                {t(invitation.action)} <span aria-hidden="true">→</span>
               </a>
             )}
           </div>
         </div>
         <div className="page-hero__image visit-detail-page__hero-image">
-          <img src={invitation.image} alt={invitation.imageAlt} fetchPriority="high" />
+          <img src={invitation.image} alt={t(invitation.imageAlt)} fetchPriority="high" />
         </div>
       </header>
 
       <section className="visit-detail-page__information journey-page__wrap editorial-split journey-page__reveal" aria-labelledby="visit-detail-information-title">
-        <h2 id="visit-detail-information-title">{invitation.heading}</h2>
+        <h2 id="visit-detail-information-title">{t(invitation.heading)}</h2>
         <ul>
-          {invitation.details.map((detail) => <li key={detail}>{detail}</li>)}
+          {invitation.details.map((detail) => <li key={detail}>{t(detail)}</li>)}
         </ul>
-        <p className="visit-detail-page__note">{invitation.note}</p>
+        <p className="visit-detail-page__note">{t(invitation.note)}</p>
       </section>
 
       {isVenue && <JourneyInquiryDialog dialogRef={dialogRef} formType="host" />}

@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
 import { usePosts } from "./usePosts";
@@ -21,6 +22,7 @@ function PostDate({ date, locale }) {
 }
 
 function PostCard({ post, locale }) {
+  const t = useSiteCopy();
   return (
     <article className={`blog-archive__card${post.image ? "" : " blog-archive__card--text"}`}>
       <Link className="blog-archive__card-link" to={getLocalizedPath(`stories/blog/${post.slug}`, locale)}>
@@ -36,7 +38,7 @@ function PostCard({ post, locale }) {
           </div>
           <h3>{post.title}</h3>
           <p>{post.excerpt}</p>
-          <span className="blog-archive__read-more">Read story <span aria-hidden="true">↗</span></span>
+          <span className="blog-archive__read-more">{t("Read story") + " "}<span aria-hidden="true">↗</span></span>
         </div>
       </Link>
     </article>
@@ -44,6 +46,7 @@ function PostCard({ post, locale }) {
 }
 
 function BlogArchive() {
+  const t = useSiteCopy();
   const { locale } = useParams();
   const [searchParams] = useSearchParams();
   const archivePath = getLocalizedPath("stories/blog", locale);
@@ -60,9 +63,9 @@ function BlogArchive() {
   return (
     <section className="page stories-page blog-archive" aria-labelledby="archive-title">
       <div className="page__container">
-        <h1 className="page__title" id="archive-title">Our Stories</h1>
+        <h1 className="page__title" id="archive-title">{t("Our Stories")}</h1>
 
-        {loading ? <p role="status">Loading stories…</p> : error ? (
+        {loading ? <p role="status">{t("Loading stories…")}</p> : error ? (
           <p role="alert">{error}</p>
         ) : featuredPost ? (
           <>
@@ -75,14 +78,14 @@ function BlogArchive() {
                     </div>
                   )}
                   <div className="blog-archive__feature-copy">
-                    <span className="blog-archive__feature-label">Featured story</span>
+                    <span className="blog-archive__feature-label">{t("Featured story")}</span>
                     <div className="blog-archive__meta">
                       <span>{featuredPost.category}</span>
                       <PostDate date={featuredPost.publishedAt} locale={locale} />
                     </div>
                     <h2 id="featured-post-title">{featuredPost.title}</h2>
                     <p>{featuredPost.excerpt}</p>
-                    <span className="blog-archive__read-more">Read story <span aria-hidden="true">↗</span></span>
+                    <span className="blog-archive__read-more">{t("Read story") + " "}<span aria-hidden="true">↗</span></span>
                   </div>
                 </Link>
               </article>
@@ -90,7 +93,7 @@ function BlogArchive() {
 
             {visiblePosts.length > 0 && (
               <section className="blog-archive__more" aria-labelledby="more-stories-title">
-                <h2 id="more-stories-title">More from the journal</h2>
+                <h2 id="more-stories-title">{t("More from the journal")}</h2>
                 <div className="blog-archive__grid">
                   {visiblePosts.map((post) => <PostCard key={post.id} post={post} locale={locale} />)}
                 </div>
@@ -99,8 +102,8 @@ function BlogArchive() {
             )}
 
                 {totalPages > 1 && (
-                  <nav className="blog-archive__pagination" aria-label="Blog pages">
-                    {currentPage > 1 && <Link to={pagePath(currentPage - 1)}>Previous</Link>}
+                  <nav className="blog-archive__pagination" aria-label={t("Blog pages")}>
+                    {currentPage > 1 && <Link to={pagePath(currentPage - 1)}>{t("Previous")}</Link>}
                     <div className="blog-archive__page-numbers">
                       {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
                         <Link
@@ -112,15 +115,15 @@ function BlogArchive() {
                         </Link>
                       ))}
                     </div>
-                    {currentPage < totalPages && <Link to={pagePath(currentPage + 1)}>Next</Link>}
+                    {currentPage < totalPages && <Link to={pagePath(currentPage + 1)}>{t("Next")}</Link>}
                   </nav>
                 )}
           </>
         ) : (
           <div className="blog-archive__empty" role="status">
-            <h2>Stories are on their way</h2>
-            <p>There are no blog posts to show yet. Please check back soon.</p>
-            {currentPage > 1 && <Link to={archivePath}>Back to the first page</Link>}
+            <h2>{t("Stories are on their way")}</h2>
+            <p>{t("There are no blog posts to show yet. Please check back soon.")}</p>
+            {currentPage > 1 && <Link to={archivePath}>{t("Back to the first page")}</Link>}
           </div>
         )}
       </div>

@@ -1,7 +1,10 @@
 import {useState, useEffect} from "react" ;
 import {fetchPost} from "./postApi" ;
+import { useSiteLanguage } from "../../routing/useSiteCopy";
+import { localizePost } from "./localizePost";
 
 export function usePost(slug) {
+    const language = useSiteLanguage();
     const [result, setResult] = useState({ slug: null, post: null, error: null });
 
     useEffect(() => {
@@ -27,5 +30,5 @@ export function usePost(slug) {
 
     // Slug mới phải vào loading ngay trong render, không đợi useEffect xóa bài cũ.
     const loading = result.slug !== slug;
-    return { post: loading ? null : result.post, loading, error: loading ? null : result.error };
+    return { post: loading ? null : localizePost(result.post, language), loading, error: loading ? null : result.error };
 }

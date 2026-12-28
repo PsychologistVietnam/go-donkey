@@ -1,3 +1,5 @@
+import { useSiteCopy, useSiteLanguage } from "../../routing/useSiteCopy";
+import { getDisplayLocale } from "../../routing/paths";
 import { useEffect, useState } from "react";
 import "./Countdown.css";
 
@@ -46,6 +48,8 @@ export default function Countdown({
   targetDate,
   title = "Journey Starts In",
 }) {
+  const t = useSiteCopy();
+  const language = useSiteLanguage();
   const date = parseLocalDate(targetDate);
   const [remainingSeconds, setRemainingSeconds] = useState(() =>
     getRemainingSeconds(date),
@@ -67,14 +71,14 @@ export default function Countdown({
     return () => window.clearInterval(intervalId);
   }, [targetDate]);
 
-  const dateLabel = new Intl.DateTimeFormat("en-US", {
+  const dateLabel = new Intl.DateTimeFormat(getDisplayLocale(language, "en-US"), {
     month: "long",
     day: "numeric",
     year: "numeric",
   }).format(date);
 
   return (
-    <section className="countdown" aria-label={title}>
+    <section className="countdown" aria-label={t(title)}>
       <div className="countdown__event">
         <i
           className="fa-solid fa-calendar-days countdown__calendar"
@@ -82,7 +86,7 @@ export default function Countdown({
         />
         <div className="countdown__event-copy">
           <div className="countdown__title">
-            <span>{title}</span>
+            <span>{t(title)}</span>
             <i className="fa-solid fa-sparkles" aria-hidden="true" />
           </div>
           <time className="countdown__date" dateTime={targetDate}>
@@ -91,7 +95,7 @@ export default function Countdown({
         </div>
       </div>
 
-      <div className="countdown__timer" role="timer" aria-label="Time remaining">
+      <div className="countdown__timer" role="timer" aria-label={t("Time remaining")}>
         {units.map(({ label, seconds, pad }) => {
           const value =
             label === "Days"
@@ -101,7 +105,7 @@ export default function Countdown({
           return (
             <div className="countdown__unit" key={label}>
               <strong>{formatValue(value, pad)}</strong>
-              <span>{label}</span>
+              <span>{t(label)}</span>
             </div>
           );
         })}

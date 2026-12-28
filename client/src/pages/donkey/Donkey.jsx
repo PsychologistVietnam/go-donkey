@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
@@ -90,6 +91,7 @@ const cartFeatures = [
 ];
 
 function AnimalStories({ locale }) {
+  const t = useSiteCopy();
   const timelineRef = useRef(null);
 
   useEffect(() => {
@@ -167,8 +169,8 @@ function AnimalStories({ locale }) {
     <section className="donkey-page__stories" id="animal-stories" aria-labelledby="animal-stories-title">
       <div className="donkey-page__wrap">
         <div className="donkey-page__stories-heading" data-scroll-reveal>
-          <h2 id="animal-stories-title">Three companions, one journey</h2>
-          <p>Meet the animals who give the Go Donkey story its heart.</p>
+          <h2 id="animal-stories-title">{t("Three companions, one journey")}</h2>
+          <p>{t("Meet the animals who give the Go Donkey story its heart.")}</p>
         </div>
         <div className="donkey-page__stories-layout" ref={timelineRef}>
           <div className="donkey-page__story-panels">
@@ -179,23 +181,23 @@ function AnimalStories({ locale }) {
                 <article className="donkey-page__story" id={id} key={id} aria-labelledby={`${id}-title`}>
                   <span className="donkey-page__story-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div className="donkey-page__story-copy">
-                    <p className="donkey-page__story-label">{label}</p>
+                    <p className="donkey-page__story-label">{t(label)}</p>
                     <h3 id={`${id}-title`}>
                       <Link className="donkey-page__story-name" to={profilePath}>{name}</Link>
                     </h3>
                     {lead && (
                       <p className="donkey-page__story-lead">
-                        {lead.map((line) => <span key={line}>{line}</span>)}
+                        {lead.map((line) => <span key={line}>{t(line)}</span>)}
                       </p>
                     )}
-                    {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    {paragraphs.map((paragraph) => <p key={paragraph}>{t(paragraph)}</p>)}
                   </div>
                   <Link
                     className="donkey-page__story-media"
                     to={profilePath}
-                    aria-label={`View ${name}'s profile`}
+                    aria-label={t("View {name}'s profile", { name: name })}
                   >
-                    <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+                    <img src={image} alt={t(imageAlt)} loading="lazy" decoding="async" />
                   </Link>
                 </article>
               );
@@ -208,6 +210,7 @@ function AnimalStories({ locale }) {
 }
 
 function Donkey() {
+  const t = useSiteCopy();
   const { locale } = useParams();
   const pageRef = useRef(null);
   const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 600px)").matches);
@@ -259,18 +262,18 @@ function Donkey() {
 
   return (
     <article className="donkey-page" aria-labelledby="who-are-we-title" ref={pageRef}>
-      <section className="donkey-page__team" aria-label="Team members">
+      <section className="donkey-page__team" aria-label={t("Team members")}>
         <div className="donkey-page__team-inner">
-          <h1 className="donkey-page__title" id="who-are-we-title">Who are we</h1>
+          <h1 className="donkey-page__title" id="who-are-we-title">{t("Who are we")}</h1>
           <ul className="donkey-page__team-grid" id="team-members">
             {(isPhone ? mobileTeamMembers : teamMembers).map((member) => (
               <li className="donkey-page__team-card" key={member.name}>
-                <Link to={getLocalizedPath(`who-are-we/${member.slug}`, locale)} aria-label={`Read ${member.name}'s profile`}>
+                <Link to={getLocalizedPath(`who-are-we/${member.slug}`, locale)} aria-label={t("Read {name}'s profile", { name: member.name })}>
                   <div className="donkey-page__team-photo-frame">
                     <img
                       className={`donkey-page__team-photo${member.zoomPortrait ? " donkey-page__team-photo--zoomed" : ""}`}
                       src={member.image}
-                      alt={member.imageAlt ?? `Portrait of ${member.name}`}
+                      alt={member.imageAlt ?? t("Portrait of {name}", { name: member.name })}
                       style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
                       loading="lazy"
                       decoding="async"
@@ -281,9 +284,9 @@ function Donkey() {
                       <div className="donkey-page__team-fact" key={key}>
                         <dt>
                           <i className={`fa-solid ${icon}`} aria-hidden="true" />
-                          <span>{label}:</span>
+                          <span>{t(label)}:</span>
                         </dt>
-                        <dd>{member[key]}</dd>
+                        <dd>{t(member[key])}</dd>
                       </div>
                     ))}
                   </dl>
@@ -298,44 +301,44 @@ function Donkey() {
 
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
-          <h2 id="donkey-welfare-title">Animal Welfare Comes First</h2>
-          <p>Go, Jean-Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.</p>
+          <h2 id="donkey-welfare-title">{t("Animal Welfare Comes First")}</h2>
+          <p>{t("Go, Jean-Louis and Em Oi are members of our team. Each has different needs, and their physical and emotional well-being comes before any plan for the journey.")}</p>
           <figure className="donkey-page__welfare-photo">
-            <img src={restingImage} alt="A donkey resting in a safe enclosure" loading="lazy" decoding="async" />
+            <img src={restingImage} alt={t("A donkey resting in a safe enclosure")} loading="lazy" decoding="async" />
           </figure>
         </div>
         <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-          <p>We will adapt their daily care to what each animal needs:</p>
-          <ul className="donkey-page__needs">{welfareNeeds.map((need) => <li key={need}>{need}</li>)}</ul>
-          <p>We will pay attention to Go's, Jean-Louis's and Em Oi's behaviour, appetite, energy and physical condition. A donkey, a dog and a cat respond differently to travel, noise and unfamiliar places.</p>
-          <p>If Go or Jean-Louis needs to stop, we will stop. Em Oi will have a secure place to rest and will never be expected to keep pace on foot. If any of them shows signs of discomfort, exhaustion or illness, we will adjust our plans and seek veterinary care when needed.</p>
-          <p className="donkey-page__emphasis">No appointment, school visit, sponsorship agreement or daily distance target will ever take priority over the welfare of our animals.</p>
+          <p>{t("We will adapt their daily care to what each animal needs:")}</p>
+          <ul className="donkey-page__needs">{welfareNeeds.map((need) => <li key={need}>{t(need)}</li>)}</ul>
+          <p>{t("We will pay attention to Go's, Jean-Louis's and Em Oi's behaviour, appetite, energy and physical condition. A donkey, a dog and a cat respond differently to travel, noise and unfamiliar places.")}</p>
+          <p>{t("If Go or Jean-Louis needs to stop, we will stop. Em Oi will have a secure place to rest and will never be expected to keep pace on foot. If any of them shows signs of discomfort, exhaustion or illness, we will adjust our plans and seek veterinary care when needed.")}</p>
+          <p className="donkey-page__emphasis">{t("No appointment, school visit, sponsorship agreement or daily distance target will ever take priority over the welfare of our animals.")}</p>
         </div>
       </section>
 
       <section className="donkey-page__band" aria-labelledby="donkey-weight-title">
         <div className="donkey-page__wrap donkey-page__band-inner editorial-split">
           <div className="donkey-page__band-heading" data-scroll-reveal>
-            <h2 id="donkey-weight-title">How Much Weight Will She Pull?</h2>
+            <h2 id="donkey-weight-title">{t("How Much Weight Will She Pull?")}</h2>
             <div className="donkey-page__weight-guide">
               <div className="donkey-page__weight-guide-table">
-                <h3 id="donkey-weight-guide-title">For a 100 kg donkey</h3>
+                <h3 id="donkey-weight-guide-title">{t("For a 100 kg donkey")}</h3>
                 <table aria-labelledby="donkey-weight-guide-title">
                   <thead>
                     <tr>
-                      <th scope="col">Load type</th>
-                      <th scope="col">General upper guideline</th>
-                      <th scope="col">Our plan</th>
+                      <th scope="col">{t("Load type")}</th>
+                      <th scope="col">{t("General upper guideline")}</th>
+                      <th scope="col">{t("Our plan")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row">Carrying on her back</th>
+                      <th scope="row">{t("Carrying on her back")}</th>
                       <td>25 kg</td>
                       <td>0 kg</td>
                     </tr>
                     <tr>
-                      <th scope="row">Pulling a wheeled cart</th>
+                      <th scope="row">{t("Pulling a wheeled cart")}</th>
                       <td>200 kg</td>
                       <td className="donkey-page__weight-guide-plan">70 kg</td>
                     </tr>
@@ -345,97 +348,97 @@ function Donkey() {
             </div>
           </div>
           <div data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-            <p>Our donkey weighs more than 100 kilograms, while our specially designed cart has a target total weight of approximately 70 kilograms, including our luggage and equipment.</p>
-            <p>Pulling a well-balanced wheeled cart is different from carrying weight directly on the back. The effort required depends on several factors, including the terrain, road surface, gradient, wheel resistance, weather conditions and the donkey's physical condition.</p>
-            <p>For this reason, we will not rely solely on weight calculations. We will continually evaluate whether the workload is appropriate and comfortable for her.</p>
+            <p>{t("Our donkey weighs more than 100 kilograms, while our specially designed cart has a target total weight of approximately 70 kilograms, including our luggage and equipment.")}</p>
+            <p>{t("Pulling a well-balanced wheeled cart is different from carrying weight directly on the back. The effort required depends on several factors, including the terrain, road surface, gradient, wheel resistance, weather conditions and the donkey's physical condition.")}</p>
+            <p>{t("For this reason, we will not rely solely on weight calculations. We will continually evaluate whether the workload is appropriate and comfortable for her.")}</p>
           </div>
         </div>
       </section>
 
       <section className="donkey-page__cart-layout editorial-split editorial-split--bleed" aria-labelledby="donkey-cart-title">
         <div>
-          <h2 id="donkey-cart-title">Our Custom-Built Cart</h2>
-          <p>Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.</p>
-          <p>During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.</p>
+          <h2 id="donkey-cart-title">{t("Our Custom-Built Cart")}</h2>
+          <p>{t("Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.")}</p>
+          <p>{t("During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.")}</p>
         </div>
         <figure className="donkey-page__cart-photo">
-          <img src={cartImage} alt="The custom-built expedition cart with storage, suspension and supporting legs" loading="lazy" decoding="async" />
+          <img src={cartImage} alt={t("The custom-built expedition cart with storage, suspension and supporting legs")} loading="lazy" decoding="async" />
         </figure>
       </section>
 
       <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
-        <ul aria-label="Cart features">{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{name}</strong><span>{description}</span></div></li>)}</ul>
+        <ul aria-label={t("Cart features")}>{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{t(name)}</strong><span>{t(description)}</span></div></li>)}</ul>
         <div className="donkey-page__cart-note">
-          <p>Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.</p>
+          <p>{t("Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.")}</p>
           <img src={trailImage} alt="" width="2172" height="724" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <div className="donkey-page__wrap donkey-page__practical">
         <section aria-labelledby="donkey-break-title" data-scroll-reveal>
-          <h2 id="donkey-break-title">Taking a Break</h2>
+          <h2 id="donkey-break-title">{t("Taking a Break")}</h2>
           <figure className="donkey-page__break-photo">
-            <img src={restingImage} alt="A donkey lying down and resting in a safe outdoor area" loading="lazy" decoding="async" />
+            <img src={restingImage} alt={t("A donkey lying down and resting in a safe outdoor area")} loading="lazy" decoding="async" />
           </figure>
-          <p>Whenever we stop for a longer break, we can deploy the supporting legs of our cart, allowing it to stand independently.</p>
-          <p>This means that we can disconnect our donkey from the cart and give her the opportunity to move freely within a safe area, rest, eat and drink without being attached to any equipment.</p>
-          <p>We will also regularly inspect her harness and check for signs of irritation, pressure or discomfort.</p>
-          <p className="donkey-page__emphasis">Our breaks are not determined solely by our own needs. Her needs are equally important.</p>
+          <p>{t("Whenever we stop for a longer break, we can deploy the supporting legs of our cart, allowing it to stand independently.")}</p>
+          <p>{t("This means that we can disconnect our donkey from the cart and give her the opportunity to move freely within a safe area, rest, eat and drink without being attached to any equipment.")}</p>
+          <p>{t("We will also regularly inspect her harness and check for signs of irritation, pressure or discomfort.")}</p>
+          <p className="donkey-page__emphasis">{t("Our breaks are not determined solely by our own needs. Her needs are equally important.")}</p>
         </section>
         <section aria-labelledby="donkey-road-title" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-          <h2 id="donkey-road-title">Safety on the Road</h2>
+          <h2 id="donkey-road-title">{t("Safety on the Road")}</h2>
           <figure className="donkey-page__road-photo">
-            <img src={mountainRoadImage} alt="A winding mountain road near Đà Lạt, Vietnam" loading="lazy" decoding="async" />
+            <img src={mountainRoadImage} alt={t("A winding mountain road near Đà Lạt, Vietnam")} loading="lazy" decoding="async" />
           </figure>
-          <p>Travelling through Vietnam presents many different challenges, from busy rural roads and steep mountain slopes to heavy rainfall and high temperatures.</p>
-          <p>We will make every reasonable effort to reduce these risks by choosing suitable routes, avoiding unnecessary traffic, monitoring weather conditions and adjusting our daily walking schedule.</p>
-          <p>Whenever road conditions become unsuitable or unsafe for our donkey, we will look for an alternative route or another safe solution.</p>
-          <p className="donkey-page__emphasis">We would rather take a longer route than expose her to unnecessary risks.</p>
+          <p>{t("Travelling through Vietnam presents many different challenges, from busy rural roads and steep mountain slopes to heavy rainfall and high temperatures.")}</p>
+          <p>{t("We will make every reasonable effort to reduce these risks by choosing suitable routes, avoiding unnecessary traffic, monitoring weather conditions and adjusting our daily walking schedule.")}</p>
+          <p>{t("Whenever road conditions become unsuitable or unsafe for our donkey, we will look for an alternative route or another safe solution.")}</p>
+          <p className="donkey-page__emphasis">{t("We would rather take a longer route than expose her to unnecessary risks.")}</p>
         </section>
       </div>
 
       <section className="donkey-page__stay" aria-labelledby="donkey-stay-title">
         <div className="donkey-page__wrap donkey-page__stay-inner editorial-split">
           <div className="donkey-page__stay-copy" data-scroll-reveal>
-            <h2 id="donkey-stay-title">Where Will Our Donkey Sleep?</h2>
-            <p>Finding a safe overnight location for our donkey will always be our first consideration when looking for accommodation.</p>
-            <p>We will look for places where she can rest comfortably, with sufficient space, fresh water, appropriate food and protection from unsuitable weather conditions.</p>
-            <p>If you own a farm, homestay, guesthouse or another property with suitable space for a donkey, we would love to hear from you.</p>
-            <p>Your hospitality could make a meaningful contribution to our journey.</p>
+            <h2 id="donkey-stay-title">{t("Where Will Our Donkey Sleep?")}</h2>
+            <p>{t("Finding a safe overnight location for our donkey will always be our first consideration when looking for accommodation.")}</p>
+            <p>{t("We will look for places where she can rest comfortably, with sufficient space, fresh water, appropriate food and protection from unsuitable weather conditions.")}</p>
+            <p>{t("If you own a farm, homestay, guesthouse or another property with suitable space for a donkey, we would love to hear from you.")}</p>
+            <p>{t("Your hospitality could make a meaningful contribution to our journey.")}</p>
           </div>
           <figure className="donkey-page__stay-photo" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-            <img src={donkeyRestImage} alt="Go resting beneath a shelter in a green rural setting" loading="lazy" decoding="async" />
+            <img src={donkeyRestImage} alt={t("Go resting beneath a shelter in a green rural setting")} loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>
 
       <section className="donkey-page__future donkey-page__wrap" aria-labelledby="donkey-future-title">
-        <h2 id="donkey-future-title" data-scroll-reveal>What Happens After Our Journey?</h2>
+        <h2 id="donkey-future-title" data-scroll-reveal>{t("What Happens After Our Journey?")}</h2>
         <div className="donkey-page__future-layout editorial-split">
           <figure className="donkey-page__future-photo" data-scroll-reveal>
-            <img src={grazingImage} alt="A donkey walking through a grassy field" loading="lazy" decoding="async" />
+            <img src={grazingImage} alt={t("A donkey walking through a grassy field")} loading="lazy" decoding="async" />
           </figure>
           <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-            <p>Our responsibility towards our donkey does not end when we reach our final destination.</p>
-            <p>After completing the expedition, our plan is to bring her back to the Puppy Farm in Đà Lạt, where she originally came from and where she is familiar with her surroundings.</p>
-            <p>We want her to return to a comfortable and familiar environment where she can continue her life after the adventure.</p>
-            <p className="donkey-page__emphasis">Her future matters just as much as the journey itself.</p>
+            <p>{t("Our responsibility towards our donkey does not end when we reach our final destination.")}</p>
+            <p>{t("After completing the expedition, our plan is to bring her back to the Puppy Farm in Đà Lạt, where she originally came from and where she is familiar with her surroundings.")}</p>
+            <p>{t("We want her to return to a comfortable and familiar environment where she can continue her life after the adventure.")}</p>
+            <p className="donkey-page__emphasis">{t("Her future matters just as much as the journey itself.")}</p>
           </div>
         </div>
       </section>
 
       <section className="donkey-page__promise" aria-labelledby="donkey-promise-title">
         <div className="donkey-page__wrap donkey-page__promise-inner">
-          <h2 id="donkey-promise-title" data-scroll-reveal>Our Promise</h2>
+          <h2 id="donkey-promise-title" data-scroll-reveal>{t("Our Promise")}</h2>
           <div className="donkey-page__promise-columns">
             <div data-scroll-reveal>
-              <p>We have an ambitious goal of walking approximately 3,450 kilometres through Vietnam. However, completing that distance is not our ultimate measure of success.</p>
-              <p>A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that Go, Jean-Louis and Em Oi remain healthy, comfortable and well cared for.</p>
+              <p>{t("We have an ambitious goal of walking approximately 3,450 kilometres through Vietnam. However, completing that distance is not our ultimate measure of success.")}</p>
+              <p>{t("A successful journey is one in which we can raise awareness of mental health, support suicide prevention, connect with communities and ensure that Go, Jean-Louis and Em Oi remain healthy, comfortable and well cared for.")}</p>
             </div>
             <div className="donkey-page__promise-decisions" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
-              <p>If our journey needs to change, we will change it.</p>
-              <p>If our journey needs to stop, we will stop it.</p>
-              <p>We can change our plans. We can change our route. But we will never compromise the well-being of our animals.</p>
+              <p>{t("If our journey needs to change, we will change it.")}</p>
+              <p>{t("If our journey needs to stop, we will stop it.")}</p>
+              <p>{t("We can change our plans. We can change our route. But we will never compromise the well-being of our animals.")}</p>
             </div>
           </div>
         </div>

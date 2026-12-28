@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   MapContainer,
@@ -104,6 +105,7 @@ function JourneyMap({
   scrollWheelZoom = true,
   showLocationPopup = true,
 }) {
+  const t = useSiteCopy();
   const [vectorReady, setVectorReady] = useState(false);
   const [vectorFailed, setVectorFailed] = useState(false);
   const onVectorReady = useCallback(() => setVectorReady(true), []);
@@ -204,28 +206,28 @@ function JourneyMap({
 
           {showLocationPopup && <Popup>
             <div className="journey-map__popup">
-              <span className="journey-map__popup-label">DEMO LOCATION</span>
+              <span className="journey-map__popup-label">{t("DEMO LOCATION")}</span>
 
               <h3 className="journey-map__popup-title">
-                {location.city}, {location.country}
+                {location.city}, {t(location.country)}
               </h3>
 
               <span
                 className={`journey-map__activity journey-map__activity--${location.status}`}
               >
                 <i className={`fa-solid ${activity.icon}`} aria-hidden="true" />
-                {activity.label}
+                {t(activity.label)}
               </span>
 
               <p className="journey-map__popup-description">
-                {activity.description}
+                {t(activity.description)}
               </p>
 
               <div className="journey-map__popup-time">
                 <i className="fa-regular fa-clock" aria-hidden="true" />
                 {location.updatedAt
                   ? `Updated ${new Date(location.updatedAt).toLocaleString("en-GB")}`
-                  : "Sample data — not live GPS"}
+                  : t("Sample data — not live GPS")}
               </div>
             </div>
           </Popup>}

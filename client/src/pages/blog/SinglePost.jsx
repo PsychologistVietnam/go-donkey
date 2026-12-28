@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { Link, useParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
 import { usePost } from "./usePost";
@@ -59,10 +60,11 @@ function ArticleBlock({ block, locale }) {
 }
 
 function PostLoading() {
+  const t = useSiteCopy();
   return (
-    <section className="page stories-page single-post" aria-label="Loading story" aria-busy="true">
+    <section className="page stories-page single-post" aria-label={t("Loading story")} aria-busy="true">
       <div className="page__container single-post__container">
-        <p className="single-post__breadcrumb" role="status">Loading story…</p>
+        <p className="single-post__breadcrumb" role="status">{t("Loading story…")}</p>
         <div className="single-post__layout" aria-hidden="true">
           <div className="single-post__article">
             <div className="single-post__placeholder single-post__placeholder--cover" />
@@ -86,6 +88,7 @@ function PostLoading() {
 }
 
 function SinglePost() {
+  const t = useSiteCopy();
   const { locale, slug } = useParams();
   const archivePath = getLocalizedPath("stories/blog", locale);
   const { post, loading, error } = usePost(slug);
@@ -100,9 +103,9 @@ function SinglePost() {
     return (
       <section className="page stories-page single-post" aria-labelledby="post-error-title">
         <div className="page__container single-post__not-found">
-          <h1 id="post-error-title">Could not load this story</h1>
+          <h1 id="post-error-title">{t("Could not load this story")}</h1>
           <p role="alert">{error}</p>
-          <Link className="page__button" to={archivePath}>Explore More Stories</Link>
+          <Link className="page__button" to={archivePath}>{t("Explore More Stories")}</Link>
         </div>
       </section>
     );
@@ -112,9 +115,9 @@ function SinglePost() {
     return (
       <section className="page stories-page single-post" aria-labelledby="post-not-found-title">
         <div className="page__container single-post__not-found">
-          <h1 id="post-not-found-title">Story not found</h1>
-          <p>We couldn't find this story. It may have moved or the link may be incorrect.</p>
-          <Link className="page__button" to={archivePath}>Explore More Stories</Link>
+          <h1 id="post-not-found-title">{t("Story not found")}</h1>
+          <p>{t("We couldn't find this story. It may have moved or the link may be incorrect.")}</p>
+          <Link className="page__button" to={archivePath}>{t("Explore More Stories")}</Link>
         </div>
       </section>
     );
@@ -128,10 +131,10 @@ function SinglePost() {
   return (
     <section className="page stories-page single-post" aria-labelledby="post-title">
       <div className="page__container single-post__container">
-        <nav className="single-post__breadcrumb" aria-label="Breadcrumb">
+        <nav className="single-post__breadcrumb" aria-label={t("Breadcrumb")}>
           <ol>
-            <li><Link to={getLocalizedPath("blog", locale)}>Blog &amp; Video</Link></li>
-            <li><Link to={archivePath}>Our Stories</Link></li>
+            <li><Link to={getLocalizedPath("blog", locale)}>{t("Blog & Video")}</Link></li>
+            <li><Link to={archivePath}>{t("Our Stories")}</Link></li>
             <li aria-current="page">{post.title}</li>
           </ol>
         </nav>
@@ -173,21 +176,17 @@ function SinglePost() {
             />
 
             {(previousPost || nextPost) && (
-              <nav className="single-post__adjacent" aria-label="Previous and next stories">
+              <nav className="single-post__adjacent" aria-label={t("Previous and next stories")}>
                 {previousPost && (
                   <Link className="single-post__adjacent-link--previous" to={getLocalizedPath(`stories/blog/${previousPost.slug}`, locale)}>
                     <span className="single-post__adjacent-label">
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-                      Previous Post
-                    </span>
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true" />{t("Previous Post")}</span>
                     <strong>{previousPost.title}</strong>
                   </Link>
                 )}
                 {nextPost && (
                   <Link className="single-post__adjacent-link--next" to={getLocalizedPath(`stories/blog/${nextPost.slug}`, locale)}>
-                    <span className="single-post__adjacent-label">
-                      Next Post
-                      <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                    <span className="single-post__adjacent-label">{t("Next Post")}<i className="fa-solid fa-arrow-right" aria-hidden="true" />
                     </span>
                     <strong>{nextPost.title}</strong>
                   </Link>
@@ -197,7 +196,7 @@ function SinglePost() {
           </article>
 
           <aside className="single-post__sidebar" aria-labelledby="more-stories-title">
-            <h2 id="more-stories-title">More Stories</h2>
+            <h2 id="more-stories-title">{t("More Stories")}</h2>
             <div className="single-post__related-list">
               {moreStories.map((item) => (
                 <article className={`single-post__related${item.image ? "" : " single-post__related--text"}`} key={item.id}>
@@ -211,7 +210,7 @@ function SinglePost() {
                 </article>
               ))}
             </div>
-            <Link className="page__button" to={archivePath}>Explore More Stories</Link>
+            <Link className="page__button" to={archivePath}>{t("Explore More Stories")}</Link>
           </aside>
         </div>
       </div>

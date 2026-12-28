@@ -1,3 +1,5 @@
+import { useSiteCopy, useSiteLanguage } from "../../routing/useSiteCopy";
+import { getDisplayLocale } from "../../routing/paths";
 import JourneyMap from "../map/JourneyMap";
 import JourneyPlanner from "./JourneyPlanner";
 import useJourneyPlanner from "./useJourneyPlanner";
@@ -13,6 +15,8 @@ const routeActivity = {
 };
 
 function HomeJourneyMap() {
+  const t = useSiteCopy();
+  const displayLocale = getDisplayLocale(useSiteLanguage());
   const planner = useJourneyPlanner();
   const { selectedDistanceKm, planDay, planLocation, planPath, planProgress, planDate } = planner;
   const plannedDistanceKm = Math.round(Math.min(selectedDistanceKm, totalPlannedRouteKm));
@@ -22,8 +26,8 @@ function HomeJourneyMap() {
     <section className="home-journey-map" aria-labelledby="home-journey-map-title">
       <div className="home-journey-map__inner">
         <div className="home-journey-map__heading">
-          <h2 id="home-journey-map-title">Follow the Journey</h2>
-          <p>Explore the planned route through Vietnam. Public live updates will appear here when the walk begins.</p>
+          <h2 id="home-journey-map-title">{t("Follow the Journey")}</h2>
+          <p>{t("Explore the planned route through Vietnam. Public live updates will appear here when the walk begins.")}</p>
         </div>
 
         <div className="home-journey-map__layout">
@@ -45,41 +49,41 @@ function HomeJourneyMap() {
 
           <aside className="home-journey-map__overview" aria-labelledby="home-journey-overview-title">
             <div className="home-journey-map__overview-heading">
-              <h3 id="home-journey-overview-title">Journey Overview</h3>
+              <h3 id="home-journey-overview-title">{t("Journey Overview")}</h3>
               <div
                 className="home-journey-map__progress-ring"
                 style={{ "--home-journey-progress": `${planProgress}%` }}
-                aria-label={`${planProgress}% of illustrated route`}
+                aria-label={t("{value}% of illustrated route", { value: planProgress })}
               >
                 <strong>{planProgress}%</strong>
-                <span>of route</span>
+                <span>{t("of route")}</span>
               </div>
             </div>
 
             <dl className="home-journey-map__details">
               <div>
-                <dt><i className="fa-solid fa-location-dot" aria-hidden="true" />Location</dt>
+                <dt><i className="fa-solid fa-location-dot" aria-hidden="true" />{t("Location")}</dt>
                 <dd>{planLocation.city}</dd>
               </div>
               <div>
-                <dt><i className="fa-regular fa-calendar" aria-hidden="true" />Planned date</dt>
+                <dt><i className="fa-regular fa-calendar" aria-hidden="true" />{t("Planned date")}</dt>
                 <dd>{planDate}</dd>
               </div>
               <div>
-                <dt><i className="fa-regular fa-calendar-days" aria-hidden="true" />Duration</dt>
-                <dd>350 days</dd>
+                <dt><i className="fa-regular fa-calendar-days" aria-hidden="true" />{t("Duration")}</dt>
+                <dd>{t("350 days")}</dd>
               </div>
               <div>
-                <dt><i className="fa-solid fa-route" aria-hidden="true" />Route</dt>
-                <dd>{Math.round(totalPlannedRouteKm).toLocaleString("en-GB")} km</dd>
+                <dt><i className="fa-solid fa-route" aria-hidden="true" />{t("Route")}</dt>
+                <dd>{Math.round(totalPlannedRouteKm).toLocaleString(displayLocale)} km</dd>
               </div>
               <div>
-                <dt><i className="fa-solid fa-person-walking" aria-hidden="true" />Distance previewed</dt>
-                <dd>{plannedDistanceKm.toLocaleString("en-GB")} km</dd>
+                <dt><i className="fa-solid fa-person-walking" aria-hidden="true" />{t("Distance previewed")}</dt>
+                <dd>{plannedDistanceKm.toLocaleString(displayLocale)} km</dd>
               </div>
               <div>
-                <dt><i className="fa-solid fa-shoe-prints" aria-hidden="true" />Steps previewed</dt>
-                <dd>{plannedSteps.toLocaleString("en-GB")}</dd>
+                <dt><i className="fa-solid fa-shoe-prints" aria-hidden="true" />{t("Steps previewed")}</dt>
+                <dd>{plannedSteps.toLocaleString(displayLocale)}</dd>
               </div>
             </dl>
           </aside>

@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getLocalizedPath } from "../../routing/paths";
@@ -90,27 +91,28 @@ function VideoDate({ date, locale }) {
 }
 
 function VideoCard({ video, featured = false, locale, onOpen }) {
+  const t = useSiteCopy();
   const TitleTag = featured ? "h2" : "h3";
 
   return (
     <article className={`video-archive__card${featured ? " video-archive__card--featured" : ""}`}>
       <div className="video-archive__thumbnail">
-        <img src={video.image} alt={video.imageAlt} loading="lazy" decoding="async" />
+        <img src={video.image} alt={t(video.imageAlt)} loading="lazy" decoding="async" />
         <span className="video-archive__play-icon" aria-hidden="true">
           <i className="fa-solid fa-play" />
         </span>
         {video.duration && <span className="video-archive__duration">{video.duration}</span>}
       </div>
       <div className="video-archive__card-copy">
-        <span className="video-archive__category">{video.category}</span>
-        <TitleTag id={`video-${video.id}-title`}>{video.title}</TitleTag>
-        <p>{video.excerpt}</p>
+        <span className="video-archive__category">{t(video.category)}</span>
+        <TitleTag id={`video-${video.id}-title`}>{t(video.title)}</TitleTag>
+        <p>{t(video.excerpt)}</p>
         <VideoDate date={video.date} locale={locale} />
       </div>
       <button
         className="video-archive__card-hit"
         type="button"
-        aria-label={video.youtubeUrl ? `Play ${video.title}` : `View ${video.title} video preview`}
+        aria-label={video.youtubeUrl ? t("Play {name}", { name: video.title }) : t("View {name} video preview", { name: video.title })}
         onClick={(event) => onOpen(video, event.currentTarget)}
       />
     </article>
@@ -118,6 +120,7 @@ function VideoCard({ video, featured = false, locale, onOpen }) {
 }
 
 function YouTubePlayer({ videoId, videoUrl }) {
+  const t = useSiteCopy();
   const mountRef = useRef(null);
   const [state, setState] = useState({ status: "loading", message: "Loading video…" });
 
@@ -165,9 +168,9 @@ function YouTubePlayer({ videoId, videoUrl }) {
       <div className="video-archive__player-mount" ref={mountRef} />
       {state.status !== "ready" && (
         <div className="video-archive__player-message" role="status">
-          <p>{state.message}</p>
+          <p>{t(state.message)}</p>
           {state.status === "error" && (
-            <a href={videoUrl} target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+            <a href={videoUrl} target="_blank" rel="noopener noreferrer">{t("Open on YouTube")}</a>
           )}
         </div>
       )}
@@ -176,6 +179,7 @@ function YouTubePlayer({ videoId, videoUrl }) {
 }
 
 function VideoArchive() {
+  const t = useSiteCopy();
   const { locale } = useParams();
   const [searchParams] = useSearchParams();
   const [selectedVideo, setSelectedVideo] = useState(
@@ -223,13 +227,13 @@ function VideoArchive() {
   return (
     <section className="page stories-page video-archive" aria-labelledby="video-archive-title">
       <div className="page__container">
-        <nav className="single-post__breadcrumb" aria-label="Breadcrumb">
+        <nav className="single-post__breadcrumb" aria-label={t("Breadcrumb")}>
           <ol>
-            <li><Link to={getLocalizedPath("blog", locale)}>Blog &amp; Video</Link></li>
-            <li aria-current="page">Video Diaries</li>
+            <li><Link to={getLocalizedPath("blog", locale)}>{t("Blog & Video")}</Link></li>
+            <li aria-current="page">{t("Video Diaries")}</li>
           </ol>
         </nav>
-        <h1 className="page__title" id="video-archive-title">Video Diaries</h1>
+        <h1 className="page__title" id="video-archive-title">{t("Video Diaries")}</h1>
 
         {featuredVideo ? (
           <>
@@ -239,7 +243,7 @@ function VideoArchive() {
 
             {otherVideos.length > 0 && (
               <section className="video-archive__more" aria-labelledby="more-videos-title">
-                <h2 id="more-videos-title">More video diaries</h2>
+                <h2 id="more-videos-title">{t("More video diaries")}</h2>
                 <div className="video-archive__grid">
                   {visibleVideos.map((video) => (
                     <VideoCard key={video.id} video={video} locale={locale} onOpen={openVideo} />
@@ -247,8 +251,8 @@ function VideoArchive() {
                 </div>
 
                 {totalPages > 1 && (
-                  <nav className="blog-archive__pagination" aria-label="Video pages">
-                    {currentPage > 1 && <Link to={pagePath(currentPage - 1)}>Previous</Link>}
+                  <nav className="blog-archive__pagination" aria-label={t("Video pages")}>
+                    {currentPage > 1 && <Link to={pagePath(currentPage - 1)}>{t("Previous")}</Link>}
                     <div className="blog-archive__page-numbers">
                       {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
                         <Link key={page} to={pagePath(page)} aria-current={page === currentPage ? "page" : undefined}>
@@ -256,7 +260,7 @@ function VideoArchive() {
                         </Link>
                       ))}
                     </div>
-                    {currentPage < totalPages && <Link to={pagePath(currentPage + 1)}>Next</Link>}
+                    {currentPage < totalPages && <Link to={pagePath(currentPage + 1)}>{t("Next")}</Link>}
                   </nav>
                 )}
               </section>
@@ -264,8 +268,8 @@ function VideoArchive() {
           </>
         ) : (
           <div className="blog-archive__empty" role="status">
-            <h2>Videos are on their way</h2>
-            <p>There are no video diaries to show yet. Please check back soon.</p>
+            <h2>{t("Videos are on their way")}</h2>
+            <p>{t("There are no video diaries to show yet. Please check back soon.")}</p>
           </div>
         )}
       </div>
@@ -285,18 +289,18 @@ function VideoArchive() {
       >
         {selectedVideo && (
           <div className="video-archive__dialog-content">
-            <button className="video-archive__close" type="button" ref={closeRef} onClick={() => setSelectedVideo(null)} aria-label="Close video">
+            <button className="video-archive__close" type="button" ref={closeRef} onClick={() => setSelectedVideo(null)} aria-label={t("Close video")}>
               <i className="fa-solid fa-xmark" aria-hidden="true" />
             </button>
-            <h2 id="video-dialog-title">{selectedVideo.title}</h2>
-            <p>{selectedVideo.excerpt}</p>
+            <h2 id="video-dialog-title">{t(selectedVideo.title)}</h2>
+            <p>{t(selectedVideo.excerpt)}</p>
             {selectedVideoId ? (
               <YouTubePlayer key={selectedVideo.id} videoId={selectedVideoId} videoUrl={selectedVideo.youtubeUrl} />
             ) : (
               <div className="video-archive__unavailable" role="status">
                 {selectedVideo.youtubeUrl
-                  ? "This video link is invalid. Please try another video."
-                  : "This video diary is a preview. A playable video is not available yet."}
+                  ? t("This video link is invalid. Please try another video.")
+                  : t("This video diary is a preview. A playable video is not available yet.")}
               </div>
             )}
           </div>

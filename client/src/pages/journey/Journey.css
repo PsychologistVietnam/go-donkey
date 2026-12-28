@@ -689,10 +689,29 @@
 }
 
 .journey-page__visit-teaser-inner > div > p {
-  margin-top: 1.2rem;
+  margin-top: 1.6rem;
   color: var(--journey-muted);
   font-size: 1.7rem;
   line-height: 1.65;
+}
+
+.journey-page__visit-programme {
+  padding-inline-start: 1.4rem;
+  border-inline-start: 2px solid var(--journey-green);
+}
+
+.journey-page__visit-programme strong,
+.journey-page__visit-programme > span {
+  display: block;
+}
+
+.journey-page__visit-programme strong {
+  color: var(--journey-green);
+  font-weight: 600;
+}
+
+.journey-page__visit-programme > span {
+  margin-top: 0.6rem;
 }
 
 .journey-page__visit-teaser .journey-page__button {

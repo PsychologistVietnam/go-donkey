@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 
 const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
 
@@ -9,6 +10,7 @@ export default function JourneyProgress({
   journeyDay = 0,
   journeyDays = 300,
 }) {
+  const t = useSiteCopy();
   const percentage = goal > 0 ? (walked / goal) * 100 : 0;
   const progress = Math.min(100, Math.max(0, percentage));
 
@@ -18,7 +20,7 @@ export default function JourneyProgress({
         <span className="journey-progress__icon" aria-hidden="true">
           <i className="fa-solid fa-route" />
         </span>
-        <h2 className="journey-progress__title">Journey Progress</h2>
+        <h2 className="journey-progress__title">{t("Journey Progress")}</h2>
       </div>
 
       <div className="journey-progress__distance">
@@ -35,11 +37,10 @@ export default function JourneyProgress({
         />
         <span className="journey-progress__city-copy">
           {city ? (
-            <>
-              Currently in <strong>{city}</strong>
+            <>{t("Currently in") + " "}<strong>{city}</strong>
             </>
           ) : (
-            "Journey has not started"
+            t("Journey has not started")
           )}
         </span>
       </div>
@@ -50,10 +51,10 @@ export default function JourneyProgress({
             <i className="fa-solid fa-shoe-prints" />
           </span>
           <div className="journey-progress__stat-content">
-            <span className="journey-progress__stat-label">Steps Taken</span>
+            <span className="journey-progress__stat-label">{t("Steps Taken")}</span>
             <div className="journey-progress__stat-value">
               <strong>{formatNumber(stepsTaken)}</strong>
-              <span>steps</span>
+              <span>{t("steps")}</span>
             </div>
           </div>
         </div>
@@ -63,7 +64,7 @@ export default function JourneyProgress({
             <i className="fa-solid fa-calendar-days" />
           </span>
           <div className="journey-progress__stat-content">
-            <span className="journey-progress__stat-label">Journey Day</span>
+            <span className="journey-progress__stat-label">{t("Journey Day")}</span>
             <div className="journey-progress__stat-value">
               <strong>{journeyDay}</strong>
               <span>/ {formatNumber(journeyDays)}</span>
@@ -76,7 +77,7 @@ export default function JourneyProgress({
         <div
           className="journey-progress__bar"
           role="progressbar"
-          aria-label="Journey progress"
+          aria-label={t("Journey progress")}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}

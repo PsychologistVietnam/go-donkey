@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useEffect, useRef, useState } from "react";
 import expeditionImage from "../../assets/images/home/hero.jpg";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
@@ -70,6 +71,7 @@ const responsibilities = [
 ];
 
 function CountUpDays({ days }) {
+  const t = useSiteCopy();
   const [count, setCount] = useState(() => {
     const canAnimate = typeof window !== "undefined"
       && "IntersectionObserver" in window
@@ -110,58 +112,46 @@ function CountUpDays({ days }) {
 
   return (
     <strong ref={numberRef}>
-      <span className="walk-page__visually-hidden">{days} days</span>
-      <span aria-hidden="true">{count}</span><small aria-hidden="true">days</small>
+      <span className="walk-page__visually-hidden">{days}{" " + t("days")}</span>
+      <span aria-hidden="true">{count}</span><small aria-hidden="true">{t("days")}</small>
     </strong>
   );
 }
 
 function WalkWithUs() {
+  const t = useSiteCopy();
   const pageRef = useJourneyReveal();
   return (
     <article ref={pageRef} className="walk-page" aria-labelledby="walk-page-title">
       <PageHero
         titleId="walk-page-title"
-        title="Walk With Us"
+        title={t("Walk With Us")}
         lead={(
           <>
-            <span>One donkey. One mission. Thousands of kilometres.</span>
-            <span>And perhaps a few days with you.</span>
+            <span>{t("One donkey. One mission. Thousands of kilometres.")}</span>
+            <span>{t("And perhaps a few days with you.")}</span>
           </>
         )}
         imageSrc={expeditionImage}
-        imageAlt="Two walkers with a donkey in a green mountain landscape"
-        navLabel="Explore walking with us"
+        imageAlt={t("Two walkers with a donkey in a green mountain landscape")}
+        navLabel={t("Explore walking with us")}
         links={[
-          { href: "#walk-invitation-title", label: "Choose your walk" },
-          { href: "#walk-unexpected-title", label: "What to expect" },
+          { href: "#walk-invitation-title", label: t("Choose your walk") },
+          { href: "#walk-unexpected-title", label: t("What to expect") },
         ]}
-      >
-        Our journey through Vietnam is about more than walking. It is
-        about human connections, raising awareness of mental health,
-        supporting suicide prevention and discovering the beauty of
-        Vietnam and its people.
-      </PageHero>
+      >{t("Our journey through Vietnam is about more than walking. It is about human connections, raising awareness of mental health, supporting suicide prevention and discovering the beauty of Vietnam and its people.")}</PageHero>
 
       <section className="walk-page__invitation walk-page__wrap editorial-split editorial-split--bleed" aria-labelledby="walk-invitation-title">
         <div className="walk-page__intro-copy journey-page__reveal">
-          <h2 id="walk-invitation-title">Walk part of the journey</h2>
-          <p>
-            During our expedition, we would love to share part of this adventure
-            with others. We welcome a maximum of two guests at any one time,
-            joining us for:
-          </p>
-          <p className="walk-page__intro-note">
-            You don't need to be a professional adventurer. You do, however, need
-            an open mind, a positive attitude and a willingness to step outside
-            your comfort zone.
-          </p>
+          <h2 id="walk-invitation-title">{t("Walk part of the journey")}</h2>
+          <p>{t("During our expedition, we would love to share part of this adventure with others. We welcome a maximum of two guests at any one time, joining us for:")}</p>
+          <p className="walk-page__intro-note">{t("You don't need to be a professional adventurer. You do, however, need an open mind, a positive attitude and a willingness to step outside your comfort zone.")}</p>
         </div>
-        <ul className="walk-page__durations" aria-label="Walking durations">
+        <ul className="walk-page__durations" aria-label={t("Walking durations")}>
           {walkLengths.map(({ days, description }) => (
             <li key={days}>
               <CountUpDays days={days} />
-              <span>{description}</span>
+              <span>{t(description)}</span>
             </li>
           ))}
         </ul>
@@ -169,46 +159,36 @@ function WalkWithUs() {
 
       <section className="walk-page__section walk-page__wrap walk-page__field-notes" aria-labelledby="walk-unexpected-title">
         <div className="walk-page__field-notes-scene">
-          <h2 id="walk-unexpected-title">Expect the Unexpected</h2>
+          <h2 id="walk-unexpected-title">{t("Expect the Unexpected")}</h2>
           <figure className="walk-page__editorial-photo walk-page__editorial-photo--road">
             <img
               src={unexpectedImage}
-              alt="A walker and donkey follow a path through green rice fields beneath mountain hills in Vietnam"
+              alt={t("A walker and donkey follow a path through green rice fields beneath mountain hills in Vietnam")}
               loading="lazy"
               decoding="async"
             />
           </figure>
         </div>
         <div className="walk-page__reading-column">
-          <p>
-            This is an expedition, not an organised holiday. Quite often, when
-            we wake up in the morning, we have no idea where we will sleep that
-            evening. We may stay in a family home, a small school, a guesthouse,
-            sleep outdoors or find ourselves somewhere completely unexpected.
-          </p>
-          <p>
-            There may be heavy rain, uncomfortable temperatures, muddy roads,
-            tired legs and changes to our route. But there will also be beautiful
-            landscapes, kind people, meaningful conversations and unforgettable
-            memories.
-          </p>
+          <p>{t("This is an expedition, not an organised holiday. Quite often, when we wake up in the morning, we have no idea where we will sleep that evening. We may stay in a family home, a small school, a guesthouse, sleep outdoors or find ourselves somewhere completely unexpected.")}</p>
+          <p>{t("There may be heavy rain, uncomfortable temperatures, muddy roads, tired legs and changes to our route. But there will also be beautiful landscapes, kind people, meaningful conversations and unforgettable memories.")}</p>
         </div>
-        <ul className="walk-page__field-notes-highlights" aria-label="What to expect on the journey">
-          <li><i className="fa-solid fa-cloud-showers-heavy" aria-hidden="true" /><span>Real<br />challenges</span></li>
-          <li><i className="fa-solid fa-binoculars" aria-hidden="true" /><span>Amazing<br />landscapes</span></li>
-          <li><i className="fa-solid fa-people-group" aria-hidden="true" /><span>Meaningful<br />encounters</span></li>
-          <li><i className="fa-regular fa-heart" aria-hidden="true" /><span>Unforgettable<br />memories</span></li>
+        <ul className="walk-page__field-notes-highlights" aria-label={t("What to expect on the journey")}>
+          <li><i className="fa-solid fa-cloud-showers-heavy" aria-hidden="true" /><span>{t("Real")}<br />{t("challenges")}</span></li>
+          <li><i className="fa-solid fa-binoculars" aria-hidden="true" /><span>{t("Amazing")}<br />{t("landscapes")}</span></li>
+          <li><i className="fa-solid fa-people-group" aria-hidden="true" /><span>{t("Meaningful")}<br />{t("encounters")}</span></li>
+          <li><i className="fa-regular fa-heart" aria-hidden="true" /><span>{t("Unforgettable")}<br />{t("memories")}</span></li>
         </ul>
       </section>
 
       <section className="walk-page__section walk-page__section--single walk-page__wrap editorial-split" aria-labelledby="walk-companion-title">
         <div className="walk-page__section-heading journey-page__reveal">
-          <h2 id="walk-companion-title">Who Are We Looking For?</h2>
-          <p>You might be the perfect walking companion if you:</p>
+          <h2 id="walk-companion-title">{t("Who Are We Looking For?")}</h2>
+          <p>{t("You might be the perfect walking companion if you:")}</p>
           <figure className="walk-page__section-photo walk-page__section-photo--companions">
             <img
               src={companionsImage}
-              alt="Two travelers with backpacks walking beside rural fields"
+              alt={t("Two travelers with backpacks walking beside rural fields")}
               loading="lazy"
               decoding="async"
             />
@@ -218,7 +198,7 @@ function WalkWithUs() {
           {companionQualities.map(({ title, description, icon }) => (
             <li key={title}>
               <span className="walk-page__quality-icon" aria-hidden="true"><i className={`fa-solid ${icon}`} /></span>
-              <span className="walk-page__quality-copy"><strong>{title}</strong><span>{description}</span></span>
+              <span className="walk-page__quality-copy"><strong>{t(title)}</strong><span>{t(description)}</span></span>
             </li>
           ))}
         </ul>
@@ -227,17 +207,13 @@ function WalkWithUs() {
       <section className="walk-page__values" aria-labelledby="walk-values-title">
         <div className="walk-page__wrap walk-page__values-layout">
           <div className="walk-page__values-heading">
-            <h2 id="walk-values-title">Our Values</h2>
-            <p>
-              We are friendly, enthusiastic, approachable and open-minded. We
-              welcome people from different backgrounds, cultures and walks of
-              life.
-            </p>
+            <h2 id="walk-values-title">{t("Our Values")}</h2>
+            <p>{t("We are friendly, enthusiastic, approachable and open-minded. We welcome people from different backgrounds, cultures and walks of life.")}</p>
           </div>
           <figure className="walk-page__values-outlook">
             <img
               src={valuesImage}
-              alt="Companions and animals resting above a sea of clouds"
+              alt={t("Companions and animals resting above a sea of clouds")}
               loading="lazy"
               decoding="async"
             />
@@ -245,14 +221,14 @@ function WalkWithUs() {
           <ul className="walk-page__values-list">
             {values.map(({ title, description }) => (
               <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3>{t(title)}</h3>
+                <p>{t(description)}</p>
               </li>
             ))}
           </ul>
           <div className="walk-page__values-close">
-            <span>You do not have to agree with us on everything.</span>
-            <strong>Mutual respect is what matters.</strong>
+            <span>{t("You do not have to agree with us on everything.")}</span>
+            <strong>{t("Mutual respect is what matters.")}</strong>
           </div>
         </div>
       </section>
@@ -262,33 +238,22 @@ function WalkWithUs() {
           <figure className="walk-page__editorial-photo walk-page__editorial-photo--donkey journey-page__reveal">
             <img
               src={donkeyImage}
-              alt="Go the donkey in a mountain landscape"
+              alt={t("Go the donkey in a mountain landscape")}
               loading="lazy"
               decoding="async"
             />
           </figure>
           <div className="walk-page__reading-column journey-page__reveal">
-            <h2 id="walk-donkey-title">Our Donkey Always Comes First</h2>
-            <p>
-              The health, safety and well-being of our donkey are our absolute
-              priority.
-            </p>
+            <h2 id="walk-donkey-title">{t("Our Donkey Always Comes First")}</h2>
+            <p>{t("The health, safety and well-being of our donkey are our absolute priority.")}</p>
             <ul className="walk-page__donkey-decisions">
-              <li><strong>If our donkey needs to rest,</strong> we rest.</li>
-              <li><strong>If our donkey cannot continue,</strong> we stop.</li>
+              <li><strong>{t("If our donkey needs to rest,")}</strong>{" " + t("we rest.")}</li>
+              <li><strong>{t("If our donkey cannot continue,")}</strong>{" " + t("we stop.")}</li>
               <li>
-                <strong>If weather conditions or road conditions are unsuitable,</strong>{" "}
-                we change our plans.
-              </li>
+                <strong>{t("If weather conditions or road conditions are unsuitable,")}</strong>{" "}{t("we change our plans.")}</li>
             </ul>
-            <p>
-              This may mean walking fewer kilometres, staying somewhere longer
-              than expected or changing the entire route.
-            </p>
-            <p className="walk-page__donkey-promise">
-              Our donkey is our travelling companion, not a machine. We expect
-              everyone who joins us to share this understanding.
-            </p>
+            <p>{t("This may mean walking fewer kilometres, staying somewhere longer than expected or changing the entire route.")}</p>
+            <p className="walk-page__donkey-promise">{t("Our donkey is our travelling companion, not a machine. We expect everyone who joins us to share this understanding.")}</p>
           </div>
         </div>
       </section>
@@ -297,15 +262,12 @@ function WalkWithUs() {
         <div className="walk-page__wrap">
           <section className="walk-page__section walk-page__practical-section walk-page__practical-section--responsibility editorial-split" aria-labelledby="walk-responsibility-title">
             <div className="walk-page__section-heading walk-page__responsibility-heading journey-page__reveal">
-              <h2 id="walk-responsibility-title">Your Adventure, Your Responsibility</h2>
-              <p>
-                Although we are happy to welcome you into our journey, you
-                participate as an independent travelling companion.
-              </p>
+              <h2 id="walk-responsibility-title">{t("Your Adventure, Your Responsibility")}</h2>
+              <p>{t("Although we are happy to welcome you into our journey, you participate as an independent travelling companion.")}</p>
               <figure className="walk-page__responsibility-photo">
                 <img
                   src={responsibilityImage}
-                  alt="Two hikers with large backpacks walking along a green forest trail"
+                  alt={t("Two hikers with large backpacks walking along a green forest trail")}
                   loading="lazy"
                   decoding="async"
                 />
@@ -313,27 +275,15 @@ function WalkWithUs() {
             </div>
             <div className="walk-page__reading-column journey-page__reveal">
               <p className="walk-page__age-rule">
-                <strong>Participants must be at least 18 years old</strong> and
-                should be comfortable travelling independently.
-              </p>
-              <p>You are responsible for your own:</p>
+                <strong>{t("Participants must be at least 18 years old")}</strong>{" " + t("and should be comfortable travelling independently.")}</p>
+              <p>{t("You are responsible for your own:")}</p>
               <ul className="walk-page__simple-list">
-                {responsibilities.map((item) => <li key={item}>{item}</li>)}
+                {responsibilities.map((item) => <li key={item}>{t(item)}</li>)}
               </ul>
               <ul className="walk-page__responsibility-points">
-                <li>
-                  We are not a travel agency, tour operator or professional
-                  guiding service.
-                </li>
-                <li>
-                  We cannot guarantee specific routes, distances, accommodation
-                  or arrival dates.
-                </li>
-                <li>
-                  We also reserve the right to end someone's participation if
-                  their behaviour compromises the safety or well-being of others
-                  or our donkey.
-                </li>
+                <li>{t("We are not a travel agency, tour operator or professional guiding service.")}</li>
+                <li>{t("We cannot guarantee specific routes, distances, accommodation or arrival dates.")}</li>
+                <li>{t("We also reserve the right to end someone's participation if their behaviour compromises the safety or well-being of others or our donkey.")}</li>
               </ul>
             </div>
           </section>
@@ -344,31 +294,24 @@ function WalkWithUs() {
       <section className="walk-page__closing" aria-labelledby="walk-interest-title">
         <div className="walk-page__wrap walk-page__closing-layout">
           <div className="walk-page__closing-intro">
-            <p className="walk-page__closing-eyebrow">Your adventure starts here</p>
-            <h2 id="walk-interest-title">Ready to Walk With Us?</h2>
-            <p>
-              Come as a stranger. Walk as a friend. Leave with a story.
-            </p>
+            <p className="walk-page__closing-eyebrow">{t("Your adventure starts here")}</p>
+            <h2 id="walk-interest-title">{t("Ready to Walk With Us?")}</h2>
+            <p>{t("Come as a stranger. Walk as a friend. Leave with a story.")}</p>
           </div>
-          <ul className="walk-page__closing-durations" aria-label="Walking options">
-            <li><strong>2 days</strong><span>A little adventure</span></li>
-            <li><strong>4 days</strong><span>More time to explore</span></li>
-            <li><strong>7 days</strong><span>A week on the road</span></li>
+          <ul className="walk-page__closing-durations" aria-label={t("Walking options")}>
+            <li><strong>{t("2 days")}</strong><span>{t("A little adventure")}</span></li>
+            <li><strong>{t("4 days")}</strong><span>{t("More time to explore")}</span></li>
+            <li><strong>{t("7 days")}</strong><span>{t("A week on the road")}</span></li>
           </ul>
           <div className="walk-page__closing-actions">
             <div className="walk-page__contact-panel">
-              <h3>Tell us about yourself</h3>
-              <p>
-                Who are you, why would you like to join us, and how long would
-                you like to walk?
-              </p>
+              <h3>{t("Tell us about yourself")}</h3>
+              <p>{t("Who are you, why would you like to join us, and how long would you like to walk?")}</p>
               <a
                 className="walk-page__contact-link"
                 href={`mailto:${contactEmail}?subject=Walk%20With%20Us`}
               >
-                <i className="fa-regular fa-envelope" aria-hidden="true" />
-                Email us to join
-              </a>
+                <i className="fa-regular fa-envelope" aria-hidden="true" />{t("Email us to join")}</a>
               <a className="walk-page__contact-address" href={`mailto:${contactEmail}`}>
                 {contactEmail}
               </a>
@@ -376,15 +319,9 @@ function WalkWithUs() {
             <div className="walk-page__closing-note">
               <i className="fa-solid fa-users" aria-hidden="true" />
               <div>
-                <h3>A small group. A shared journey.</h3>
-                <p>
-                  Maximum of two guests at a time. Participation is subject to
-                  availability and acceptance.
-                </p>
-                <p>
-                  We will get in touch to explore the possibilities and see
-                  whether we are a good match.
-                </p>
+                <h3>{t("A small group. A shared journey.")}</h3>
+                <p>{t("Maximum of two guests at a time. Participation is subject to availability and acceptance.")}</p>
+                <p>{t("We will get in touch to explore the possibilities and see whether we are a good match.")}</p>
               </div>
             </div>
           </div>

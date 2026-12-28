@@ -24,6 +24,12 @@ const translations = {
     contact: "Contact Us",
     donate: "Donate Now",
     menu: "Menu",
+    navigation: "Main navigation",
+    language: "Language",
+    selectLanguage: "Select language",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    homeLink: "GoDonkey Home",
   },
   vi: {
     home: "Trang chủ",
@@ -31,11 +37,17 @@ const translations = {
     visits: "Các chuyến thăm",
     whoAreWe: "Chúng tôi là ai",
     walk: "Đi cùng chúng tôi",
-    stories: "Blog & Video",
+    stories: "Blog và video",
     hope: "Hỗ trợ Hope",
     contact: "Liên hệ",
     donate: "Quyên góp",
     menu: "Menu",
+    navigation: "Điều hướng chính",
+    language: "Ngôn ngữ",
+    selectLanguage: "Chọn ngôn ngữ",
+    openMenu: "Mở menu",
+    closeMenu: "Đóng menu",
+    homeLink: "Trang chủ GoDonkey",
   },
   nl: {
     home: "Home",
@@ -43,11 +55,17 @@ const translations = {
     visits: "Bezoeken",
     whoAreWe: "Wie zijn wij",
     walk: "Loop met ons",
-    stories: "Blog & Video",
+    stories: "Blog en video",
     hope: "Steun Hope",
     contact: "Neem contact op",
     donate: "Doneer nu",
     menu: "Menu",
+    navigation: "Hoofdnavigatie",
+    language: "Taal",
+    selectLanguage: "Kies een taal",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
+    homeLink: "GoDonkey-homepagina",
   },
 };
 
@@ -122,7 +140,7 @@ function Header() {
           to={getLocalizedPath("home", language)}
           className="header__logo"
           onClick={() => setMenuOpen(false)}
-          aria-label="GoDonkey Home"
+          aria-label={t.homeLink}
         >
           <img
             className="header__logo-icon"
@@ -141,7 +159,7 @@ function Header() {
           className={`header__nav ${
             menuOpen ? "header__nav--open" : ""
           }`}
-          aria-label="Main navigation"
+          aria-label={t.navigation}
         >
           {MENU_ITEMS.map((item) => (
             <NavLink
@@ -187,7 +205,7 @@ function Header() {
             <button
               type="button"
               className="header__language-trigger"
-              aria-label={`Language: ${selectedLanguage.name}`}
+              aria-label={`${t.language}: ${selectedLanguage.name}`}
               aria-expanded={languageMenuOpen}
               aria-controls="language-options"
               onClick={() => setLanguageMenuOpen((open) => !open)}
@@ -203,7 +221,7 @@ function Header() {
                 className="header__language-menu"
                 id="language-options"
                 role="group"
-                aria-label="Select language"
+                aria-label={t.selectLanguage}
               >
                 {languageOptions.map((option) => (
                   <button
@@ -234,7 +252,7 @@ function Header() {
             className={`header__toggle ${
               menuOpen ? "header__toggle--active" : ""
             }`}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
             onClick={() => setMenuOpen((open) => !open)}

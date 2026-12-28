@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { contactEmail } from "../../data/contact";
@@ -46,6 +47,7 @@ const socialIcons = [
 ];
 
 function Footer() {
+  const t = useSiteCopy();
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
   const footerRef = useRef(null);
@@ -76,14 +78,11 @@ function Footer() {
             <Link
               className="footer__logo"
               to={getLocalizedPath("home", language)}
-              aria-label="GoDonkey home"
+              aria-label={t("GoDonkey home")}
             >
               <img src={footerLogo} alt="GoDonkey.org" width="640" height="213" loading="lazy" decoding="async" />
             </Link>
-            <p className="footer__description">
-              Walking across Vietnam to raise awareness for mental health and
-              support HOPE.
-            </p>
+            <p className="footer__description">{t("Walking across Vietnam to raise awareness for mental health and support HOPE.")}</p>
             <div className="footer__socials" aria-hidden="true">
               {socialIcons.map((icon) => (
                 <span className="footer__social" key={icon}>
@@ -96,16 +95,16 @@ function Footer() {
           {footerGroups.map((group) => (
             <nav
               className={`footer__link-group footer__link-group--${group.id}`}
-              aria-label={group.title}
+              aria-label={t(group.title)}
               key={group.id}
             >
-              <h2 className="footer__heading">{group.title}</h2>
+              <h2 className="footer__heading">{t(group.title)}</h2>
               <ul>
                 {group.links.map((item) => (
                   <li key={item.page}>
                     <Link to={getLocalizedPath(item.page, language)}>
                       <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                     </Link>
                   </li>
                 ))}
@@ -117,13 +116,13 @@ function Footer() {
             <a className="footer__hope-link" href="https://hyvongsong.com/en/" target="_blank" rel="noopener noreferrer">
               <img className="footer__hope-logo" src={hopeLogo} alt="HOPE" width="600" height="300" loading="lazy" decoding="async" />
             </a>
-            <p className="footer__hotline">Suicide Prevention Hotline</p>
+            <p className="footer__hotline">{t("Suicide Prevention Hotline")}</p>
             <a className="footer__email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
           </div>
         </div>
         <p className="footer__copyright">
-          <span>© {new Date().getFullYear()} GoDonkey.org. All rights reserved.</span>
-          <strong>Walk for Hope</strong>
+          <span>© {new Date().getFullYear()}{" " + t("GoDonkey.org. All rights reserved.")}</span>
+          <strong>{t("Walk for Hope")}</strong>
         </p>
       </div>
     </footer>

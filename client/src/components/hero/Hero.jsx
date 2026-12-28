@@ -1,3 +1,4 @@
+import { useSiteCopy } from "../../routing/useSiteCopy";
 
 import heroImage from "../../assets/images/home/hero.jpg";
 import heroPhoneImage from "../../assets/images/home/hero-phone-next.jpg";
@@ -53,6 +54,7 @@ function HeroHighlights({ className = "" }) {
 }
 
 export default function Hero() {
+  const t = useSiteCopy();
   return (
     <section
       className="hero"
@@ -64,22 +66,16 @@ export default function Hero() {
     >
       <div className="hero__container">
         <div className="hero__content">
-          <h1 className="hero__title" id="hero-title">
-            Walk for Hope
-          </h1>
+          <h1 className="hero__title" id="hero-title">{t("Walk for Hope")}</h1>
 
-          <p className="hero__description">
-            A 3,450 km journey across Vietnam to raise
-            awareness for mental health and support the
-            HOPE Suicide Prevention Hotline.
-          </p>
+          <p className="hero__description">{t("A 3,450 km journey across Vietnam to raise awareness for mental health and support the HOPE Suicide Prevention Hotline.")}</p>
 
           <Countdown targetDate="2027-09-04" />
 
           <HeroHighlights className="hero__highlights--desktop" />
         </div>
 
-        <aside className="hero__sidebar" aria-label="Journey and donations">
+        <aside className="hero__sidebar" aria-label={t("Journey and donations")}>
           <JourneyProgress {...journey} />
           <DonationProgress raised={fundraising.raised} goal={fundraising.goal} currency={fundraising.currency} />
         </aside>
