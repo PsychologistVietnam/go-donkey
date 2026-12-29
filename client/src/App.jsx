@@ -11,6 +11,7 @@ import SinglePost from "./pages/blog/SinglePost";
 import VideoArchive from "./pages/blog/VideoArchive";
 import Contact from "./pages/contact/Contact";
 import Donate from "./pages/donate/Donate";
+import BankTransfer from "./pages/donate/BankTransfer";
 import Donkey from "./pages/donkey/Donkey";
 import TeamMemberProfile from "./pages/donkey/TeamMemberProfile";
 import Hope from "./pages/hope/Hope";
@@ -79,6 +80,7 @@ function App() {
             <Route path="stories/videos" element={<VideoArchive />} />
             <Route path="hope" element={<Hope />} />
             <Route path="donate" element={<Donate />} />
+            <Route path="donate/bank-transfer" element={<BankTransfer />} />
             <Route path="contact-us" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>

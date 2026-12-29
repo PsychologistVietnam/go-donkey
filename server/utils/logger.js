@@ -31,3 +31,7 @@ export function warn(...args) {
 export function error(...args) {
   console.error(`[${getVietnamTimestamp()}]`, ...args);
 }
+
+export function safeLogCode(value) {
+  return typeof value === "string" && /^[A-Z0-9_-]{1,80}$/iu.test(value) ? value : undefined;
+}

@@ -1,18 +1,25 @@
 import { useSiteCopy, useSiteLanguage } from "../../routing/useSiteCopy";
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
-import { donationLedger, fundraising, isPreviewDonationLedger as isPreviewData } from "../../data/fundraising";
+import { useLocation, useNavigate } from "react-router-dom";
+import { fundraising } from "../../data/fundraising";
+import { postPayPalDonation, useDonationLedger } from "../../data/useDonationLedger";
+import { preparePayPalCheckout } from "../../data/paypalCheckout";
 import { getDisplayLocale } from "../../routing/paths";
 import "./Donate.css";
-const amountOptions = [100_000, 250_000, 500_000];
-const sponsorshipRates = [500, 1_000, 2_000, 5_000, 10_000, 20_000];
+const amountOptions = {
+  VND: [100_000, 250_000, 500_000],
+  USD: [5, 10, 100],
+  EUR: [5, 10, 100],
+};
+const defaultCurrencies = { vi: "VND", en: "USD", nl: "EUR" };
+const internationalRatesInCents = [25, 50, 100, 200, 300, 500];
+const sponsorshipRates = {
+  VND: [500, 1_000, 2_000, 5_000, 10_000, 20_000],
+  USD: internationalRatesInCents,
+  EUR: internationalRatesInCents,
+};
 const sponsorshipDistances = [50, 100, 500, 3_450];
 const journeyDistanceKm = 3_450;
-const donationRegions = [
-  { id: "vietnam", label: "Vietnam", icon: "fa-location-dot" },
-  { id: "worldwide", label: "World Wide", icon: "fa-globe" },
-];
-const paymentUnavailable = "Online giving is not available yet. No payment was made.";
 function HopeMessageCard({ donation, formatDate }) {
   return (
     <blockquote className="donate-page__hope-message">
@@ -29,27 +36,70 @@ function previewMessage(message) {
   return words.length > 3 ? `${words.slice(0, 3).join(" ")}…` : message;
 }
 
+function getDonationSelection(language, currency = defaultCurrencies[language] ?? "USD") {
+  return {
+    language,
+    currency,
+    amountChoice: String(amountOptions[currency][1]),
+    customAmount: "",
+    sponsorshipRate: sponsorshipRates[currency][1],
+  };
+}
+
 function Donate() {
   const t = useSiteCopy();
   const language = useSiteLanguage();
   const numberFormatter = new Intl.NumberFormat(getDisplayLocale(language, "vi-VN"));
-  const dateFormatter = new Intl.DateTimeFormat(getDisplayLocale(language), { day: "numeric", month: "short", year: "numeric" });
+  const internationalNumberFormatter = new Intl.NumberFormat(getDisplayLocale(language, "en-US"));
+  const dateFormatter = new Intl.DateTimeFormat(getDisplayLocale(language), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const formatNumber = (value) => numberFormatter.format(value);
+  const formatMoney = (value, currency = fundraising.currency) => {
+    const formatter = currency === fundraising.currency ? numberFormatter : internationalNumberFormatter;
+    return `${formatter.format(value)} ${currency}`;
+  };
   const formatDate = (value) => dateFormatter.format(new Date(value));
-  const { hash, search } = useLocation();
+  const { hash, search, state } = useLocation();
+  const navigate = useNavigate();
   const givingFormRef = useRef(null);
-  const regionDialogRef = useRef(null);
+  const thanksDialogRef = useRef(null);
   const messagesDialogRef = useRef(null);
   const messagesTriggerRef = useRef(null);
   const [sortOrder, setSortOrder] = useState(
     () => new URLSearchParams(search).get("sort") === "newest" ? "date-desc" : "amount-desc",
   );
-  const [amountChoice, setAmountChoice] = useState("250000");
-  const [customAmount, setCustomAmount] = useState("");
-  const [sponsorshipRate, setSponsorshipRate] = useState(1_000);
+  const [storedSelection, setSelection] = useState(() => {
+    const bankAmount = state?.bankTransferAmount;
+    if (typeof bankAmount !== "string") return getDonationSelection(language);
+    return { ...getDonationSelection(language, "VND"), amountChoice: "custom", customAmount: bankAmount };
+  });
+  const selection = storedSelection.language === language ? storedSelection : getDonationSelection(language);
+  if (selection !== storedSelection) setSelection(selection);
+  const { currency, amountChoice, customAmount, sponsorshipRate } = selection;
+  const isBaseCurrency = currency === fundraising.currency;
+  const currencyFormatter = new Intl.NumberFormat(getDisplayLocale(language, "en-US"), {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  const unitsPerCurrency = isBaseCurrency ? 1 : 100;
+  const formatSponsorshipMoney = isBaseCurrency ? formatMoney : currencyFormatter.format;
   const [sponsorshipKm, setSponsorshipKm] = useState(2_850);
   const [donationFeedback, setDonationFeedback] = useState("");
-  const [donationRegion, setDonationRegion] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [paypalCheckout, setPayPalCheckout] = useState(null);
+  const [confirmationStatus, setConfirmationStatus] = useState("");
+  const [confirmAttempt, setConfirmAttempt] = useState(0);
+  const [ledgerRevision, setLedgerRevision] = useState(0);
+  const { donations: donationLedger, totalVnd, totalUnavailable, estimated, currencyCount, isPreview: isPreviewData } = useDonationLedger(ledgerRevision);
+  const checkoutParams = new URLSearchParams(search);
+  const checkoutId = checkoutParams.get("checkout");
+  const paypalOrderId = checkoutParams.get("token");
+  const checkoutCancelled = checkoutParams.get("paypal") === "cancelled";
+  const returnedFromPayPal = Boolean(checkoutId && paypalOrderId && !checkoutCancelled);
+  const paypalCheckoutKey = `${language}-${currency}`;
+  const paypalPreparing = !isBaseCurrency && paypalCheckout?.key !== paypalCheckoutKey;
   const ledgerDonations = donationLedger.map((donation) => ({
     ...donation,
     displayName: (isPreviewData ? t(donation.displayName) : donation.displayName) || t("Anonymous supporter"),
@@ -62,9 +112,49 @@ function Donate() {
     (donation) => hash === `#donation-${encodeURIComponent(donation.id)}`,
   );
   const linkedRowId = linkedDonation ? `donation-${linkedDonation.id}` : "";
-  const totalAmount = fundraising.raised;
-  const progress = fundraising.goal > 0 ? Math.min(100, (totalAmount / fundraising.goal) * 100) : 0;
-  const sponsorshipTotal = sponsorshipRate * sponsorshipKm;
+  const sponsorshipTotal = (sponsorshipRate * sponsorshipKm) / unitsPerCurrency;
+
+  useEffect(() => {
+    if (isBaseCurrency) return;
+    let active = true;
+    function ready(instance) {
+      if (!active) return;
+      active = false;
+      window.clearTimeout(timeout);
+      setPayPalCheckout({ key: paypalCheckoutKey, instance });
+    }
+    const timeout = window.setTimeout(() => ready(null), 8_000);
+    preparePayPalCheckout(language, currency).then(ready, () => ready(null));
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [currency, isBaseCurrency, language, paypalCheckoutKey]);
+
+  useEffect(() => {
+    if (!returnedFromPayPal) return;
+    let active = true;
+    async function confirm() {
+      try {
+        const { status } = await postPayPalDonation("confirm", { checkoutId, orderId: paypalOrderId });
+        if (!active) return;
+        setConfirmationStatus(status);
+        if (status === "confirmed") {
+          setLedgerRevision((revision) => revision + 1);
+          thanksDialogRef.current?.showModal();
+        }
+      } catch {
+        if (active) setConfirmationStatus("unavailable");
+      }
+    }
+    confirm();
+    return () => { active = false; };
+  }, [returnedFromPayPal, checkoutId, paypalOrderId, confirmAttempt]);
+
+  function clearCheckoutReturn() {
+    for (const param of ["checkout", "token", "PayerID", "paypal"]) checkoutParams.delete(param);
+    navigate({ search: checkoutParams.toString(), hash }, { replace: true });
+  }
 
   useEffect(() => {
     if (hash !== "#donate-ledger" && !hash.startsWith("#donation-")) return;
@@ -80,7 +170,11 @@ function Donate() {
   }, [hash, linkedRowId]);
 
   const visibleDonations = [...ledgerDonations].sort((first, second) => {
-    if (sortOrder === "amount-desc") return second.amount - first.amount;
+    if (sortOrder === "amount-desc") {
+      const firstCurrency = first.currency || "VND";
+      const secondCurrency = second.currency || "VND";
+      return firstCurrency.localeCompare(secondCurrency) || second.amount - first.amount;
+    }
     if (sortOrder === "date-asc") return first.date.localeCompare(second.date);
     return second.date.localeCompare(first.date);
   });
@@ -89,27 +183,98 @@ function Donate() {
     givingFormRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   }
 
-  function selectDonationRegion(region) {
-    setDonationRegion(region);
-    regionDialogRef.current?.close();
-    setDonationFeedback(paymentUnavailable);
-  }
-
-  function handleDonationSubmit(event) {
+  async function handleDonationSubmit(event) {
     event.preventDefault();
-    if (amountChoice === "custom" && Number(customAmount) < 1_000) {
-      setDonationFeedback("Enter an amount of at least 1.000 VND.");
+    if (submitting || paypalPreparing) return;
+    const amount = Number(amountChoice === "custom" ? customAmount.replace(",", ".") : amountChoice);
+    if (!Number.isFinite(amount) || amount < (isBaseCurrency ? 1_000 : 0.01)) {
+      setDonationFeedback(isBaseCurrency ? "Enter an amount of at least 1.000 VND." : "Enter an amount greater than zero.");
       return;
     }
+    if (isBaseCurrency) {
+      setDonationFeedback("Bank transfer in VND is not available yet.");
+      return;
+    }
+    const fields = new FormData(event.currentTarget);
     setDonationFeedback("");
-    regionDialogRef.current?.showModal();
+    setConfirmationStatus("");
+    setSubmitting(true);
+    const order = postPayPalDonation("orders", {
+      currency, amountMinor: Math.round(amount * 100), language,
+      email: fields.get("email").trim(), name: fields.get("name"), message: fields.get("message"),
+      publishMessage: fields.get("message-visibility") === "public", anonymous: fields.has("anonymous-publicly"),
+    }).then((result) => {
+      if (result.status !== "created") throw Object.assign(new Error("Order unavailable"), { status: result.status });
+      return result;
+    });
+    // The SDK needs the order promise while the submit click can still open a popup.
+    const sdkOrder = order.then(({ orderId }) => ({ orderId }));
+    sdkOrder.catch(() => {});
+    let finished = false;
+    async function handleCheckoutError(error) {
+      if (finished) return;
+      finished = true;
+      if (error?.isRecoverable || error?.code === "ERR_DEV_UNABLE_TO_OPEN_POPUP") {
+        try {
+          window.location.assign((await order).approvalUrl);
+          return;
+        } catch (orderError) {
+          error = orderError;
+        }
+      }
+      setDonationFeedback(error?.status === "invalid" ? "Please check your donation amount and email." : "PayPal is temporarily unavailable. Please try again.");
+      setSubmitting(false);
+    }
+    try {
+      if (!paypalCheckout?.instance) {
+        window.location.assign((await order).approvalUrl);
+        return;
+      }
+      const session = paypalCheckout.instance.createPayPalOneTimePaymentSession({
+        async onApprove({ orderId }) {
+          if (finished) return;
+          const result = await order;
+          if (result.orderId !== orderId) throw new Error("PayPal returned an unexpected order.");
+          finished = true;
+          const params = new URLSearchParams(window.location.search);
+          params.delete("paypal");
+          params.set("checkout", result.checkoutId);
+          params.set("token", orderId);
+          navigate({ search: params.toString(), hash: window.location.hash }, { replace: true });
+          setSubmitting(false);
+        },
+        onCancel() {
+          if (finished) return;
+          finished = true;
+          setDonationFeedback("PayPal checkout was cancelled.");
+          setSubmitting(false);
+        },
+        onError: handleCheckoutError,
+      });
+      await session.start({ presentationMode: "popup" }, sdkOrder);
+    } catch (error) {
+      await handleCheckoutError(error);
+    }
   }
 
   function useSponsorshipAmount() {
-    setAmountChoice("custom");
-    setCustomAmount(String(sponsorshipTotal));
+    setSelection({ ...selection, amountChoice: "custom", customAmount: String(sponsorshipTotal) });
     setDonationFeedback("");
     scrollToGivingForm();
+  }
+
+  function changeCurrency(event) {
+    setSelection(getDonationSelection(language, event.target.value));
+    setDonationFeedback("");
+  }
+
+  function changeCustomAmount(event) {
+    const value = event.target.value;
+    if (isBaseCurrency) {
+      setSelection({ ...selection, customAmount: value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12) });
+    } else if (/^\d{0,10}(?:[.,]\d{0,2})?$/.test(value)) {
+      setSelection({ ...selection, customAmount: value });
+    }
   }
 
   return (
@@ -122,20 +287,15 @@ function Donate() {
           </div>
 
           <div className="donate-page__total" aria-label={t("Public fundraising summary")}>
-            <span className="donate-page__total-label">{t("Total donations")}</span>
-            <strong className="donate-page__total-amount">
-              <span>{formatNumber(totalAmount)}</span><small>{fundraising.currency}</small>
+            <span className="donate-page__total-label">
+              {t(totalUnavailable ? "Donation total unavailable" : estimated ? "Estimated total donations" : "Total donations")}
+            </span>
+            <strong className="donate-page__total-amount" aria-live="polite">
+              <span>{totalVnd === null ? "—" : formatNumber(totalVnd)}</span><small>VND</small>
             </strong>
-            <div className="donate-page__goal">
-              <span>{t("Fundraising goal")}</span>
-              <strong>{formatNumber(fundraising.goal)} {fundraising.currency}</strong>
-            </div>
-            <div className="donate-page__progress">
-              <div className="donate-page__progress-track" role="progressbar" aria-label={t("Fundraising progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
-                <span style={{ width: `${progress}%` }} />
-              </div>
-              <span>{progress.toFixed(1)}{t("% of goal")}</span>
-            </div>
+            <p className="donate-page__total-note">
+              {t("USD and EUR donations are converted to VND for the displayed total.")}
+            </p>
           </div>
         </div>
       </header>
@@ -144,32 +304,63 @@ function Donate() {
         <div className="donate-page__wrap donate-page__giving-layout">
           <form className="donate-page__giving-form" ref={givingFormRef} onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
             <h2 id="donate-giving-title">{t("Make a Donation")}</h2>
-            {donationRegion && (
-              <p className="donate-page__region-summary">{t("Donation region: {region}", { region: t(donationRegion.label) })}</p>
+            {checkoutCancelled && <p role="status">{t("PayPal checkout was cancelled.")}{" "}<button type="button" onClick={clearCheckoutReturn}>{t("Dismiss")}</button></p>}
+            {returnedFromPayPal && confirmationStatus !== "confirmed" && (
+              <p role="status">
+                {t(confirmationStatus ? "PayPal has not confirmed your donation yet." : "Confirming your donation with PayPal…")}
+                {confirmationStatus && <>{" "}<button type="button" onClick={() => {
+                  setConfirmationStatus("");
+                  setConfirmAttempt((attempt) => attempt + 1);
+                }}>{t("Check again")}</button></>}
+              </p>
             )}
+            <div className="donate-page__currency-picker">
+              <label htmlFor="donation-currency">{t("Donation currency")}</label>
+              <select id="donation-currency" value={currency} onChange={changeCurrency}>
+                {Object.keys(amountOptions).map((code) => <option key={code} value={code}>{code}</option>)}
+              </select>
+            </div>
             <fieldset>
-              <legend>{t("Donation amount (")}{fundraising.currency})</legend>
+              <legend>{t("Donation amount (")}{currency})</legend>
               <div className="donate-page__amount-options">
                 <label className={amountChoice === "custom" ? "is-selected" : ""}>
-                  <input type="radio" name="donation-amount" value="custom" checked={amountChoice === "custom"} onChange={() => setAmountChoice("custom")} />
+                  <input type="radio" name="donation-amount" value="custom" checked={amountChoice === "custom"} onChange={() => setSelection({ ...selection, amountChoice: "custom" })} />
                   {t("Other")}
                 </label>
-                {amountOptions.map((amount) => (
+                {amountOptions[currency].map((amount) => (
                   <label key={amount} className={amountChoice === String(amount) ? "is-selected" : ""}>
-                    <input type="radio" name="donation-amount" value={amount} checked={amountChoice === String(amount)} onChange={() => setAmountChoice(String(amount))} />
-                    {formatNumber(amount)}
+                    <input type="radio" name="donation-amount" value={amount} checked={amountChoice === String(amount)} onChange={() => setSelection({ ...selection, amountChoice: String(amount) })} />
+                    {isBaseCurrency ? formatNumber(amount) : currencyFormatter.format(amount)}
                   </label>
                 ))}
               </div>
-              {amountChoice === "custom" && <input className="donate-page__custom-value" name="custom-amount" type="text" inputMode="numeric" value={customAmount ? formatNumber(Number(customAmount)) : ""} onChange={(event) => setCustomAmount(event.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12))} required aria-label={t("Other donation amount in VND")} placeholder={t("Enter amount in VND")} />}
+              {amountChoice === "custom" && (
+                <input
+                  className="donate-page__custom-value"
+                  name="custom-amount"
+                  type="text"
+                  inputMode={isBaseCurrency ? "numeric" : "decimal"}
+                  value={isBaseCurrency && customAmount ? formatNumber(Number(customAmount)) : customAmount}
+                  onChange={changeCustomAmount}
+                  required
+                  aria-label={t("Enter amount in {currency}", { currency })}
+                  placeholder={t("Enter amount in {currency}", { currency })}
+                />
+              )}
             </fieldset>
             <div className="donate-page__field">
               <label htmlFor="donation-name">{t("Name or Organisation")}</label>
-              <input id="donation-name" name="name" type="text" autoComplete="name" placeholder={t("Enter name")} />
+              <input id="donation-name" name="name" type="text" autoComplete="name" maxLength={160} placeholder={t("Enter name")} />
             </div>
+            {!isBaseCurrency && (
+              <div className="donate-page__field">
+                <label htmlFor="donation-email">{t("My email")}</label>
+                <input id="donation-email" name="email" type="email" autoComplete="email" maxLength={254} required />
+              </div>
+            )}
             <div className="donate-page__message-field">
               <label htmlFor="donation-message">{t("Leave a Message of HOPE")}</label>
-              <textarea id="donation-message" name="message" rows="4" placeholder={t("Write a message...")}></textarea>
+              <textarea id="donation-message" name="message" rows="4" maxLength={500} placeholder={t("Write a message...")}></textarea>
             </div>
             <fieldset className="donate-page__message-options">
               <legend>{t("Message privacy")}</legend>
@@ -177,7 +368,9 @@ function Donate() {
               <label><input type="radio" name="message-visibility" value="public" />{" " + t("Publish my message on the website")}</label>
               <label><input type="checkbox" name="anonymous-publicly" />{" " + t("Keep my name anonymous publicly")}</label>
             </fieldset>
-            <button className="donate-page__submit" type="submit" aria-haspopup="dialog">{t("Donate now")} <span aria-hidden="true">→</span></button>
+            <button className="donate-page__submit" type="submit" disabled={submitting || paypalPreparing}>
+              {t(submitting ? "Opening PayPal…" : paypalPreparing ? "Preparing PayPal…" : "Donate now")} <span aria-hidden="true">→</span>
+            </button>
             {donationFeedback && <p className="donate-page__form-feedback" role="status">{t(donationFeedback)}</p>}
           </form>
           <aside className="donate-page__hope-messages" aria-labelledby="donate-messages-title">
@@ -188,25 +381,17 @@ function Donate() {
             {hopeMessages.slice(0, 4).map((donation) => <HopeMessageCard key={donation.id} donation={donation} formatDate={formatDate} />)}
             {hopeMessages.length > 0
               ? <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>{t("View all messages") + " "}<span aria-hidden="true">→</span></button>
-              : <p>{t("No public messages yet.")}</p>}
+              : <p className="donate-page__messages-empty">{t("No public messages yet. Choose to publish your message when donating to share it here.")}</p>}
           </aside>
         </div>
       </section>
 
-      <dialog className="donate-page__dialog donate-page__region-dialog" ref={regionDialogRef} aria-labelledby="donate-region-title">
+      <dialog className="donate-page__dialog donate-page__dialog--compact" ref={thanksDialogRef} aria-labelledby="donate-thanks-title" onClose={clearCheckoutReturn}>
         <div className="donate-page__dialog-heading">
-          <h2 id="donate-region-title">{t("Where are you donating from?")}</h2>
-          <button type="button" aria-label={t("Close region picker")} onClick={() => regionDialogRef.current?.close()}>×</button>
+          <h2 id="donate-thanks-title">{t("Thank you for supporting HOPE!")}</h2>
+          <button type="button" aria-label={t("Dismiss")} onClick={() => thanksDialogRef.current?.close()}>×</button>
         </div>
-        <div className="donate-page__region-options">
-          {donationRegions.map((region) => (
-            <button key={region.id} className="donate-page__region-option" type="button" onClick={() => selectDonationRegion(region)}>
-              <i className={`fa-solid ${region.icon}`} aria-hidden="true" />
-              <span>{t(region.label)}</span>
-              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
+        <p>{t("Your gift helps HOPE reach more people who need support.")}</p>
       </dialog>
 
       <dialog className="donate-page__dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
@@ -231,11 +416,12 @@ function Donate() {
           </header>
           <fieldset className="donate-page__sponsorship-rates">
             <legend>{t("How much would you like to sponsor per kilometre?")}</legend>
-            <div className="donate-page__sponsorship-rate-grid">
-              {sponsorshipRates.map((rate) => (
+            <div className={`donate-page__sponsorship-rate-grid${isBaseCurrency ? "" : " donate-page__sponsorship-rate-grid--inline"}`}>
+              {sponsorshipRates[currency].map((rate) => (
                 <label key={rate} className={sponsorshipRate === rate ? "is-selected" : ""}>
-                  <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSponsorshipRate(rate)} />
-                  <strong>{formatNumber(rate)}</strong><span>{fundraising.currency} / km</span>
+                  <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSelection({ ...selection, sponsorshipRate: rate })} />
+                  <strong>{isBaseCurrency ? formatNumber(rate) : currencyFormatter.format(rate / unitsPerCurrency)}</strong>
+                  <span>{isBaseCurrency ? `${currency} / km` : "/ km"}</span>
                 </label>
               ))}
             </div>
@@ -255,8 +441,8 @@ function Donate() {
           <div className="donate-page__sponsorship-result">
             <div className="donate-page__sponsorship-total">
               <span>{t("Total sponsorship")}</span>
-              <strong>{formatNumber(sponsorshipTotal)} {fundraising.currency}</strong>
-              <small>{formatNumber(sponsorshipRate)} {fundraising.currency} × {formatNumber(sponsorshipKm)} km</small>
+              <strong>{formatSponsorshipMoney(sponsorshipTotal)}</strong>
+              <small>{formatSponsorshipMoney(sponsorshipRate / unitsPerCurrency)} × {formatNumber(sponsorshipKm)} km</small>
             </div>
             <button className="donate-page__sponsorship-apply" type="button" onClick={useSponsorshipAmount}>{t("Use this amount in the donation form") + " "}<span aria-hidden="true">→</span></button>
           </div>
@@ -275,7 +461,7 @@ function Donate() {
 
         <div className="donate-page__controls">
           <label className="donate-page__sort" htmlFor="donation-sort">{t("Sort by")}<select id="donation-sort" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
-              <option value="amount-desc">{t("Highest amount")}</option>
+              <option value="amount-desc">{t(currencyCount > 1 ? "Highest amount by currency" : "Highest amount")}</option>
               <option value="date-desc">{t("Newest first")}</option>
               <option value="date-asc">{t("Oldest first")}</option>
             </select>
@@ -302,7 +488,7 @@ function Donate() {
                   >
                     <td>{donation.displayName}</td>
                     <td><time dateTime={donation.date}>{formatDate(donation.date)}</time></td>
-                    <td className="donate-page__table-amount">{formatNumber(donation.amount)} {fundraising.currency}</td>
+                    <td className="donate-page__table-amount">{formatMoney(donation.amount, donation.currency)}</td>
                     <td>
                       <span className="donate-page__table-message" title={donation.publicMessage}>
                         {previewMessage(donation.publicMessage)}
@@ -316,8 +502,7 @@ function Donate() {
         ) : (
           <div className="donate-page__empty" role="status">
             <span aria-hidden="true">✳</span>
-            <h3>{t("The public record is coming soon.")}</h3>
-            <p>{t("Verified donations will appear here once on-site giving and public reporting are ready.")}</p>
+            <h3>{t("No confirmed donations yet.")}</h3>
           </div>
         )}
       </section>

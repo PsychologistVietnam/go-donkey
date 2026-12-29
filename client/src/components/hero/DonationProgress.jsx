@@ -1,17 +1,20 @@
 import { useSiteCopy } from "../../routing/useSiteCopy";
 import { Link, useLocation } from "react-router-dom";
 import { getDisplayLocale, getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
-import { donationLedger, isPreviewDonationLedger } from "../../data/fundraising";
+import { useDonationLedger } from "../../data/useDonationLedger";
 
-export default function DonationProgress({
-  raised = 0,
-  currency = "VND",
-}) {
+export default function DonationProgress() {
   const t = useSiteCopy();
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
   const moneyFormatter = new Intl.NumberFormat(getDisplayLocale(language, "vi-VN"));
+  const internationalFormatter = new Intl.NumberFormat(getDisplayLocale(language, "en-US"));
+  const formatAmount = ({ amount, currency = "VND" }) => {
+    const formatter = currency === "VND" ? moneyFormatter : internationalFormatter;
+    return `${formatter.format(amount)} ${currency}`;
+  };
   const donatePath = getLocalizedPath("donate", language);
+  const { donations: donationLedger, totalVnd, totalUnavailable, estimated, isPreview: isPreviewDonationLedger } = useDonationLedger();
   const latestDonations = [...donationLedger]
     .sort((first, second) => second.date.localeCompare(first.date))
     .slice(0, 2);
@@ -25,9 +28,11 @@ export default function DonationProgress({
         <h2 className="donation-progress__title">{t("Donation for HOPE")}</h2>
       </div>
 
-      <p className="donation-progress__total-label">{t("Total donations")}</p>
-      <p className="donation-progress__amount">
-        <strong>{moneyFormatter.format(raised)}</strong>{" "}<small>{currency}</small>
+      <p className="donation-progress__total-label">
+        {t(totalUnavailable ? "Donation total unavailable" : estimated ? "Estimated total donations" : "Total donations")}
+      </p>
+      <p className="donation-progress__amount" aria-live="polite">
+        <strong>{totalVnd === null ? "—" : moneyFormatter.format(totalVnd)}</strong>{" "}<small>VND</small>
       </p>
 
       <Link className="donation-progress__donate-link" to={donatePath}>
@@ -43,7 +48,7 @@ export default function DonationProgress({
                 <span>
                   <strong>{isPreviewDonationLedger && donation.displayName ? t(donation.displayName) : donation.displayName || t("Anonymous supporter")}</strong>
                 </span>
-                <strong>{moneyFormatter.format(donation.amount)} {currency}</strong>
+                <strong>{formatAmount(donation)}</strong>
               </Link>
             </li>
           ))}

@@ -2,7 +2,6 @@ import { useSiteCopy } from "../../routing/useSiteCopy";
 
 import heroImage from "../../assets/images/home/hero.jpg";
 import heroPhoneImage from "../../assets/images/home/hero-phone-next.jpg";
-import { fundraising } from "../../data/fundraising";
 import "./Hero.css";
 import Countdown from "../countdown/Countdown";
 import DonationProgress from "./DonationProgress";
@@ -77,7 +76,7 @@ export default function Hero() {
 
         <aside className="hero__sidebar" aria-label={t("Journey and donations")}>
           <JourneyProgress {...journey} />
-          <DonationProgress raised={fundraising.raised} currency={fundraising.currency} />
+          <DonationProgress />
         </aside>
         <HeroHighlights className="hero__highlights--mobile" />
       </div>

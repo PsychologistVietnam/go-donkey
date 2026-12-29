@@ -47,6 +47,46 @@
   min-width: 0;
 }
 
+.donate-page__bank-transfer {
+  display: grid;
+  gap: 1rem;
+  margin-inline: auto;
+  padding-block: var(--donate-section-space);
+}
+
+.donate-page__bank-transfer a {
+  justify-self: start;
+  color: var(--donate-forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.donate-page__currency-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin-top: 0.4rem;
+  color: var(--donate-forest);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.donate-page__currency-picker select {
+  min-height: 4.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--donate-rule);
+  border-radius: 0.6rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.donate-page__currency-picker select:focus-visible {
+  outline: 3px solid #b38b3c;
+  outline-offset: 3px;
+}
+
 .donate-page__eyebrow {
   display: block;
   margin-bottom: 0.8rem;
@@ -115,44 +155,11 @@
   letter-spacing: 0;
 }
 
-.donate-page__goal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-  justify-content: space-between;
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 1.5rem;
-}
-
-.donate-page__goal span {
-  color: #dbe8d9;
-}
-
-.donate-page__goal strong {
-  color: var(--donate-gold);
-}
-
-.donate-page__progress {
-  margin-top: 1.2rem;
+.donate-page .donate-page__total-note {
+  margin-top: 0.9rem;
   color: #dbe8d9;
   font-size: 1.3rem;
-}
-
-.donate-page__progress-track {
-  height: 0.8rem;
-  margin-bottom: 0.8rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.donate-page__progress-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--donate-gold);
+  line-height: 1.5;
 }
 
 .donate-page__giving {
@@ -238,7 +245,7 @@
 }
 
 .donate-page__custom-value,
-.donate-page__field input[type="text"],
+.donate-page__field input:is([type="text"], [type="email"]),
 .donate-page__message-field textarea {
   box-sizing: border-box;
   width: 100%;
@@ -270,7 +277,7 @@
   height: 8rem;
   min-height: 8rem;
   overflow-y: auto;
-  resize: vertical;
+  resize: none;
 }
 
 .donate-page__message-options legend {
@@ -324,6 +331,12 @@
 }
 
 .donate-page__hope-messages { min-width: 0; }
+
+.donate-page__messages-empty {
+  max-width: 38ch;
+  margin-top: 0.8rem;
+  color: var(--donate-muted);
+}
 
 .donate-page__messages-heading {
   display: flex;
@@ -442,9 +455,8 @@
   flex: 0 0 4.4rem;
   width: 4.4rem;
   height: 4.4rem;
-  border: 1px solid var(--donate-rule);
-  border-radius: 50%;
-  background: var(--donate-paper);
+  border: 0;
+  background: transparent;
   color: var(--donate-forest);
   cursor: pointer;
   font: inherit;
@@ -467,46 +479,14 @@
   outline-offset: 3px;
 }
 
-.donate-page__region-dialog {
+.donate-page__dialog .donate-page__dialog-heading button:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.donate-page__dialog--compact {
   width: min(calc(100% - 3rem), 48rem);
-}
-
-.donate-page__region-options {
-  display: grid;
-  gap: 0.8rem;
-  margin-top: 1.8rem;
-}
-
-.donate-page__region-option {
-  display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.8rem;
-  padding: 0.9rem 1.4rem;
-  border: 1px solid var(--donate-rule);
-  border-radius: 0.6rem;
-  background: var(--donate-paper);
-  color: var(--donate-forest);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-  text-align: left;
-}
-
-.donate-page__region-option i:first-child {
-  font-size: 1.75rem;
-  text-align: center;
-}
-
-.donate-page__region-option:hover {
-  border-color: var(--donate-forest);
-  background: var(--donate-tint);
-}
-
-.donate-page__region-summary {
-  color: var(--donate-forest);
-  font-weight: 700;
 }
 
 .donate-page .donate-page__form-feedback {
@@ -581,6 +561,14 @@
   background: #fff;
   cursor: pointer;
   text-align: center;
+}
+
+.donate-page__sponsorship-rate-grid--inline label {
+  grid-auto-flow: column;
+  align-items: baseline;
+  place-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
 }
 
 .donate-page__sponsorship-rate-grid label:hover {

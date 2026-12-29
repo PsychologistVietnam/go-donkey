@@ -36,3 +36,20 @@ export async function sendInquiry({ subject, replyTo, text }) {
     });
   }
 }
+
+export async function sendDonationEmail({ to, subject, text, reference }) {
+  if (!transport) {
+    throw Object.assign(new Error("SMTP configuration is incomplete or invalid."), { code: "SMTP_CONFIG_INVALID" });
+  }
+  const delivery = await transport.sendMail({
+    from: { name: "Go Donkey", address: SMTP_USER },
+    to: { address: to },
+    subject,
+    text,
+    messageId: `<donation-${reference}@godonkey.org>`,
+  });
+  if (!delivery.accepted.length) {
+    throw Object.assign(new Error("SMTP did not accept the recipient."), { code: "SMTP_RECIPIENT_REJECTED" });
+  }
+  return { smtpStatus: Number(/^\d{3}/u.exec(delivery.response ?? "")?.[0]) || undefined };
+}

@@ -6,6 +6,7 @@ import db from "./config.js";
 import authRouter from "./routes/auth.routes.js";
 import postRouter from "./routes/postRoutes.js";
 import inquiryRouter from "./routes/inquiry.routes.js";
+import donationRouter from "./routes/donation.routes.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 import { log, warn, error as logError } from "./utils/logger.js";
 
@@ -83,11 +84,12 @@ app.get("/api/health", (req, res) => {
 
 app.use("/posts", postRouter) ;
 app.use("/inquiries", inquiryRouter);
+app.use("/donations", donationRouter);
 
 
 
 // API 404
-app.use(["/auth", "/tracking", "/api", "/posts", "/inquiries"], (req, res) => {
+app.use(["/auth", "/tracking", "/api", "/posts", "/inquiries", "/donations"], (req, res) => {
   res.status(404).json({
     success: false,
     message: "API not found"
