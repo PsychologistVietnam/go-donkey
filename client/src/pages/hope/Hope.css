@@ -243,8 +243,7 @@
   margin-top: 1rem;
 }
 
-.hope-page__hero .hope-page__actions,
-.hope-page__intro-copy .hope-page__actions {
+.hope-page__hero .hope-page__actions {
   margin-top: 2rem;
 }
 
@@ -290,34 +289,14 @@
 
 .hope-page__intro-photo,
 .hope-page__portrait {
-  min-height: 34rem;
   border-radius: 0.5rem;
 }
 
+.hope-page__portrait {
+  min-height: 34rem;
+}
+
 .hope-page__intro-copy strong { color: var(--hope-forest); }
-
-.hope-page__hotline-note {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex: 1 1 26rem;
-}
-
-.hope-page__hotline-note > i {
-  flex: 0 0 auto;
-  color: var(--hope-forest);
-  font-size: 3.6rem;
-}
-
-.hope-page__hotline-note h3 {
-  margin: 0;
-  font-size: 2rem;
-}
-
-.hope-page .hope-page__hotline-note p {
-  margin-top: 0.3rem;
-  color: var(--hope-muted);
-}
 
 .hope-page__objectives { grid-column: 1 / -1; }
 
@@ -393,7 +372,7 @@
   width: calc(min(100%, var(--editorial-content-width)) - 2 * var(--page-gutter));
   margin-inline: auto;
   padding-block: clamp(2.4rem, 2.5vw, 4rem);
-  border-block: 1px solid var(--hope-rule);
+  border-bottom: 1px solid var(--hope-rule);
 }
 
 .hope-page__dream-vision {
@@ -454,6 +433,29 @@
   border-left: 3px solid #d6ad37;
   color: var(--hope-forest);
   font-weight: 600;
+}
+
+.hope-page__reach {
+  padding-bottom: clamp(1.8rem, 2.5vw, 3.4rem);
+}
+
+.hope-page__schools {
+  position: relative;
+}
+
+.hope-page__schools > .editorial-trail-divider {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.hope-page__schools > .editorial-trail-divider:first-child {
+  top: 0;
+  transform: translateY(calc(-50% - 0.35rem));
+}
+
+.hope-page__schools > .editorial-trail-divider:last-child {
+  bottom: 0;
+  transform: translateY(calc(50% - 0.35rem));
 }
 
 .hope-page__schools-inner {
@@ -647,8 +649,7 @@
 
 .hope-page__closing-voices {
   margin: 0;
-  padding: 2rem 0 0 clamp(2rem, 3vw, 4rem);
-  border-top: 3px solid #d6ad37;
+  padding-inline-start: clamp(1.6rem, 2vw, 2.8rem);
   border-left: 3px solid #d6ad37;
 }
 
@@ -664,38 +665,20 @@
   margin-top: 1.6rem;
 }
 
-.hope-page__closing-invitation {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem 2.4rem;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 1.6rem;
+.hope-page .hope-page__closing-message {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--hope-rule);
-}
-
-.hope-page .hope-page__closing-invitation > p {
   color: var(--hope-forest);
-  font-size: clamp(1.6rem, 1.35vw, 1.8rem);
+  font-size: clamp(1.8rem, 1.8vw, 2.4rem);
   font-weight: 700;
   font-style: italic;
   line-height: 1.5;
 }
 
-.hope-page__closing-invitation .hope-page__actions {
-  gap: 0.8rem 1.6rem;
-  margin-top: 0;
-}
-
-.hope-page__closing-invitation .hope-page__actions a {
-  font-size: 1.45rem;
-}
-
-.hope-page__closing-invitation .hope-page__button {
-  width: auto;
-  min-height: 4.4rem;
-  padding: 0.6rem 1.4rem;
+.hope-page__closing-message > span {
+  display: inline-block;
+  max-inline-size: 100%;
 }
 
 @media (max-width: 1100px) {
@@ -741,10 +724,6 @@
     padding: 0 0 2rem;
     border-right: 0;
     border-bottom: 2px solid #e6cb74;
-  }
-
-  .hope-page__closing-invitation {
-    grid-column: auto;
   }
 
   .hope-page__objective-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

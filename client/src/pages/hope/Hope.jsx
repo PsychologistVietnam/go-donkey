@@ -10,7 +10,6 @@ import TrailDivider from "../../components/TrailDivider";
 import "./Hope.css";
 
 const hopeWebsite = "https://hyvongsong.com/en/";
-const hopeDonations = "https://hyvongsong.com/en/donate-2/";
 const listeningPhoto = "https://images.pexels.com/photos/7709191/pexels-photo-7709191.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 const objectives = [
@@ -51,7 +50,6 @@ function Hope() {
   const t = useSiteCopy();
   const { pathname } = useLocation();
   const language = getLanguageFromPath(pathname);
-  const journeyPath = getLocalizedPath("journey", language);
   const contactPath = getLocalizedPath("contact-us", language);
 
   return (
@@ -64,8 +62,7 @@ function Hope() {
           <p>{t("GoDonkey is more than a walking expedition through Vietnam. Behind every kilometre we walk is a meaningful mission: supporting HOPE, a suicide prevention hotline dedicated to making mental health support more accessible throughout Vietnam.")}</p>
           <strong className="hope-page__hero-close">{t("Together, we want to change that.")}</strong>
           <div className="hope-page__actions">
-            <ExternalLink className="hope-page__button" href={hopeDonations}>{t("Donate to HOPE")}</ExternalLink>
-            <ExternalLink className="hope-page__text-link" href={hopeWebsite}>{t("Visit the HOPE website")}</ExternalLink>
+            <ExternalLink className="hope-page__button" href={hopeWebsite}>{t("Visit the HOPE website")}</ExternalLink>
           </div>
         </div>
         <figure className="hope-page__hero-photo">
@@ -89,16 +86,7 @@ function Hope() {
             <p>{t("Mental health difficulties do not discriminate. They can affect anyone, regardless of age, financial circumstances, education, cultural background or geographical location. Yet access to support is not equally available to everyone.")}</p>
             <p><strong>HOPE</strong>{" " + t("is a suicide prevention initiative in Vietnam, offering a listening ear to people experiencing emotional distress, loneliness, overwhelming difficulties or suicidal thoughts.")}</p>
             <p>{t("Through its hotline and dedicated volunteers, HOPE aims to provide a safe, compassionate and non-judgmental space where people can talk about what they are going through.")}</p>
-            <div className="hope-page__actions">
-              <div className="hope-page__hotline-note">
-                <i className="fa-solid fa-headset" aria-hidden="true" />
-                <div>
-                  <h3>{t("HOPE Hotline")}</h3>
-                  <p>{t("A safe space to talk, listen and find support.")}</p>
-                </div>
-              </div>
-              <ExternalLink className="hope-page__button" href={hopeWebsite}>{t("Learn more about HOPE")}</ExternalLink>
-            </div>
+            <p>{t("For someone who isn’t sure where to start, a conversation can be a first step. It offers time to put feelings into words and think about what kind of support might help.")}</p>
           </div>
           <div className="hope-page__objectives">
             <h3>{t("Five Core Objectives")}</h3>
@@ -115,6 +103,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__dream" aria-labelledby="hope-dream-title">
+        <TrailDivider />
         <div className="hope-page__dream-layout editorial-split">
           <div className="hope-page__dream-vision">
             <span>{t("Our ambition")}</span>
@@ -149,6 +138,7 @@ function Hope() {
       </section>
 
       <section className="hope-page__schools" aria-labelledby="hope-schools-title">
+        <TrailDivider />
         <div className="hope-page__wrap hope-page__schools-inner">
           <div className="hope-page__schools-intro">
             <h2 id="hope-schools-title">{t("Bringing Mental Health Into Schools")}</h2>
@@ -173,12 +163,12 @@ function Hope() {
               <p>{t("Where possible and appropriate, individual supportive conversations may also be offered in coordination with the school and its safeguarding procedures.")}</p>
               <p>{t("By reaching young people early, we hope to encourage a generation that feels more comfortable discussing mental health, supporting one another and seeking help when needed.")}</p>
               <div className="hope-page__actions">
-                <Link className="hope-page__button" to={journeyPath}>{t("Discover our school visits")}</Link>
-                <Link className="hope-page__text-link" to={contactPath}>{t("Invite us to your school")}</Link>
+                <Link className="hope-page__button" to={contactPath}>{t("Invite us to your school")}</Link>
               </div>
             </div>
           </div>
         </div>
+        <TrailDivider />
       </section>
 
       <section className="hope-page__walking hope-page__wrap" aria-labelledby="hope-walking-title">
@@ -214,19 +204,18 @@ function Hope() {
             <p>{t("One expedition cannot solve every mental health challenge in Vietnam, and one hotline cannot reach everyone overnight. But meaningful change begins somewhere.")}</p>
             <p>{t("With every kilometre, every school visit, every volunteer and every contribution, we move closer to a Vietnam where mental health is understood, emotional support is accessible and nobody has to face their darkest moments entirely alone.")}</p>
           </div>
-          <blockquote className="hope-page__closing-voices">
-            <p>{t("We walk for those who struggle in silence.")}</p>
-            <p>{t("For those who feel misunderstood.")}</p>
-            <p>{t("For those who have lost someone.")}</p>
-            <p>{t("For those still searching for hope.")}</p>
-          </blockquote>
-          <div className="hope-page__closing-invitation">
-            <p>{t("Together, we walk. Together, we listen. Together, we give HOPE.")}</p>
-            <div className="hope-page__actions">
-              <Link className="hope-page__button" to={getLocalizedPath("donate", language)}>{t("Donate now")}</Link>
-              <ExternalLink className="hope-page__text-link" href={hopeWebsite}>{t("Visit HOPE")}</ExternalLink>
-              <ExternalLink className="hope-page__text-link" href={hopeDonations}>{t("Become a sponsor")}</ExternalLink>
-            </div>
+          <div>
+            <blockquote className="hope-page__closing-voices">
+              <p>{t("We walk for those who struggle in silence.")}</p>
+              <p>{t("For those who feel misunderstood.")}</p>
+              <p>{t("For those who have lost someone.")}</p>
+              <p>{t("For those still searching for hope.")}</p>
+            </blockquote>
+            <p className="hope-page__closing-message">
+              <span>{t("Together, we walk.")}</span>{" "}
+              <span>{t("Together, we listen.")}</span>{" "}
+              <span>{t("Together, we give HOPE.")}</span>
+            </p>
           </div>
         </div>
       </section>

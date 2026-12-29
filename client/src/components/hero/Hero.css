@@ -14,17 +14,30 @@
 
   color: #fff;
   background-color: #38513b;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(14, 27, 18, 0.72) 0%,
-      rgba(14, 27, 18, 0.34) 43%,
-      rgba(14, 27, 18, 0.02) 74%
-    ),
-    var(--hero-image);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+@media (min-width: 851px) {
+  .hero::before {
+    position: absolute;
+    inset: 0 0 0 -3%;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(14, 27, 18, 0.72) 0%,
+        rgba(14, 27, 18, 0.34) 43%,
+        rgba(14, 27, 18, 0.02) 74%
+      ),
+      var(--hero-image) center / cover no-repeat;
+    content: "";
+  }
+
+  .hero .hero__content {
+    justify-content: flex-end;
+    padding-bottom: clamp(1.2rem, 1.2vw, 2rem);
+  }
 }
 
 .hero,
@@ -226,30 +239,35 @@
   line-height: 1.3;
 }
 
+.donation-progress__total-label {
+  margin: 0 0 0.3rem;
+  color: #5c645d;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .donation-progress__amount {
-  margin-bottom: 5px;
+  margin: 0;
   color: #286b38;
   font-size: clamp(2.3rem, 2.2vw, 2.9rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.06rem;
+  overflow-wrap: anywhere;
 }
 
-.donation-progress__goal {
-  margin: 0 0 13px;
-  color: #5c645d;
-  font-size: 1.2rem;
-  line-height: 1.4;
+.donation-progress__amount small {
+  font-size: 0.52em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-.donation-progress__progress,
 .journey-progress__progress {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.donation-progress__bar,
 .journey-progress__bar {
   flex: 1;
   min-width: 0;
@@ -259,14 +277,12 @@
   background: #e4e8e5;
 }
 
-.donation-progress__fill,
 .journey-progress__fill {
   height: 100%;
   border-radius: inherit;
   background: #388a49;
 }
 
-.donation-progress__percent,
 .journey-progress__percent {
   flex-shrink: 0;
   min-width: 42px;
@@ -376,11 +392,6 @@
   border-top: 1px solid #e4e8e5;
 }
 
-.donation-progress__latest-item span {
-  display: grid;
-  gap: 0.2rem;
-}
-
 .donation-progress__latest-item a > strong {
   color: #253f2c;
   font-weight: 800;
@@ -390,11 +401,6 @@
 
 .donation-progress__latest-item span strong {
   overflow-wrap: anywhere;
-}
-
-.donation-progress__latest-item time {
-  color: #59645b;
-  font-size: 1.1rem;
 }
 
 .donation-progress__note {
@@ -729,6 +735,83 @@
     border-radius: 0.6rem;
     background: #f7faf6;
     font-size: 1.12rem;
+  }
+}
+
+@media (851px <= width <= 1650px) and (not (pointer: coarse)),
+       (1650px < width <= 1920px) and (height <= 900px) and (not (pointer: coarse)) {
+  .hero::before {
+    inset-inline-start: -5%;
+    background-position: center, 62% center;
+  }
+
+  .hero__container {
+    grid-template-columns: minmax(0, 1fr) clamp(23rem, 17vw, 27rem);
+    gap: clamp(1.6rem, 2vw, 2.8rem);
+    padding-block: 2.4rem;
+  }
+
+  .hero__sidebar {
+    gap: 1rem;
+  }
+
+  .hero__sidebar > article {
+    padding: 1.4rem;
+  }
+
+  .donation-progress__heading,
+  .journey-progress__heading,
+  .journey-progress__distance,
+  .journey-progress__stats {
+    margin-bottom: 0.8rem;
+  }
+
+  .donation-progress__icon,
+  .journey-progress__icon {
+    flex: 0 0 3.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 1.6rem;
+  }
+
+  .donation-progress__title,
+  .journey-progress__title {
+    font-size: 1.6rem;
+  }
+
+  .journey-progress__distance strong {
+    font-size: 2.7rem;
+  }
+
+  .journey-progress__city {
+    min-height: 4.2rem;
+    margin-bottom: 0.8rem;
+    padding-block: 0.5rem;
+  }
+
+  .journey-progress__stat {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .journey-progress__stat-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.5rem;
+  }
+
+  .donation-progress__donate-link,
+  .donation-progress__latest {
+    margin-top: 0.8rem;
+  }
+
+  .donation-progress__latest-item a {
+    padding-block: 0.5rem;
+  }
+
+  .donation-progress__all-link {
+    min-height: 3.4rem;
+    margin-top: 0.6rem;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useSiteCopy } from "../../routing/useSiteCopy";
 import { Link, useLocation } from "react-router-dom";
+import TrailDivider from "../../components/TrailDivider";
 import communityGatheringImage from "../../assets/images/visits/community-gathering.webp";
 import hopeEventImage from "../../assets/images/visits/hope-event.webp";
 import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
@@ -20,7 +21,7 @@ const invitations = [
     action: "Explore school visits",
   },
   {
-    title: "A place to stay",
+    title: "Offer us a place to stay",
     path: "visits/place-to-rest",
     image: venueImage,
     description: "Offer a safe place where the team and Go can rest overnight.",
@@ -52,16 +53,7 @@ function Visits() {
     <article ref={pageRef} className="journey-page visits-page visits-hub" aria-labelledby="visits-title">
       <header className="visits-hub__header" aria-labelledby="visits-title">
         <div className="visits-hub__header-inner journey-page__wrap">
-          <div className="visits-hub__header-heading">
-            <h1 id="visits-title">{t("Visits")}</h1>
-            <svg className="visits-hub__trail" viewBox="0 0 560 78" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round">
-              <path d="M2 63C96 88 139 18 232 47S362 23 424 33S506 57 558 32" strokeDasharray="5 5" />
-              <path d="m355 25 36-14 12 4 19-12 33 17 14-6 41 13m-113-7 25-17-7 12 9-4 8 7M152 43l-6-9m6 9 1-13m0 13 6-8M305 52l-6-9m6 9 1-12m1 12 6-8" />
-              <circle cx="351" cy="15" r="3" fill="currentColor" />
-              <path strokeWidth="2.5" d="m349 21-4 11-8 10m8-10 7 4 1 6m-4-21 5 7 6-1m0-4 2 17m-18-20-3 8" />
-            </svg>
-            <p>{t("Choose how we can meet along the journey.")}</p>
-          </div>
+          <h1 id="visits-title">{t("Visits")}</h1>
           <nav className="visits-hub__grid" aria-label={t("Choose an invitation")}>
             {invitations.map((invitation, index) => (
               <Link
@@ -84,6 +76,8 @@ function Visits() {
           </nav>
         </div>
       </header>
+
+      <TrailDivider />
 
       <section className="visits-hub__introduction" aria-labelledby="visits-introduction-title">
         <div className="visits-hub__introduction-inner journey-page__wrap">

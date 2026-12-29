@@ -12,7 +12,7 @@ import "./Visits.css";
 
 const invitationPages = {
   venue: {
-    title: "Offer a place to rest",
+    title: "Offer us a place to stay",
     lead: "A safe night helps us start the next day well.",
     introduction:
       "We travel on foot with Go. If you have a place where the team can stay overnight, we would love to hear from you.",

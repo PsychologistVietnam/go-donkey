@@ -77,7 +77,7 @@ export default function Hero() {
 
         <aside className="hero__sidebar" aria-label={t("Journey and donations")}>
           <JourneyProgress {...journey} />
-          <DonationProgress raised={fundraising.raised} goal={fundraising.goal} currency={fundraising.currency} />
+          <DonationProgress raised={fundraising.raised} currency={fundraising.currency} />
         </aside>
         <HeroHighlights className="hero__highlights--mobile" />
       </div>

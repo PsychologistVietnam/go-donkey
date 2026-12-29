@@ -53,21 +53,13 @@
 }
 
 .donkey-page__team {
-  position: relative;
-  padding: clamp(2rem, 3vw, 4rem) var(--page-gutter) clamp(6rem, 7vw, 9rem);
-  border-bottom: 1px solid var(--donkey-rule);
+  padding: clamp(2rem, 3vw, 4rem) var(--page-gutter) 1.6rem;
   background-color: var(--donkey-paper);
 }
 
-.donkey-page__team::after {
-  content: "";
-  position: absolute;
-  right: -2%;
-  bottom: -1px;
-  left: -2%;
-  height: clamp(3rem, 5vw, 6rem);
-  background: #fff;
-  clip-path: polygon(0 78%, 8% 46%, 16% 72%, 25% 38%, 34% 68%, 43% 44%, 52% 72%, 62% 34%, 72% 68%, 82% 42%, 91% 70%, 100% 46%, 100% 100%, 0 100%);
+.donkey-page__team-inner > .editorial-trail-divider {
+  margin-top: clamp(1.8rem, 2.8vw, 3.6rem);
+  padding-inline: 0;
 }
 
 .donkey-page__team-inner {
@@ -83,7 +75,7 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  text-align: left;
+  text-align: center;
 }
 
 .donkey-page__team-grid,
@@ -282,6 +274,11 @@
 .donkey-page__story-copy {
   min-width: 0;
   align-self: start;
+}
+
+#story-jean-louis .donkey-page__story-copy,
+#story-em-oi .donkey-page__story-copy {
+  align-self: stretch;
 }
 
 .donkey-page__story:nth-child(odd) .donkey-page__story-copy {
@@ -571,54 +568,62 @@
 }
 
 .donkey-page .donkey-page__weight-guide p:first-of-type { margin-top: 1rem; }
-.donkey-page__cart-layout {
-  align-items: center;
-  background: var(--donkey-paper);
+.donkey-page__cart {
+  padding-block: clamp(2.8rem, 3.8vw, 5.2rem);
 }
 
-.donkey-page__cart-layout > div {
-  padding-block: clamp(2.4rem, 4vw, 5.6rem);
+.donkey-page__cart-layout {
+  --editorial-grid-columns: minmax(0, 43fr) minmax(0, 57fr);
+  --editorial-grid-gap: clamp(2rem, 3vw, 4.4rem);
+  align-items: center;
 }
 
 .donkey-page__cart-layout h2 {
   text-wrap: balance;
 }
 
-.donkey-page__cart-photo {
-  position: relative;
-}
-
-.donkey-page__cart-photo::after {
+.donkey-page__cart-layout h2::before {
+  display: block;
+  width: 5.2rem;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  background: #859a57;
   content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--donkey-paper), transparent 12%);
-  pointer-events: none;
 }
 
 .donkey-page__cart-layout p:first-of-type {
-  margin-top: 2rem;
+  margin-top: 1.4rem;
 }
 
 .donkey-page__cart-photo img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1.65;
   object-fit: cover;
-  border-radius: 45% 55% 48% 52% / 8% 7% 9% 6%;
-  clip-path: polygon(0 5%, 12% 1%, 25% 4%, 38% 0, 52% 5%, 66% 1%, 82% 5%, 100% 2%, 100% 96%, 86% 100%, 70% 96%, 54% 100%, 38% 96%, 21% 100%, 8% 96%, 0 100%);
+  object-position: center 58%;
+  border-radius: 8% 9% 8% 10% / 16% 13% 15% 17%;
+  clip-path: shape(
+    from 0% 16%,
+    curve to 24% 4% with 0% 4% / 10% 1%,
+    curve to 47% 3% with 33% 7% / 39% 0%,
+    curve to 68% 4% with 54% 5% / 59% 1%,
+    curve to 100% 16% with 81% 8% / 100% 0%,
+    curve to 100% 84% with 96% 37% / 98% 65%,
+    curve to 77% 96% with 100% 99% / 89% 100%,
+    curve to 53% 98% with 66% 92% / 64% 99%,
+    curve to 26% 97% with 43% 99% / 36% 95%,
+    curve to 0% 82% with 10% 100% / 0% 100%,
+    curve to 0% 16% with 1% 59% / 3% 33%,
+    close
+  );
 }
 
 .donkey-page__features {
-  padding-top: clamp(4rem, 5vw, 6rem);
-}
-
-.donkey-page__features ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 2.8rem;
-  margin: 0 0 2rem;
+  gap: 0 clamp(1.6rem, 2vw, 2.8rem);
+  margin: clamp(1.8rem, 2vw, 2.8rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -628,7 +633,7 @@
   grid-template-columns: 3rem minmax(0, 1fr);
   gap: 1.2rem;
   align-items: start;
-  padding: 1.6rem 0;
+  padding: 1.2rem 0;
   border-top: 1px solid var(--donkey-rule);
 }
 
@@ -652,23 +657,11 @@
 .donkey-page__features span {
   margin-top: 0.4rem;
   color: var(--donkey-muted);
+  line-height: 1.5;
 }
 
-.donkey-page__cart-note {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.donkey-page__cart-note p {
-  font-style: italic;
-  font-weight: 600;
-}
-
-.donkey-page__cart-note img {
-  width: 100%;
-  height: auto;
+.donkey-page__cart + .editorial-trail-divider {
+  margin-top: 1.6rem;
 }
 
 .donkey-page__practical {
@@ -711,9 +704,12 @@
 }
 
 .donkey-page__stay-inner,
-.donkey-page__future,
 .donkey-page__promise-inner {
   padding-bottom: clamp(3.2rem, 3.5vw, 5rem);
+}
+
+.donkey-page__future {
+  padding-bottom: clamp(1.4rem, 2vw, 2.4rem);
 }
 
 .donkey-page__stay-inner,
@@ -735,8 +731,35 @@
 }
 
 .donkey-page__stay-photo img {
+  display: block;
   aspect-ratio: 1.65;
   object-position: center 52%;
+}
+
+@media (min-width: 901px) {
+  .donkey-page__future-layout > .donkey-page__section-body {
+    container-type: inline-size;
+  }
+
+  .donkey-page__future h2 {
+    font-size: clamp(2.2rem, 5.2cqi, 4.2rem);
+    white-space: nowrap;
+  }
+
+  .donkey-page__stay-inner {
+    align-items: stretch;
+  }
+
+  .donkey-page__stay-photo {
+    position: relative;
+  }
+
+  .donkey-page__stay-photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
 }
 
 .donkey-page__future-photo img {
@@ -767,14 +790,6 @@
     padding-bottom: 3.5rem;
     border-right: 0;
     border-bottom: 1px solid #d6ad37;
-  }
-
-  .donkey-page__cart-layout > div {
-    padding-block: 2.8rem 0;
-  }
-
-  .donkey-page__cart-photo::after {
-    background: linear-gradient(180deg, var(--donkey-paper), transparent 9%);
   }
 
   .donkey-page__weight-guide-table,
@@ -814,7 +829,6 @@
 
   .donkey-page__section,
   .donkey-page__band-inner,
-  .donkey-page__cart-note,
   .donkey-page__practical,
   .donkey-page__stay-inner,
   .donkey-page__future-layout,
@@ -822,7 +836,7 @@
     grid-template-columns: 1fr;
   }
 
-  .donkey-page__features ul {
+  .donkey-page__features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -883,10 +897,6 @@
     min-height: 28rem;
   }
 
-  .donkey-page__team {
-    padding-bottom: 5rem;
-  }
-
   .donkey-page__team-grid {
     gap: 1.2rem;
   }
@@ -897,7 +907,7 @@
   }
 
   .donkey-page__needs,
-  .donkey-page__features ul {
+  .donkey-page__features {
     grid-template-columns: 1fr;
   }
 

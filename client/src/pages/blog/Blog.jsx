@@ -110,7 +110,7 @@ function Blog() {
           <StoryCollection
             id="latest-posts"
             priority
-            title={t("Latest blog posts")}
+            title={t("Latest blogs")}
             description={t("Notes on the road ahead and the connections that make it meaningful.")}
             items={posts}
             loading={loading}
@@ -121,7 +121,7 @@ function Blog() {
 
           <StoryCollection
             id="video-diaries"
-            title={t("Video diaries")}
+            title={t("Videos")}
             video
             description={t("Short visual stories from the Go Donkey journey.")}
             items={videoPosts.filter((item) => !item.isDemo)}

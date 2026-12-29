@@ -209,6 +209,18 @@
 }
 
 @media (width > 1000px) {
+  .footer__container {
+    --footer-menu-extra-gap: clamp(0.8rem, 1vw, 1.6rem);
+  }
+
+  .footer__link-group--about {
+    padding-inline-start: var(--footer-menu-extra-gap);
+  }
+
+  .footer__link-group--stories {
+    padding-inline-start: calc(2 * var(--footer-menu-extra-gap));
+  }
+
   .footer__link-group {
     display: flex;
     flex-direction: column;

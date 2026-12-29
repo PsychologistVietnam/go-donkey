@@ -56,10 +56,6 @@
 
 .journey-page__link:hover { color: var(--journey-deep); }
 
-.journey-page #journey-map-title {
-  scroll-margin-top: 82px;
-}
-
 .journey-page #journey-road-life-title,
 .journey-page #journey-follow-title {
   scroll-margin-top: 10rem;
@@ -95,36 +91,6 @@
 .journey-page__map-section {
   padding-block: clamp(2rem, 3vw, 3rem);
   background: #ffffff;
-}
-
-.journey-page__map-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(1rem, 1.6vw, 2.4rem);
-}
-
-.journey-page__map-heading h1 {
-  color: var(--journey-green);
-  font-size: clamp(4.8rem, 6vw, 7.2rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.05em;
-  text-align: left;
-}
-
-.journey-page__map-illustration {
-  display: block;
-  width: clamp(14rem, 22vw, 29rem);
-  height: auto;
-}
-
-@media (max-width: 760px) {
-  .journey-page__map-heading h1 {
-    font-size: clamp(3.2rem, 7vw, 4.8rem);
-  }
-
-  .journey-page__map-illustration { width: clamp(9rem, 25vw, 18rem); }
 }
 
 .journey-page__planner {
@@ -202,7 +168,6 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
   gap: 1rem clamp(20px, 2.5vw, 36px);
-  margin-top: 1rem;
 }
 
 .journey-page__map-column { min-width: 0; }
@@ -650,7 +615,8 @@
 
 .journey-page__visit-teaser {
   padding-block: clamp(2.4rem, 3vw, 4rem);
-  background: #eaf0e6;
+  border-top: 1px solid var(--journey-rule);
+  background: var(--journey-paper);
 }
 
 .journey-page__visit-teaser-inner {
@@ -720,10 +686,13 @@
 }
 
 .journey-page__follow {
-  padding-block: clamp(3rem, 4vw, 5rem);
-  border-top: 1px solid var(--journey-rule);
+  padding-block: 1.2rem clamp(3rem, 4vw, 5rem);
   background: var(--journey-paper);
   color: var(--journey-ink);
+}
+
+.journey-page__follow > .editorial-trail-divider {
+  margin-bottom: clamp(1.2rem, 2vw, 2.4rem);
 }
 
 .journey-page__follow-inner {
@@ -911,7 +880,6 @@
 @media (max-width: 900px) {
   .journey-page__map-layout { grid-template-columns: 1fr; }
 
-  .journey-page #journey-map-title { scroll-margin-top: 76px; }
   .journey-page__map-layout .journey-planner { gap: 0.6rem; }
   .journey-page__progress { grid-area: auto; }
 

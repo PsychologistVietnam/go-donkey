@@ -82,19 +82,8 @@
   padding-block: clamp(2rem, 2.6vw, 3.6rem) 1rem;
 }
 
-.visits-hub__header-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.visits-hub__trail {
-  flex: 1;
-  min-width: 0;
-  max-height: 8rem;
-  color: var(--journey-green);
-  opacity: 0.65;
+.visits-hub > .editorial-trail-divider {
+  margin-top: 1.2rem;
 }
 
 .visits-hub__header h1::after,
@@ -115,14 +104,6 @@
   font-size: clamp(4.8rem, 5.5vw, 6.8rem);
   line-height: 1.04;
   letter-spacing: -0.05em;
-}
-
-.visits-hub__header-heading > p {
-  max-width: 38rem;
-  padding-bottom: 0.5rem;
-  color: var(--journey-muted);
-  font-size: 1.8rem;
-  line-height: 1.5;
 }
 
 .visits-hub__grid {
@@ -194,6 +175,28 @@
 
 .visits-hub__card:hover .visits-hub__card-action {
   color: var(--journey-deep);
+}
+
+@media (width > 900px) and (not (any-pointer: coarse)), (width > 1400px) {
+  @supports (grid-template-rows: subgrid) {
+    .visits-hub__grid {
+      row-gap: 0;
+    }
+
+    .visits-hub__card,
+    .visits-hub__card-body {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+
+    .visits-hub__card {
+      grid-row: span 4;
+    }
+
+    .visits-hub__card-body {
+      grid-row: span 3;
+    }
+  }
 }
 
 .visits-hub__introduction-inner {
@@ -374,24 +377,6 @@
 
 @media (600px < width <= 900px),
        (900px < width <= 1400px) and (any-pointer: coarse) {
-  .visits-hub__header-heading {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 0.8rem 2rem;
-  }
-
-  .visits-hub__trail {
-    justify-self: end;
-    width: min(100%, 36rem);
-  }
-
-  .visits-hub__header-heading > p {
-    grid-column: 1 / -1;
-    padding-bottom: 0;
-  }
-
-  .visits-hub__header-heading > p,
   .visits-hub .visits-hub__lead,
   .visits-hub__introduction-text {
     max-width: none;
@@ -426,9 +411,7 @@
 }
 
 @media (max-width: 600px) {
-  .visits-hub__header-heading { align-items: start; flex-direction: column; gap: 0.8rem; }
   .visits-hub__grid { grid-template-columns: 1fr; }
-  .visits-hub__trail { display: none; }
 
   .visits-page__page-links {
     flex-direction: column;

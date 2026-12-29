@@ -2,13 +2,13 @@ import { useSiteCopy } from "../../routing/useSiteCopy";
 import { Link, useLocation } from "react-router-dom";
 import JourneyMap from "../../components/map/JourneyMap";
 import JourneyPlanner from "../../components/journey/JourneyPlanner";
+import TrailDivider from "../../components/TrailDivider";
 import useJourneyPlanner from "../../components/journey/useJourneyPlanner";
 import { getDisplayLocale, getLanguageFromPath, getLocalizedPath } from "../../routing/paths";
 import { fullPlannedRoute, plannedRouteBounds, planStart, totalPlannedRouteKm } from "./plannedRoute";
 import "./Journey.css";
 import schoolImage from "../../assets/images/visits/classroom-interaction.jpg";
 import footstepsImage from "../../assets/images/walk/unexpected-journey.jpg";
-import coastalTrailIllustration from "../../assets/images/journey/coastal-trail-illustration.png";
 
 const communityImage =
   "https://images.pexels.com/photos/35315268/pexels-photo-35315268.jpeg?auto=compress&cs=tinysrgb&w=1600";
@@ -30,20 +30,9 @@ function Journey() {
   const plannedSteps = planDay * plannedStepsPerDay;
 
   return (
-    <article className="journey-page" aria-labelledby="journey-map-title">
-      <section className="journey-page__map-section" aria-labelledby="journey-map-title">
+    <article className="journey-page" aria-label={t("Our Journey")}>
+      <section className="journey-page__map-section" aria-label={t("Planned route")}>
         <div className="journey-page__wrap">
-          <header className="journey-page__map-heading journey-page__reveal">
-            <h1 id="journey-map-title">{t("Our Journey")}</h1>
-            <img
-              className="journey-page__map-illustration"
-              src={coastalTrailIllustration}
-              alt=""
-              width="900"
-              height="300"
-              decoding="async"
-            />
-          </header>
           <div className="journey-page__map-layout journey-page__reveal">
             <div className="journey-page__map-column">
               <div className="journey-page__map-frame" role="group" aria-label={t("Illustrative route through Vietnam, day {value}", { value: planDay })}>
@@ -150,6 +139,7 @@ function Journey() {
       </section>
 
       <section className="journey-page__follow" aria-labelledby="journey-follow-title">
+        <TrailDivider />
         <div className="journey-page__wrap journey-page__follow-inner">
           <div className="journey-page__reveal">
             <h2 id="journey-follow-title">{t("Follow Our Footsteps")}</h2>

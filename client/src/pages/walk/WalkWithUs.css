@@ -266,9 +266,15 @@
 }
 
 .walk-page__values {
-  padding-block: clamp(3rem, 4vw, 5.6rem);
-  border-top: 1px solid var(--walk-rule);
+  position: relative;
+  padding-block: clamp(3.4rem, 4vw, 5.6rem) clamp(3rem, 4vw, 5.6rem);
   background: var(--walk-paper);
+}
+
+.walk-page__values > .editorial-trail-divider {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(calc(-50% - 0.35rem));
 }
 
 .walk-page__values-layout {
@@ -375,7 +381,6 @@
   gap: 0;
   padding-block: clamp(4rem, 6vw, 7rem);
   border-top: 0;
-  border-bottom: 1px solid var(--walk-rule);
 }
 
 .walk-page__field-notes-scene {

@@ -9,7 +9,7 @@ const pageTitles = {
     journey: "The Journey",
     visits: "Visits",
     "visits/school": "School Visits",
-    "visits/place-to-rest": "Offer a Place to Rest",
+    "visits/place-to-rest": "Offer us a place to stay",
     "visits/project": "Projects",
     "visits/others": "Other Invitations",
     "who-are-we": "Who are we",

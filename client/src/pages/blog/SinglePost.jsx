@@ -155,9 +155,18 @@ function SinglePost() {
             <header className="single-post__header">
               <span className="single-post__category">{post.category}</span>
               <h1 id="post-title">{post.title}</h1>
-              <div className="single-post__meta">
-               <PostDate date={post.publishedAt} locale={locale} />
-                {post.location && <span>{post.location}</span>}
+              <div className="single-post__header-details">
+                <div className="single-post__meta">
+                  <PostDate date={post.publishedAt} locale={locale} />
+                  {post.location && <span>{post.location}</span>}
+                </div>
+                <PostLikeButton
+                  key={post.slug}
+                  slug={post.slug}
+                  initialLiked={post.liked}
+                  initialLikeCount={post.likeCount}
+                  locale={locale}
+                />
               </div>
             </header>
 
@@ -166,14 +175,6 @@ function SinglePost() {
                 ? post.content.blocks.map((block, index) => <ArticleBlock key={index} block={block} locale={locale} />)
                 : <p>{post.excerpt}</p>}
             </div>
-
-            <PostLikeButton
-              key={post.slug}
-              slug={post.slug}
-              initialLiked={post.liked}
-              initialLikeCount={post.likeCount}
-              locale={locale}
-            />
 
             {(previousPost || nextPost) && (
               <nav className="single-post__adjacent" aria-label={t("Previous and next stories")}>

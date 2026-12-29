@@ -271,18 +271,17 @@
 
 .contact-page__invitations .contact-page__button {
   margin-top: auto;
-  border: 1px solid var(--contact-forest);
-  background: transparent;
-  color: var(--contact-forest);
-}
-
-.contact-page__invitations p:last-of-type {
-  margin-bottom: 2.5rem;
+  background: var(--contact-highlight);
+  color: var(--contact-deep);
 }
 
 .contact-page__invitations .contact-page__button:hover {
   background: var(--contact-forest);
   color: #fff;
+}
+
+.contact-page__invitations p:last-of-type {
+  margin-bottom: 2.5rem;
 }
 
 .contact-page__button {

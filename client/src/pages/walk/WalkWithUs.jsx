@@ -7,6 +7,7 @@ import responsibilityImage from "../../assets/images/walk/responsibility-hikers.
 import valuesImage from "../../assets/images/walk/value-optimized.jpg";
 import unexpectedImage from "../../assets/images/walk/unexpected-journey.jpg";
 import PageHero from "../../components/hero/PageHero";
+import TrailDivider from "../../components/TrailDivider";
 import { contactEmail } from "../../data/contact";
 import useJourneyReveal from "../journey/useJourneyReveal";
 import "./WalkWithUs.css";
@@ -181,6 +182,8 @@ function WalkWithUs() {
         </ul>
       </section>
 
+      <TrailDivider />
+
       <section className="walk-page__section walk-page__section--single walk-page__wrap editorial-split" aria-labelledby="walk-companion-title">
         <div className="walk-page__section-heading journey-page__reveal">
           <h2 id="walk-companion-title">{t("Who Are We Looking For?")}</h2>
@@ -205,6 +208,7 @@ function WalkWithUs() {
       </section>
 
       <section className="walk-page__values" aria-labelledby="walk-values-title">
+        <TrailDivider />
         <div className="walk-page__wrap walk-page__values-layout">
           <div className="walk-page__values-heading">
             <h2 id="walk-values-title">{t("Our Values")}</h2>

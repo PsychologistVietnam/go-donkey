@@ -1,10 +1,10 @@
 import { useSiteCopy } from "../../routing/useSiteCopy";
+import TrailDivider from "../../components/TrailDivider";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import donkeyImage from "../../assets/images/donkey/donkey-optimized.jpg";
 import grazingImage from "../../assets/images/donkey/grazing.jpg";
 import cartImage from "../../assets/images/donkey/cart-optimized.jpg";
-import trailImage from "../../assets/images/donkey/rice-terraces-trail.png";
 import mountainRoadImage from "../../assets/images/donkey/mountain-road-optimized.jpg";
 import donkeyRestImage from "../../assets/images/donkey/donkey-rest.png";
 import restingImage from "../../assets/images/donkey/resting.jpg";
@@ -44,6 +44,8 @@ const animalStories = [
     paragraphs: [
       "Jean-Louis brings a curious nose and a gentle sense of adventure to the team. He reminds us to slow down, notice what is around us and enjoy the company along the way.",
       "As the journey takes shape, he is part of the everyday moments that make it more than a route on a map: a pause in the shade, a new place to explore and another day spent together.",
+      "Jean-Louis loves walking, playing and exploring new places. On the expedition, we’ll adjust his pace to his energy and the weather, with time to rest in the shade and drink fresh water.",
+      "His paws will get regular checks along the way. For us, a good day with Jean-Louis means he can explore comfortably and still have energy left for a little play when we stop.",
     ],
   },
   {
@@ -56,6 +58,8 @@ const animalStories = [
     paragraphs: [
       "Trâm and Merijn stopped at a roadside eatery in Đà Nẵng. There, an orange cat appeared and turned an ordinary meal into a meeting they would remember.",
       "That small encounter became part of the Go Donkey story. From that first hello to today, Em Oi brings warmth and a little playful curiosity to the family behind the journey.",
+      "Em Oi enjoys watching the world from a warm, quiet spot. He’ll have his own sheltered space in the cart, where he can settle down whenever he needs a break from the sights and sounds along the route.",
+      "When we stop somewhere safe, he can explore under our supervision. The rest of the time, he can nap or watch the scenery go by. We want him to enjoy the journey in his own way, at his own pace.",
     ],
   },
 ];
@@ -294,10 +298,12 @@ function Donkey() {
               </li>
             ))}
           </ul>
+          <TrailDivider />
         </div>
       </section>
 
       <AnimalStories locale={locale} />
+      <TrailDivider />
 
       <section className="donkey-page__section donkey-page__wrap editorial-split" aria-labelledby="donkey-welfare-title">
         <div className="donkey-page__section-heading" data-scroll-reveal>
@@ -355,24 +361,33 @@ function Donkey() {
         </div>
       </section>
 
-      <section className="donkey-page__cart-layout editorial-split editorial-split--bleed" aria-labelledby="donkey-cart-title">
-        <div>
-          <h2 id="donkey-cart-title">{t("Our Custom-Built Cart")}</h2>
-          <p>{t("Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.")}</p>
-          <p>{t("During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.")}</p>
+      <section className="donkey-page__cart" aria-labelledby="donkey-cart-title">
+        <div className="donkey-page__wrap">
+          <div className="donkey-page__cart-layout editorial-split">
+            <div>
+              <h2 id="donkey-cart-title">{t("Our Custom-Built Cart")}</h2>
+              <p>{t("Our cart has been specially designed and custom-built by a company in Đà Nẵng, Vietnam.")}</p>
+              <p>{t("During the design process, our main objective was to create a lightweight, practical and safe cart that meets the needs of both our donkey and our expedition.")}</p>
+            </div>
+            <figure className="donkey-page__cart-photo">
+              <img src={cartImage} alt={t("The custom-built expedition cart with storage, suspension and supporting legs")} loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <ul className="donkey-page__features" aria-label={t("Cart features")}>
+            {cartFeatures.map(([name, description, icon]) => (
+              <li key={name}>
+                <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                <div>
+                  <strong>{t(name)}</strong>
+                  <span>{t(description)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <figure className="donkey-page__cart-photo">
-          <img src={cartImage} alt={t("The custom-built expedition cart with storage, suspension and supporting legs")} loading="lazy" decoding="async" />
-        </figure>
       </section>
 
-      <div className="donkey-page__wrap donkey-page__features" data-scroll-reveal>
-        <ul aria-label={t("Cart features")}>{cartFeatures.map(([name, description, icon]) => <li key={name}><i className={`fa-solid ${icon}`} aria-hidden="true" /><div><strong>{t(name)}</strong><span>{t(description)}</span></div></li>)}</ul>
-        <div className="donkey-page__cart-note">
-          <p>{t("Every unnecessary kilogram matters. We will carefully consider what we bring and continuously evaluate whether our equipment is necessary.")}</p>
-          <img src={trailImage} alt="" width="2172" height="724" loading="lazy" decoding="async" />
-        </div>
-      </div>
+      <TrailDivider />
 
       <div className="donkey-page__wrap donkey-page__practical">
         <section aria-labelledby="donkey-break-title" data-scroll-reveal>
@@ -403,6 +418,8 @@ function Donkey() {
             <h2 id="donkey-stay-title">{t("Where Will Our Donkey Sleep?")}</h2>
             <p>{t("Finding a safe overnight location for our donkey will always be our first consideration when looking for accommodation.")}</p>
             <p>{t("We will look for places where she can rest comfortably, with sufficient space, fresh water, appropriate food and protection from unsuitable weather conditions.")}</p>
+            <p>{t("Before we settle in, we’ll check that the ground is dry and level and that the space is quiet, away from traffic. Once the cart is unhitched, Go can drink, eat and rest before the next day’s walk.")}</p>
+            <p>{t("Our arrival can shift with the weather and Go’s pace. If a place is suitable, we’ll agree on the details with our host as we get closer, so there’s time to prepare a comfortable spot for her.")}</p>
             <p>{t("If you own a farm, homestay, guesthouse or another property with suitable space for a donkey, we would love to hear from you.")}</p>
             <p>{t("Your hospitality could make a meaningful contribution to our journey.")}</p>
           </div>
@@ -413,12 +430,12 @@ function Donkey() {
       </section>
 
       <section className="donkey-page__future donkey-page__wrap" aria-labelledby="donkey-future-title">
-        <h2 id="donkey-future-title" data-scroll-reveal>{t("What Happens After Our Journey?")}</h2>
         <div className="donkey-page__future-layout editorial-split">
           <figure className="donkey-page__future-photo" data-scroll-reveal>
             <img src={grazingImage} alt={t("A donkey walking through a grassy field")} loading="lazy" decoding="async" />
           </figure>
           <div className="donkey-page__section-body" data-scroll-reveal style={{ "--reveal-delay": "120ms" }}>
+            <h2 id="donkey-future-title">{t("What Happens After Our Journey?")}</h2>
             <p>{t("Our responsibility towards our donkey does not end when we reach our final destination.")}</p>
             <p>{t("After completing the expedition, our plan is to bring her back to the Puppy Farm in Đà Lạt, where she originally came from and where she is familiar with her surroundings.")}</p>
             <p>{t("We want her to return to a comfortable and familiar environment where she can continue her life after the adventure.")}</p>
@@ -426,6 +443,8 @@ function Donkey() {
           </div>
         </div>
       </section>
+
+      <TrailDivider />
 
       <section className="donkey-page__promise" aria-labelledby="donkey-promise-title">
         <div className="donkey-page__wrap donkey-page__promise-inner">
