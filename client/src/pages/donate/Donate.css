@@ -47,18 +47,31 @@
   min-width: 0;
 }
 
-.donate-page__bank-transfer {
+.donate-page__status-layout {
   display: grid;
   gap: 1rem;
   margin-inline: auto;
   padding-block: var(--donate-section-space);
 }
 
-.donate-page__bank-transfer a {
+.donate-page__status-layout a,
+.donate-page__status-layout button {
   justify-self: start;
   color: var(--donate-forest);
   font-weight: 700;
   text-decoration: underline;
+}
+
+.donate-page__status-layout button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.donate-page__status-layout [role="status"] p {
+  margin-top: 1rem;
 }
 
 .donate-page__currency-picker {
@@ -489,6 +502,10 @@
   width: min(calc(100% - 3rem), 48rem);
 }
 
+.donate-page .donate-page__thank-you-copy {
+  margin-top: 1.2rem;
+}
+
 .donate-page .donate-page__form-feedback {
   font-size: 1.3rem;
   padding-left: 1.2rem;
@@ -750,6 +767,78 @@
 .donate-page__ledger {
   padding-block: var(--donate-section-space);
   scroll-margin-top: 8rem;
+}
+
+.donate-page__allocation {
+  background: var(--donate-paper);
+}
+
+.donate-page__allocation .donate-page__wrap {
+  margin-inline: auto;
+  padding-block: var(--donate-section-space);
+}
+
+.donate-page__allocation h2 {
+  color: var(--donate-forest);
+  font-size: clamp(2.8rem, 3vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.donate-page__allocation .donate-page__wrap > p {
+  margin-top: 0.8rem;
+}
+
+.donate-page__allocation-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.2rem clamp(1.2rem, 2vw, 2.4rem);
+  margin: 1.8rem 0 0;
+  padding: 2.2rem 0 0;
+  border-top: 1px solid var(--donate-rule);
+  list-style: none;
+}
+
+.donate-page__allocation-list li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.donate-page__allocation-ring {
+  display: grid;
+  place-items: center;
+  width: clamp(9rem, 15vw, 15rem);
+  aspect-ratio: 1;
+  margin-bottom: 0.8rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--donate-paper) 76%, transparent 77%),
+    conic-gradient(var(--donate-forest) var(--allocation-share), var(--donate-rule) 0);
+  color: var(--donate-deep);
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.donate-page__allocation-list h3,
+.donate-page__allocation-list li > strong {
+  color: var(--donate-forest);
+  font-size: clamp(1.25rem, 1.5vw, 1.65rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.donate-page__allocation-list li > p {
+  max-width: 25ch;
+  color: var(--donate-muted);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .donate-page__allocation-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .donate-page__ledger-heading {

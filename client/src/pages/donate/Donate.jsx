@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { fundraising } from "../../data/fundraising";
 import { postPayPalDonation, useDonationLedger } from "../../data/useDonationLedger";
 import { preparePayPalCheckout } from "../../data/paypalCheckout";
-import { getDisplayLocale } from "../../routing/paths";
+import { getDisplayLocale, getLocalizedPath } from "../../routing/paths";
 import "./Donate.css";
 const amountOptions = {
   VND: [100_000, 250_000, 500_000],
@@ -20,6 +20,21 @@ const sponsorshipRates = {
 };
 const sponsorshipDistances = [50, 100, 500, 3_450];
 const journeyDistanceKm = 3_450;
+const annualHotlineBudget = [
+  { title: "Volunteer Reimbursements", millions: 150, description: "Small reimbursements for our hotline volunteers." },
+  { title: "Marketing & Outreach", millions: 60, description: "Reach more people who need support." },
+  { title: "24/7 Hotline Expansion", millions: 200, description: "Make support available around the clock." },
+  { title: "Operations & Training", millions: 160, description: "Maintenance, training and domain costs." },
+];
+const annualFundingGoal = annualHotlineBudget.reduce((sum, item) => sum + item.millions, 0);
+
+function closeOnBackdrop(event) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const { top, bottom, left, right } = dialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+}
+
 function HopeMessageCard({ donation, formatDate }) {
   return (
     <blockquote className="donate-page__hope-message">
@@ -51,6 +66,11 @@ function Donate() {
   const language = useSiteLanguage();
   const numberFormatter = new Intl.NumberFormat(getDisplayLocale(language, "vi-VN"));
   const internationalNumberFormatter = new Intl.NumberFormat(getDisplayLocale(language, "en-US"));
+  const percentageFormatter = new Intl.NumberFormat(getDisplayLocale(language), {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
   const dateFormatter = new Intl.DateTimeFormat(getDisplayLocale(language), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const formatNumber = (value) => numberFormatter.format(value);
   const formatMoney = (value, currency = fundraising.currency) => {
@@ -236,12 +256,8 @@ function Donate() {
           const result = await order;
           if (result.orderId !== orderId) throw new Error("PayPal returned an unexpected order.");
           finished = true;
-          const params = new URLSearchParams(window.location.search);
-          params.delete("paypal");
-          params.set("checkout", result.checkoutId);
-          params.set("token", orderId);
-          navigate({ search: params.toString(), hash: window.location.hash }, { replace: true });
-          setSubmitting(false);
+          const params = new URLSearchParams({ checkout: result.checkoutId, token: orderId });
+          navigate({ pathname: getLocalizedPath("donate/complete", language), search: params.toString() }, { replace: true });
         },
         onCancel() {
           if (finished) return;
@@ -386,12 +402,23 @@ function Donate() {
         </div>
       </section>
 
-      <dialog className="donate-page__dialog donate-page__dialog--compact" ref={thanksDialogRef} aria-labelledby="donate-thanks-title" onClose={clearCheckoutReturn}>
+      <dialog
+        className="donate-page__dialog donate-page__dialog--compact"
+        ref={thanksDialogRef}
+        aria-labelledby="donate-thanks-title"
+        aria-describedby="donate-thanks-copy"
+        onClick={closeOnBackdrop}
+        onCancel={(event) => {
+          event.preventDefault();
+          event.currentTarget.close();
+        }}
+        onClose={clearCheckoutReturn}
+      >
         <div className="donate-page__dialog-heading">
           <h2 id="donate-thanks-title">{t("Thank you for supporting HOPE!")}</h2>
           <button type="button" aria-label={t("Dismiss")} onClick={() => thanksDialogRef.current?.close()}>×</button>
         </div>
-        <p>{t("Your gift helps HOPE reach more people who need support.")}</p>
+        <p className="donate-page__thank-you-copy" id="donate-thanks-copy">{t("Your gift helps HOPE reach more people who need support.")}</p>
       </dialog>
 
       <dialog className="donate-page__dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
@@ -507,6 +534,27 @@ function Donate() {
         )}
       </section>
 
+      <section className="donate-page__allocation" aria-labelledby="donate-allocation-title">
+        <div className="donate-page__wrap">
+          <h2 id="donate-allocation-title">{t("Where Your Support Goes")}</h2>
+          <p>{t("The annual funding goal for the hotline is {amount} million VND.", { amount: formatNumber(annualFundingGoal) })}</p>
+          <ul className="donate-page__allocation-list">
+            {annualHotlineBudget.map(({ title, millions, description }) => {
+              const share = millions / annualFundingGoal;
+              return (
+                <li key={title}>
+                  <div className="donate-page__allocation-ring" style={{ "--allocation-share": `${share * 100}%` }}>
+                    <strong>{percentageFormatter.format(share)}</strong>
+                  </div>
+                  <h3>{t(title)}</h3>
+                  <strong>{t("{amount} million VND per year", { amount: formatNumber(millions) })}</strong>
+                  <p>{t(description)}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
     </article>
   );
 }

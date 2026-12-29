@@ -49,7 +49,7 @@ export async function startDonation(input) {
   }
   const checkoutId = randomUUID();
   const path = language === "en" ? "/donate" : `/${language}/donate`;
-  const returnUrl = new URL(path, getSiteOrigin());
+  const returnUrl = new URL(`${path}/complete`, getSiteOrigin());
   returnUrl.searchParams.set("checkout", checkoutId);
   const cancelUrl = new URL(path, returnUrl);
   cancelUrl.searchParams.set("paypal", "cancelled");

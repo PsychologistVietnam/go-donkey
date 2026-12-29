@@ -15,7 +15,7 @@ export default function BankTransfer() {
   return (
     <article className="donate-page" aria-labelledby="bank-transfer-title">
       <header className="donate-page__hero">
-        <div className="donate-page__wrap donate-page__bank-transfer">
+        <div className="donate-page__wrap donate-page__status-layout">
           <h1 id="bank-transfer-title">{t("Vietnam bank transfer")}</h1>
           {hasAmount && (
             <p><strong>{vndFormat.format(Number(amount))} VND</strong></p>
