@@ -5,6 +5,14 @@ import NotFound from "../not-found/NotFound";
 import { teamMembers } from "./teamMembers";
 import "./TeamMemberProfile.css";
 
+const personalityIcons = {
+  go: "fa-horse-head",
+  "jean-louis": "fa-dog",
+  "em-oi": "fa-cat",
+  merijn: "fa-compass",
+  tram: "fa-comments",
+};
+
 function TeamMemberProfile() {
   const t = useSiteCopy();
   const { locale, memberSlug } = useParams();
@@ -91,7 +99,7 @@ function TeamMemberProfile() {
           </section>
 
           <section className="team-profile__personality" aria-labelledby="team-profile-personality-title">
-            <i className={`team-profile__personality-art fa-solid ${member.slug === "go" ? "fa-horse-head" : member.slug === "jean-louis" ? "fa-dog" : member.slug === "em-oi" ? "fa-cat" : "fa-leaf"}`} aria-hidden="true" />
+            <i className={`team-profile__personality-art fa-solid ${personalityIcons[member.slug] ?? "fa-leaf"}`} aria-hidden="true" />
             <h2 id="team-profile-personality-title"><i className="fa-solid fa-star" aria-hidden="true" />{" " + t("Personality")}</h2>
             {profile?.personality ? (
               <ul>

@@ -1,5 +1,6 @@
 import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useRef } from "react";
+import TrailDivider from "../../components/TrailDivider";
 import schoolCampusImage from "../../assets/images/visits/school-campus.webp";
 import classroomInteractionImage from "../../assets/images/visits/classroom-interaction.jpg";
 import classroomSpaceImage from "../../assets/images/visits/classroom-space-optimized.jpg";
@@ -42,6 +43,7 @@ function SchoolVisit() {
           />
         </div>
       </header>
+      <TrailDivider />
       <section className="journey-page__schools journey-page__wrap" aria-labelledby="journey-schools-title">
         <div id="journey-invite-title" className="journey-page__school-feature journey-page__reveal editorial-split">
           <figure className="journey-page__school-feature-photo">

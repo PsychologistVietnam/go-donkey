@@ -1,5 +1,6 @@
 import { useSiteCopy } from "../../routing/useSiteCopy";
 import { useRef } from "react";
+import TrailDivider from "../../components/TrailDivider";
 import communityGatheringImage from "../../assets/images/visits/community-gathering.webp";
 import hopeEventImage from "../../assets/images/visits/hope-event.webp";
 import venueImage from "../../assets/images/visits/venue-house.webp";
@@ -103,6 +104,8 @@ function VisitInvitation({ type }) {
           <img src={invitation.image} alt={t(invitation.imageAlt)} fetchPriority="high" />
         </div>
       </header>
+
+      <TrailDivider />
 
       <section className="visit-detail-page__information journey-page__wrap editorial-split journey-page__reveal" aria-labelledby="visit-detail-information-title">
         <h2 id="visit-detail-information-title">{t(invitation.heading)}</h2>

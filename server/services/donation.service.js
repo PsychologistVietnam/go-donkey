@@ -89,9 +89,10 @@ async function deliverDonationEmail(donationId, recipient, email) {
   }
 }
 
-async function sendDonationEmails(donation) {
+async function sendDonationEmails(donation, environment) {
   const language = languages.includes(donation.donor_language) ? donation.donor_language : "en";
   const template = thankYouMessages[language];
+  const subjectPrefix = environment === "sandbox" ? "[Sandbox] " : "";
   const formatAmount = (displayLocale) => {
     const value = new Intl.NumberFormat(displayLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       .format(Number(donation.amount_minor) / 100);
@@ -102,7 +103,7 @@ async function sendDonationEmails(donation) {
   await Promise.all([
     deliverDonationEmail(donation.id, "staff", {
       to: contactEmail,
-      subject: "New donation on GoDonkey",
+      subject: `${subjectPrefix}New donation on GoDonkey`,
       text: [
         "You have received a new donation through the GoDonkey website.",
         "",
@@ -118,7 +119,7 @@ async function sendDonationEmails(donation) {
     }),
     deliverDonationEmail(donation.id, "donor", {
       to: donation.email,
-      subject: template.subject,
+      subject: `${subjectPrefix}${template.subject}`,
       text: `${template.greeting(donation.display_name)}\n\n${template.text(formatAmount(locale[language]))}\n\nGo Donkey`,
       reference: donation.checkout_id,
     }),
@@ -142,6 +143,6 @@ export async function completeDonation(orderId, checkoutId) {
     donation = await donations.findPayPalDonation(provider, orderId);
   }
   if (donation?.status !== "confirmed") return "missing";
-  await sendDonationEmails(donation);
+  await sendDonationEmails(donation, environment);
   return "confirmed";
 }

@@ -19,8 +19,8 @@
 .journey-page h1,
 .journey-page h2 { font-family: var(--heading); }
 
-.journey-page .page-hero::before,
-.journey-page .page-hero::after {
+.journey-page:not(.visits-page) .page-hero::before,
+.journey-page:not(.visits-page) .page-hero::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -28,13 +28,13 @@
   translate: -50% 50%;
 }
 
-.journey-page .page-hero::before {
+.journey-page:not(.visits-page) .page-hero::before {
   width: min(26rem, 40%);
   height: 1px;
   background: var(--journey-rule);
 }
 
-.journey-page .page-hero::after {
+.journey-page:not(.visits-page) .page-hero::after {
   width: 0.8rem;
   height: 0.8rem;
   rotate: 45deg;
