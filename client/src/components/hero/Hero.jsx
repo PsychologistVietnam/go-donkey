@@ -30,7 +30,7 @@ const journey = {
   goal: 3450,
   stepsTaken: 0,
   journeyDay: 0,
-  journeyDays: 300,
+  journeyDays: 350,
 };
 
 function HeroHighlights({ className = "" }) {

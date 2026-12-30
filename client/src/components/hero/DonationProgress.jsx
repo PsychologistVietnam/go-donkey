@@ -14,7 +14,7 @@ export default function DonationProgress() {
     return `${formatter.format(amount)} ${currency}`;
   };
   const donatePath = getLocalizedPath("donate", language);
-  const { donations: donationLedger, totalVnd, totalUnavailable, estimated, isPreview: isPreviewDonationLedger } = useDonationLedger();
+  const { donations: donationLedger, totalVnd, totalUnavailable, isPreview: isPreviewDonationLedger } = useDonationLedger();
   const latestDonations = [...donationLedger]
     .sort((first, second) => second.date.localeCompare(first.date))
     .slice(0, 2);
@@ -28,9 +28,7 @@ export default function DonationProgress() {
         <h2 className="donation-progress__title">{t("Donation for HOPE")}</h2>
       </div>
 
-      <p className="donation-progress__total-label">
-        {t(totalUnavailable ? "Donation total unavailable" : estimated ? "Estimated total donations" : "Total donations")}
-      </p>
+      {totalUnavailable && <p className="donation-progress__total-label">{t("Donation total unavailable")}</p>}
       <p className="donation-progress__amount" aria-live="polite">
         <strong>{totalVnd === null ? "—" : moneyFormatter.format(totalVnd)}</strong>{" "}<small>VND</small>
       </p>

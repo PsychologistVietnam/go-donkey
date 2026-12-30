@@ -8,7 +8,7 @@ export default function JourneyProgress({
   city,
   stepsTaken = 0,
   journeyDay = 0,
-  journeyDays = 300,
+  journeyDays = 350,
 }) {
   const t = useSiteCopy();
   const percentage = goal > 0 ? (walked / goal) * 100 : 0;
