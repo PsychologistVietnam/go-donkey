@@ -12,7 +12,7 @@ const amountOptions = {
   EUR: [5, 10, 100],
 };
 const defaultCurrencies = { vi: "VND", en: "USD", nl: "EUR" };
-const internationalRatesInCents = [25, 50, 100, 200, 300, 500];
+const internationalRatesInCents = [1, 5, 10, 25, 50, 100];
 const sponsorshipRates = {
   VND: [500, 1_000, 2_000, 5_000, 10_000, 20_000],
   USD: internationalRatesInCents,
@@ -40,6 +40,11 @@ function closeOnBackdrop(event) {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
 }
 
+function closeOnCancel(event) {
+  event.preventDefault();
+  event.currentTarget.close();
+}
+
 function HopeMessageCard({ message, formatDate }) {
   return (
     <blockquote className="donate-page__hope-message">
@@ -50,13 +55,6 @@ function HopeMessageCard({ message, formatDate }) {
       </footer>
     </blockquote>
   );
-}
-
-function previewMessage(message) {
-  if (!message) return "—";
-
-  const words = message.split(/\s+/u);
-  return words.length > 3 ? `${words.slice(0, 3).join(" ")}…` : message;
 }
 
 function getDonationSelection(language, currency = defaultCurrencies[language] ?? "USD") {
@@ -92,6 +90,8 @@ function Donate() {
   const thanksDialogRef = useRef(null);
   const messagesDialogRef = useRef(null);
   const messagesTriggerRef = useRef(null);
+  const sponsorshipDialogRef = useRef(null);
+  const sponsorshipTriggerRef = useRef(null);
   const [sortOrder, setSortOrder] = useState(
     () => new URLSearchParams(search).get("sort") === "newest" ? "date-desc" : "amount-desc",
   );
@@ -104,16 +104,22 @@ function Donate() {
   if (selection !== storedSelection) setSelection(selection);
   const { currency, amountChoice, customAmount, sponsorshipRate } = selection;
   const isBaseCurrency = currency === fundraising.currency;
-  const currencyFormatter = new Intl.NumberFormat(getDisplayLocale(language, "en-US"), {
+  const currencyLocale = getDisplayLocale(language, "en-US");
+  const currencyOptions = {
     style: "currency",
     currency,
     currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  });
+  };
+  const currencyFormatter = new Intl.NumberFormat(currencyLocale, { ...currencyOptions, minimumFractionDigits: 0 });
+  const fractionalRateFormatter = new Intl.NumberFormat(currencyLocale, { ...currencyOptions, minimumFractionDigits: 2 });
   const unitsPerCurrency = isBaseCurrency ? 1 : 100;
   const formatSponsorshipMoney = isBaseCurrency ? formatMoney : currencyFormatter.format;
-  const [sponsorshipKm, setSponsorshipKm] = useState(2_850);
+  const formatSponsorshipRate = (rate) => {
+    const value = rate / unitsPerCurrency;
+    return !isBaseCurrency && value < 1 ? fractionalRateFormatter.format(value) : formatSponsorshipMoney(value);
+  };
+  const [sponsorshipKm, setSponsorshipKm] = useState(sponsorshipDistances[0]);
   const [donationFeedback, setDonationFeedback] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [paypalCheckout, setPayPalCheckout] = useState(null);
@@ -140,7 +146,7 @@ function Donate() {
     ...supporterMessages,
     ...hopeTeamNotes.map((note, index) => ({
       id: `team-note-${index + 1}`,
-      displayName: t("Go Donkey team"),
+      displayName: t("Anonymous"),
       publicMessage: t(note),
     })),
   ].slice(0, 3);
@@ -292,6 +298,7 @@ function Donate() {
   function useSponsorshipAmount() {
     setSelection({ ...selection, amountChoice: "custom", customAmount: String(sponsorshipTotal) });
     setDonationFeedback("");
+    sponsorshipDialogRef.current?.close();
     scrollToGivingForm();
   }
 
@@ -311,30 +318,26 @@ function Donate() {
 
   return (
     <article className="donate-page" aria-labelledby="donate-title">
-      <header className="donate-page__hero">
-        <div className="donate-page__wrap donate-page__hero-layout editorial-split">
-          <div className="donate-page__hero-copy">
+      <div className="donate-page__hero">
+        <div className="donate-page__wrap donate-page__hero-layout">
+          <header className="donate-page__hero-copy">
             <span className="donate-page__eyebrow">{t("Support HOPE")}</span>
             <h1 id="donate-title">{t("Every gift helps hope go further.")}</h1>
-          </div>
 
-          <div className="donate-page__total" aria-label={t("Public fundraising summary")}>
-            <span className="donate-page__total-label">
-              {t(totalUnavailable ? "Donation total unavailable" : estimated ? "Estimated total donations" : "Total donations")}
-            </span>
-            <strong className="donate-page__total-amount" aria-live="polite">
-              <span>{totalVnd === null ? "—" : formatNumber(totalVnd)}</span><small>VND</small>
-            </strong>
-            <p className="donate-page__total-note">
-              {t("USD and EUR donations are converted to VND for the displayed total.")}
-            </p>
-          </div>
-        </div>
-      </header>
+            <div className="donate-page__total" aria-label={t("Public fundraising summary")}>
+              <span className="donate-page__total-label">
+                {t(totalUnavailable ? "Donation total unavailable" : estimated ? "Estimated total donations" : "Total donations")}
+              </span>
+              <strong className="donate-page__total-amount" aria-live="polite">
+                <span>{totalVnd === null ? "—" : formatNumber(totalVnd)}</span><small>VND</small>
+              </strong>
+              <p className="donate-page__total-note">
+                {t("USD and EUR donations are converted to VND for the displayed total.")}
+              </p>
+            </div>
+          </header>
 
-      <section className="donate-page__giving" id="donate-form" aria-labelledby="donate-giving-title">
-        <div className="donate-page__wrap donate-page__giving-layout">
-          <form className="donate-page__giving-form" ref={givingFormRef} onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
+          <form id="donate-form" className="donate-page__giving-form" aria-labelledby="donate-giving-title" ref={givingFormRef} onSubmit={handleDonationSubmit} onChange={() => setDonationFeedback("")}>
             <h2 id="donate-giving-title">{t("Make a Donation")}</h2>
             {checkoutCancelled && <p role="status">{t("PayPal checkout was cancelled.")}{" "}<button type="button" onClick={clearCheckoutReturn}>{t("Dismiss")}</button></p>}
             {returnedFromPayPal && confirmationStatus !== "confirmed" && (
@@ -348,9 +351,20 @@ function Donate() {
             )}
             <div className="donate-page__currency-picker">
               <label htmlFor="donation-currency">{t("Donation currency")}</label>
-              <select id="donation-currency" value={currency} onChange={changeCurrency}>
-                {Object.keys(amountOptions).map((code) => <option key={code} value={code}>{code}</option>)}
-              </select>
+              <div className="donate-page__currency-actions">
+                <select id="donation-currency" value={currency} onChange={changeCurrency}>
+                  {Object.keys(amountOptions).map((code) => <option key={code} value={code}>{code}</option>)}
+                </select>
+                <button
+                  className="donate-page__sponsorship-trigger"
+                  ref={sponsorshipTriggerRef}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => sponsorshipDialogRef.current?.showModal()}
+                >
+                  {t("Sponsor by kilometre")}
+                </button>
+              </div>
             </div>
             <fieldset>
               <legend>{t("Donation amount (")}{currency})</legend>
@@ -380,16 +394,18 @@ function Donate() {
                 />
               )}
             </fieldset>
-            <div className="donate-page__field">
-              <label htmlFor="donation-name">{t("Name or Organisation")}</label>
-              <input id="donation-name" name="name" type="text" autoComplete="name" maxLength={160} placeholder={t("Enter name")} />
-            </div>
-            {!isBaseCurrency && (
+            <div className="donate-page__contact-fields">
               <div className="donate-page__field">
-                <label htmlFor="donation-email">{t("My email")}</label>
-                <input id="donation-email" name="email" type="email" autoComplete="email" maxLength={254} required />
+                <label htmlFor="donation-name">{t("Name or Organisation")}</label>
+                <input id="donation-name" name="name" type="text" autoComplete="name" maxLength={160} placeholder={t("Enter name")} />
               </div>
-            )}
+              {!isBaseCurrency && (
+                <div className="donate-page__field">
+                  <label htmlFor="donation-email">{t("My email")}</label>
+                  <input id="donation-email" name="email" type="email" autoComplete="email" maxLength={254} required />
+                </div>
+              )}
+            </div>
             <div className="donate-page__message-field">
               <label htmlFor="donation-message">{t("Leave a Message of HOPE")}</label>
               <textarea id="donation-message" name="message" rows="4" maxLength={500} placeholder={t("Write a message...")}></textarea>
@@ -411,7 +427,7 @@ function Donate() {
             <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>{t("View all messages") + " "}<span aria-hidden="true">→</span></button>
           </aside>
         </div>
-      </section>
+      </div>
 
       <dialog
         className="donate-page__dialog donate-page__dialog--compact"
@@ -419,10 +435,7 @@ function Donate() {
         aria-labelledby="donate-thanks-title"
         aria-describedby="donate-thanks-copy"
         onClick={closeOnBackdrop}
-        onCancel={(event) => {
-          event.preventDefault();
-          event.currentTarget.close();
-        }}
+        onCancel={closeOnCancel}
         onClose={clearCheckoutReturn}
       >
         <div className="donate-page__dialog-heading">
@@ -442,10 +455,20 @@ function Donate() {
         </div>
       </dialog>
 
-      <section className="donate-page__footsteps" aria-labelledby="donate-footsteps-title">
-        <div className="donate-page__wrap donate-page__footsteps-layout">
+      <dialog
+        className="donate-page__dialog donate-page__dialog--sponsorship"
+        ref={sponsorshipDialogRef}
+        aria-labelledby="donate-footsteps-title"
+        onClick={closeOnBackdrop}
+        onCancel={closeOnCancel}
+        onClose={() => sponsorshipTriggerRef.current?.focus({ preventScroll: true })}
+      >
+        <div className="donate-page__footsteps-layout">
           <header className="donate-page__footsteps-heading">
-            <h2 id="donate-footsteps-title">{t("Every Kilometre Counts")}</h2>
+            <div className="donate-page__dialog-heading">
+              <h2 id="donate-footsteps-title">{t("Every Kilometre Counts")}</h2>
+              <button type="button" aria-label={t("Dismiss")} onClick={() => sponsorshipDialogRef.current?.close()}>×</button>
+            </div>
             <p>{formatNumber(journeyDistanceKm)}{" " + t("kilometres. One meaningful mission.")}</p>
             <p>{t("Sponsor our footsteps and help support suicide prevention in Vietnam.")}</p>
           </header>
@@ -455,7 +478,7 @@ function Donate() {
               {sponsorshipRates[currency].map((rate) => (
                 <label key={rate} className={sponsorshipRate === rate ? "is-selected" : ""}>
                   <input type="radio" name="sponsorship-rate" value={rate} checked={sponsorshipRate === rate} onChange={() => setSelection({ ...selection, sponsorshipRate: rate })} />
-                  <strong>{isBaseCurrency ? formatNumber(rate) : currencyFormatter.format(rate / unitsPerCurrency)}</strong>
+                  <strong>{isBaseCurrency ? formatNumber(rate) : formatSponsorshipRate(rate)}</strong>
                   <span>{isBaseCurrency ? `${currency} / km` : "/ km"}</span>
                 </label>
               ))}
@@ -477,12 +500,12 @@ function Donate() {
             <div className="donate-page__sponsorship-total">
               <span>{t("Total sponsorship")}</span>
               <strong>{formatSponsorshipMoney(sponsorshipTotal)}</strong>
-              <small>{formatSponsorshipMoney(sponsorshipRate / unitsPerCurrency)} × {formatNumber(sponsorshipKm)} km</small>
+              <small>{formatSponsorshipRate(sponsorshipRate)} × {formatNumber(sponsorshipKm)} km</small>
             </div>
             <button className="donate-page__sponsorship-apply" type="button" onClick={useSponsorshipAmount}>{t("Use this amount in the donation form") + " "}<span aria-hidden="true">→</span></button>
           </div>
         </div>
-      </section>
+      </dialog>
 
       <section id="donate-ledger" className="donate-page__ledger donate-page__wrap" aria-labelledby="donate-ledger-title">
         <div className="donate-page__ledger-heading">
@@ -506,6 +529,12 @@ function Donate() {
         {visibleDonations.length > 0 ? (
           <div className="donate-page__table-scroll" role="region" aria-label={isPreviewData ? t("Preview donations") : t("Published donations")} tabIndex={0}>
             <table className="donate-page__table">
+              <colgroup>
+                <col className="donate-page__table-supporter-column" />
+                <col className="donate-page__table-date-column" />
+                <col className="donate-page__table-amount-column" />
+                <col />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col">{t("Supporter")}</th>
@@ -522,11 +551,11 @@ function Donate() {
                     className={`donation-${donation.id}` === linkedRowId ? "donate-page__linked-row" : undefined}
                   >
                     <td>{donation.displayName}</td>
-                    <td><time dateTime={donation.date}>{formatDate(donation.date)}</time></td>
+                    <td className="donate-page__table-date"><time dateTime={donation.date}>{formatDate(donation.date)}</time></td>
                     <td className="donate-page__table-amount">{formatMoney(donation.amount, donation.currency)}</td>
                     <td>
                       <span className="donate-page__table-message" title={donation.publicMessage}>
-                        {previewMessage(donation.publicMessage)}
+                        {donation.publicMessage || "—"}
                       </span>
                     </td>
                   </tr>

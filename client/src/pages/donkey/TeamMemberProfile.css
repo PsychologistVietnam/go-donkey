@@ -331,9 +331,15 @@
   }
 }
 
-@media (max-width: 700px) {
-  .team-profile__overview,
+@media (max-width: 1050px),
+       (1050px < width <= 1400px) and (any-pointer: coarse) {
   .team-profile__stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .team-profile__overview {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -144,6 +144,7 @@ export async function createPayPalDonationOrder({ currency, amountMinor, request
         paypal: {
           experience_context: {
             brand_name: "Go Donkey",
+            landing_page: "GUEST_CHECKOUT",
             shipping_preference: "NO_SHIPPING",
             user_action: "PAY_NOW",
             return_url: returnUrl,

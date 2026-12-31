@@ -730,6 +730,28 @@
 
 }
 
+@media (601px <= width <= 900px),
+       (900px < width <= 1400px) and (any-pointer: coarse) {
+  .hope-page__dream-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+  }
+
+  .hope-page__dream-vision {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4rem clamp(2rem, 5vw, 5rem);
+    padding: 0 0 1.8rem;
+    border-right: 0;
+    border-bottom: 2px solid #e6cb74;
+  }
+
+  .hope-page__dream-vision span { grid-column: 1 / -1; }
+  .hope-page__dream-vision strong,
+  .hope-page .hope-page__dream-vision p { margin-top: 0; }
+}
+
 @media (max-width: 600px) {
   .hope-page__schools-topics { grid-template-columns: minmax(0, 1fr); }
 

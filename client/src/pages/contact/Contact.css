@@ -412,12 +412,20 @@
   font-weight: 600;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px),
+       (900px < width <= 1400px) and (any-pointer: coarse) {
   .contact-page__hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 
+  .contact-page__contact-links {
+    max-width: none;
+  }
+
+  .contact-page__invitations {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
@@ -430,7 +438,6 @@
     font-size: clamp(4.4rem, 12vw, 6rem);
   }
 
-  .contact-page__invitations,
   .contact-page__form-row {
     grid-template-columns: 1fr;
   }

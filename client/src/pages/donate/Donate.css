@@ -39,12 +39,24 @@
 }
 
 .donate-page__hero-layout {
-  align-items: center;
-  padding-block: var(--donate-section-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "form overview"
+    "form messages";
+  align-items: start;
+  gap: 2.2rem clamp(2.8rem, 4vw, 6rem);
+  padding-block: clamp(2rem, 2.8vw, 3.6rem) var(--donate-section-space);
 }
 
 .donate-page__hero-copy {
+  grid-area: overview;
   min-width: 0;
+}
+
+.donate-page__hero-copy .donate-page__total {
+  margin-top: clamp(1.6rem, 2vw, 2.4rem);
 }
 
 .donate-page__status-layout {
@@ -85,17 +97,40 @@
   font-weight: 700;
 }
 
+.donate-page__currency-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.8rem;
+}
+
+.donate-page__sponsorship-trigger {
+  min-height: 4.4rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  background: #e9efe5;
+  color: var(--donate-forest);
+  cursor: pointer;
+  font: inherit;
+}
+
+.donate-page__sponsorship-trigger:hover {
+  background: var(--donate-forest);
+  color: #fff;
+}
+
 .donate-page__currency-picker select {
   min-height: 4.4rem;
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--donate-rule);
-  border-radius: 0.6rem;
+  border-radius: 0.8rem;
   background: #fff;
   color: inherit;
   font: inherit;
 }
 
-.donate-page__currency-picker select:focus-visible {
+.donate-page__currency-picker select:focus-visible,
+.donate-page__sponsorship-trigger:focus-visible {
   outline: 3px solid #b38b3c;
   outline-offset: 3px;
 }
@@ -110,19 +145,6 @@
   text-transform: uppercase;
 }
 
-.donate-page__hero .donate-page__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.donate-page__hero .donate-page__eyebrow::after {
-  width: 5rem;
-  height: 1px;
-  background: var(--donate-rule);
-  content: "";
-}
-
 .donate-page__hero h1 {
   max-width: 69rem;
   color: var(--donate-forest);
@@ -133,10 +155,16 @@
   text-wrap: pretty;
 }
 
+.donate-page__hero .donate-page__hero-copy h1 {
+  font-size: clamp(3.4rem, 4vw, 5.9rem);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
 .donate-page__total {
   min-width: 0;
   padding: clamp(2rem, 2.5vw, 3.4rem);
-  border-radius: 0.9rem;
+  border-radius: 1.45rem;
   background: var(--donate-deep);
   color: #fff;
 }
@@ -145,7 +173,7 @@
   color: var(--donate-gold);
   font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.015em;
 }
 
 .donate-page__total-amount {
@@ -155,6 +183,7 @@
   margin-top: 0.8rem;
   font-size: clamp(2.8rem, 3.5vw, 4.2rem);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.05em;
   flex-wrap: wrap;
@@ -169,39 +198,49 @@
 }
 
 .donate-page .donate-page__total-note {
-  margin-top: 0.9rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
   color: #dbe8d9;
   font-size: 1.3rem;
   line-height: 1.5;
 }
 
-.donate-page__giving {
-  scroll-margin-top: 8rem;
-}
-
-.donate-page__giving-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.4rem, 4vw, 6rem);
-  align-items: start;
-  padding-block: var(--donate-section-space);
-}
-
 .donate-page__giving-form h2,
 .donate-page__hope-messages h2 {
   color: var(--donate-forest);
-  font-size: clamp(2.8rem, 3vw, 3.8rem);
+  font-size: clamp(2.6rem, 2.5vw, 3.4rem);
   line-height: 1.14;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+.donate-page__hope-messages h2 {
+  font-size: clamp(2.2rem, 2.15vw, 2.8rem);
+}
+
 .donate-page__giving-form {
+  grid-area: form;
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem;
   min-width: 0;
+  padding: clamp(1.6rem, 2.2vw, 3rem);
+  border: 1px solid var(--donate-rule);
+  border-radius: 1.5rem;
+  background: #fff;
   scroll-margin-top: 9rem;
 }
+
+.donate-page__contact-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: end;
+  gap: 1rem 1.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--donate-rule);
+}
+
+.donate-page__field { min-width: 0; }
 
 .donate-page__giving-form fieldset {
   min-width: 0;
@@ -232,6 +271,7 @@
   padding: 0.6rem;
   border: 1px solid var(--donate-rule);
   border-radius: 0.6rem;
+  background: #fff;
   color: var(--donate-ink);
   cursor: pointer;
   font-size: 1.4rem;
@@ -265,8 +305,8 @@
   min-height: 4.6rem;
   padding: 1rem 1.2rem;
   border: 1px solid var(--donate-rule);
-  border-radius: 0.6rem;
-  background: #fff;
+  border-radius: 0.8rem;
+  background: #f9faf8;
   color: var(--donate-ink);
   font: inherit;
 }
@@ -325,7 +365,7 @@
   min-height: 5.2rem;
   padding: 1.2rem 1.8rem;
   border: 0;
-  border-radius: 0.6rem;
+  border-radius: 0.85rem;
   background: var(--donate-forest);
   color: #fff;
   cursor: pointer;
@@ -343,7 +383,37 @@
   font-size: 1.8rem;
 }
 
-.donate-page__hope-messages { min-width: 0; }
+.donate-page__hope-messages {
+  grid-area: messages;
+  min-width: 0;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--donate-rule);
+}
+
+.donate-page__hope-messages .donate-page__hope-message {
+  margin: 0;
+  padding: 1.25rem 0 1.25rem 2.6rem;
+  border-bottom: 1px solid var(--donate-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.donate-page__hope-messages .donate-page__hope-message::before {
+  left: 0;
+  top: 1rem;
+  font-size: 2.7rem;
+}
+
+.donate-page__hope-messages .donate-page__hope-message p {
+  color: var(--donate-ink);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.donate-page__hope-messages .donate-page__hope-message footer {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
 
 .donate-page__hope-message {
   position: relative;
@@ -389,9 +459,11 @@
 }
 
 .donate-page__view-messages {
-  display: block;
-  margin: 1.8rem auto 0;
-  padding: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  padding: 0.6rem 0;
   border: 0;
   background: transparent;
   color: var(--donate-forest);
@@ -399,6 +471,9 @@
   font: inherit;
   font-size: 1.6rem;
   font-weight: 700;
+}
+
+.donate-page__view-messages:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -483,7 +558,9 @@
   font-weight: 700;
 }
 
-.donate-page__footsteps {
+.donate-page__dialog--sponsorship {
+  width: min(calc(100% - 3rem), 100rem);
+  max-height: 90dvh;
   background: var(--donate-tint);
 }
 
@@ -492,7 +569,6 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 1.6rem clamp(2rem, 4vw, 5rem);
-  padding-block: var(--donate-section-space);
 }
 
 .donate-page__footsteps-heading,
@@ -500,8 +576,8 @@
   grid-column: 1 / -1;
 }
 
-.donate-page__footsteps-heading {
-  text-align: center;
+.donate-page__footsteps-heading .donate-page__dialog-heading {
+  align-items: center;
 }
 
 .donate-page__footsteps-heading h2 {
@@ -889,9 +965,14 @@
 .donate-page__table {
   width: 100%;
   min-width: 64rem;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: left;
 }
+
+.donate-page__table-supporter-column { width: 22%; }
+.donate-page__table-date-column { width: 14rem; }
+.donate-page__table-amount-column { width: 18rem; }
 
 .donate-page__table th {
   padding: 0.9rem 1rem;
@@ -916,12 +997,16 @@
 .donate-page__table th:first-child,
 .donate-page__table td:first-child {
   padding-left: 0;
+  overflow-wrap: anywhere;
 }
 
 .donate-page__table th:last-child,
 .donate-page__table td:last-child {
   padding-right: 0;
-  width: 1%;
+}
+
+.donate-page__table-date,
+.donate-page__table-amount {
   text-align: left;
   white-space: nowrap;
 }
@@ -929,13 +1014,10 @@
 .donate-page__table-amount {
   color: var(--donate-forest);
   font-weight: 700;
-  white-space: nowrap;
-  text-align: right;
 }
 
 .donate-page__table-message {
-  display: inline-block;
-  max-inline-size: 17ch;
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -967,11 +1049,18 @@
 }
 
 @media (max-width: 900px) {
-  .donate-page__hero-layout,
-  .donate-page__giving-layout,
+  .donate-page__hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "form"
+      "overview"
+      "messages";
+  }
+
   .donate-page__footsteps-layout {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 1.8rem;
   }
 
   .donate-page__sponsorship-distance {
@@ -996,8 +1085,6 @@
     text-align: left;
     text-wrap: pretty;
   }
-
-  .donate-page__footsteps-heading h2 { text-align: center; }
 
   .donate-page__total {
     padding: 2.4rem 1.8rem;
