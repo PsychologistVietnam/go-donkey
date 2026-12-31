@@ -27,6 +27,11 @@ const annualHotlineBudget = [
   { title: "Operations & Training", millions: 160, description: "Maintenance, training and domain costs." },
 ];
 const annualFundingGoal = annualHotlineBudget.reduce((sum, item) => sum + item.millions, 0);
+const hopeTeamNotes = [
+  "If today feels heavy, reaching out to someone you trust can be a first step.",
+  "Sometimes the most helpful thing we can do is listen and give someone time to speak.",
+  "Thank you for making space for conversations about mental health in your community.",
+];
 
 function closeOnBackdrop(event) {
   const dialog = event.currentTarget;
@@ -35,11 +40,14 @@ function closeOnBackdrop(event) {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
 }
 
-function HopeMessageCard({ donation, formatDate }) {
+function HopeMessageCard({ message, formatDate }) {
   return (
     <blockquote className="donate-page__hope-message">
-      <p>{donation.publicMessage}</p>
-      <footer><span>{donation.displayName}</span><time dateTime={donation.date}>{formatDate(donation.date)}</time></footer>
+      <p>{message.publicMessage}</p>
+      <footer>
+        <span>{message.displayName}</span>
+        {message.date && <time dateTime={message.date}>{formatDate(message.date)}</time>}
+      </footer>
     </blockquote>
   );
 }
@@ -125,9 +133,17 @@ function Donate() {
     displayName: (isPreviewData ? t(donation.displayName) : donation.displayName) || t("Anonymous supporter"),
     publicMessage: (isPreviewData ? t(donation.publicMessage) : donation.publicMessage)?.trim(),
   }));
-  const hopeMessages = ledgerDonations
+  const supporterMessages = (isPreviewData ? [] : ledgerDonations)
     .filter((donation) => donation.publicMessage)
     .sort((first, second) => second.date.localeCompare(first.date));
+  const hopeMessages = [
+    ...supporterMessages,
+    ...hopeTeamNotes.map((note, index) => ({
+      id: `team-note-${index + 1}`,
+      displayName: t("Go Donkey team"),
+      publicMessage: t(note),
+    })),
+  ].slice(0, 3);
   const linkedDonation = ledgerDonations.find(
     (donation) => hash === `#donation-${encodeURIComponent(donation.id)}`,
   );
@@ -390,14 +406,9 @@ function Donate() {
             {donationFeedback && <p className="donate-page__form-feedback" role="status">{t(donationFeedback)}</p>}
           </form>
           <aside className="donate-page__hope-messages" aria-labelledby="donate-messages-title">
-            <div className="donate-page__messages-heading">
-              <h2 id="donate-messages-title">{t("Messages of HOPE")}</h2>
-              {isPreviewData && <span className="donate-page__preview-label">{t("Preview messages")}</span>}
-            </div>
-            {hopeMessages.slice(0, 4).map((donation) => <HopeMessageCard key={donation.id} donation={donation} formatDate={formatDate} />)}
-            {hopeMessages.length > 0
-              ? <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>{t("View all messages") + " "}<span aria-hidden="true">→</span></button>
-              : <p className="donate-page__messages-empty">{t("No public messages yet. Choose to publish your message when donating to share it here.")}</p>}
+            <h2 id="donate-messages-title">{t("Messages of HOPE")}</h2>
+            {hopeMessages.slice(0, 2).map((message) => <HopeMessageCard key={message.id} message={message} formatDate={formatDate} />)}
+            <button className="donate-page__view-messages" ref={messagesTriggerRef} type="button" onClick={() => messagesDialogRef.current?.showModal()}>{t("View all messages") + " "}<span aria-hidden="true">→</span></button>
           </aside>
         </div>
       </section>
@@ -423,14 +434,11 @@ function Donate() {
 
       <dialog className="donate-page__dialog" ref={messagesDialogRef} aria-labelledby="donate-all-messages-title" onClose={() => messagesTriggerRef.current?.focus()}>
         <div className="donate-page__dialog-heading">
-          <div>
-            <h2 id="donate-all-messages-title">{t("Messages of HOPE")}</h2>
-            {isPreviewData && <p>{t("Example messages. Public messages will appear here when submissions are available.")}</p>}
-          </div>
+          <h2 id="donate-all-messages-title">{t("Messages of HOPE")}</h2>
           <button type="button" aria-label={t("Close messages")} onClick={() => messagesDialogRef.current?.close()}>×</button>
         </div>
         <div className="donate-page__messages-dialog-list">
-          {hopeMessages.map((donation) => <HopeMessageCard key={donation.id} donation={donation} formatDate={formatDate} />)}
+          {hopeMessages.map((message) => <HopeMessageCard key={message.id} message={message} formatDate={formatDate} />)}
         </div>
       </dialog>
 

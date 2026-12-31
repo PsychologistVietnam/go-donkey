@@ -345,31 +345,6 @@
 
 .donate-page__hope-messages { min-width: 0; }
 
-.donate-page__messages-empty {
-  max-width: 38ch;
-  margin-top: 0.8rem;
-  color: var(--donate-muted);
-}
-
-.donate-page__messages-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.6rem 1.2rem;
-}
-
-.donate-page__preview-label {
-  display: inline-block;
-  padding: 0.25rem 0.9rem;
-  border-radius: 99rem;
-  background: #f6e9b7;
-  color: #453a22;
-  font-size: 1.2rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .donate-page__hope-message {
   position: relative;
   margin: 1rem 0 0;
@@ -456,12 +431,6 @@
 .donate-page__dialog h2 {
   color: var(--donate-forest);
   font-size: clamp(2.6rem, 3vw, 3.6rem);
-}
-
-.donate-page .donate-page__dialog-heading p {
-  margin-top: 0.8rem;
-  color: var(--donate-muted);
-  font-size: 1.5rem;
 }
 
 .donate-page__dialog-heading button {
